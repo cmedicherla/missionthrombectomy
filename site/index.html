@@ -460,7 +460,7 @@ function render(){
  $('ex').className='ex on';$('ex').hidden=!mode;
  $('ex').innerHTML=mode?`<span>${esc(EX[mode].t)}</span><button class="link" type="button" data-ex="">${cur.s.some(x=>x!==null)?'Return to my ratings':'Start my own'}</button>`:'';
  $('dom').innerHTML=BAR.map((p,b)=>{const ix=I.map((x,i)=>x.b===b?i:-1).filter(i=>i>=0),mx=ix.length*3,s=ix.reduce((a,i)=>a+(v[i]??0),0);return`<div class="b${b}"><span>${p}</span><span class="t"><i class="${s?'':'z'}" style="width:${s/mx*100}%"></i></span><span>${s} / ${mx}</span></div>`}).join('');
- const head=mode?['Hypothetical example from the paper']:[[cur.region.trim(),cur.cc&&cname(cur.cc)].filter(Boolean).join(', '),okNum('year',cur.year)];
+ const head=mode?['Hypothetical example from the paper']:[[/^whole country$/i.test(cur.region.trim())&&cur.cc?'':cur.region.trim(),cur.cc&&cname(cur.cc)].filter(Boolean).join(', '),okNum('year',cur.year)];
  $('ph').textContent=head.filter(Boolean).join('; ')+(done?'':' (incomplete)');
  const y=okNum('yrs',cur.yrs),by=mode?[]:[cur.name.trim(),cur.role==='Other'?'':cur.role,y!==''&&`${+y} ${+y===1?'year':'years'} of experience`].filter(Boolean);
  $('by').textContent=by.length?'Rated by: '+by.join(', '):'';
@@ -489,6 +489,13 @@ const flag=(id,bad)=>{$(id).setAttribute('aria-invalid',bad);$('n-'+id).hidden=!
 DET.forEach(([id,k])=>$(id).addEventListener($(id).tagName==='SELECT'?'change':'input',()=>{cur[k]=$(id).value;if(cur[k].trim())flag(id,false);render()}));
 /* numbers are checked on leaving the field; one that does not fit is left off the printout and summary */
 ['yrs','year'].forEach(id=>$(id).addEventListener('change',()=>{const e=$(id),bad=e.validity.badInput||(e.value!==''&&!okNum(id,e.value));flag(id,bad)}));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(!b)return;mode=b.dataset.ex||null;render();(mode?$('ex').querySelector('button'):document.querySelector('.head [data-ex]')).focus({preventScroll:true})});
+/* the panel's own place is just below the sheet (while pinned, its position on screen is not where it lives) */
+const toScore=()=>scrollTo({top:scrollY+sheetcol.getBoundingClientRect().bottom+12,behavior:still.matches?'auto':'smooth'});
+const openSec=(sec,on)=>{sec.classList.toggle('open',on);sec.querySelector('.stog').setAttribute('aria-expanded',on)};
+document.querySelectorAll('.stog').forEach(b=>b.addEventListener('click',()=>{const f=b.closest('.fsec');openSec(f,!f.classList.contains('open'))}));
+const go=()=>{const i=view().indexOf(null);if(phone.matches)raise(false);if(i<0)toScore();else toRow(i)};
+$('dgo').addEventListener('click',go);$('pgo').addEventListener('click',go);
 async function copy(t,id){$('out').hidden=true;try{await navigator.clipboard.writeText(t);say('Summary copied.',id)}catch{$(id).after($('out'));$('out').value=t;$('out').hidden=false;$('out').focus();$('out').select();say('This browser blocked copying. The text is selected in the box below.',id)}}
 const copySum=id=>{const v=view();copy([`Mechanical Thrombectomy Access Score: ${sum(v)} / 36`,$('ph').textContent,$('by').textContent,'',...I.map((x,i)=>`${x.n}: ${v[i]===null?'not rated':`${v[i]} (${x.a[v[i]]})`}`),'','Aroor et al. Stroke. 2025;56:158-167. doi:10.1161/STROKEAHA.124.047805'].filter((x,i)=>x||i!==2).join('\n'),id)};
 $('copy').addEventListener('click',()=>copySum('msg'));
