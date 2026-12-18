@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mechanical Thrombectomy Access Score (MTAS) calculator</title>
+<meta name="description" content="Score access to mechanical thrombectomy in a country or region on the 12 published MTAS attributes, see the radar map by access barrier.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap" rel="stylesheet">
+<style>
+/* ---------- tokens ----------
+   Level colours and barrier colours come from Aroor et al. 2025 (Figure 3, Figure 4). Navy, accent and bar
+   are Mission Thrombectomy's own blues (missionthrombectomy.org), NOT the journal's teal and yellow. Type and ink follow Stroke Codex's research pages. */
+:root{
+  color-scheme:light;
+  --page:#fefefd; --ink:#16211f; --muted:#5a6664; --rule:#dde2e0; --rule-strong:#a9b1af; --wash:#f4f6f5;
+  --navy:#06264d; --accent:#1d4f87; --bar:#5aa9dc;
+  --l0:#f47b69; --l1:#fdb04e; --l2:#aed873; --l3:#55c487;
+  --info:#fff0c2; --info-line:#b98700;
+  --phys:#b4c6e7; --phys-line:#3f68b5;
+  --fin:#ffaade;  --fin-line:#cf4a9f;
+  --serif:"Newsreader",Georgia,serif; --sans:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:400 16px/1.55 var(--sans);font-variant-numeric:tabular-nums;overflow-x:clip}
+h1,h2{font-family:var(--serif);font-weight:300;letter-spacing:-.03em;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.1rem,4.6vw,3.4rem)}
+h2{font-size:clamp(1.8rem,3vw,2.3rem)}
+h3{font-size:1rem;font-weight:600;margin:0}
+p{margin:0}
+a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}
+button,select,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:1360px;margin-inline:auto;padding-inline:max(clamp(16px,3.2vw,44px),env(safe-area-inset-left,0px))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.muted{color:var(--muted)}
+
+.btn{min-height:44px;padding:0 18px;border:1px solid var(--rule-strong);border-radius:4px;background:#fff;font-weight:500;font-size:15px;cursor:pointer}
+.btn:hover{border-color:var(--ink)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:#163d69;border-color:#163d69}
+.link{border:0;background:none;padding:0;min-height:32px;color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;cursor:pointer;font-size:15px}
+.field{display:grid;gap:5px;font-size:14px;color:var(--muted)}
+.field select,.field input{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--rule-strong);border-radius:4px;background:#fff;color:var(--ink);font-size:16px}
+.field select{appearance:none;padding-right:34px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%235a6664' stroke-width='1.6'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E") right 12px center no-repeat;text-overflow:ellipsis}
+.need{color:#b3261e;font-size:13px;line-height:1.3}
+.field [aria-invalid=true]{border-color:#b3261e;box-shadow:0 0 0 1px #b3261e}
+.field :disabled{background-color:var(--wash);color:var(--muted);opacity:1}
+.field select:hover,.field input:hover{border-color:var(--ink)}
+
+/* figure captions, set the way the journal sets them */
+.cap{font-size:14px;line-height:1.5;color:var(--muted);margin-top:12px;max-width:80ch}
+.cap b{color:var(--accent);font-weight:600}.cap strong{color:var(--ink);font-weight:600}
+
+/* ---------- masthead ---------- */
+.mast{padding-top:22px}
+.mast .line{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 16px;padding-bottom:7px;border-bottom:2px solid var(--bar)}
+.mast .org{font-weight:600;color:var(--navy)}
+.toplink{display:inline-flex;align-items:center;min-height:34px;padding:0 13px;border:1px solid var(--accent);border-radius:4px;color:var(--accent);font-size:14px;font-weight:500;text-decoration:none;margin-bottom:2px}
+.toplink:hover{background:var(--accent);color:#fff}
+@media(max-width:520px){.mast .org{font-size:14px}.toplink{font-size:13px;padding:0 9px;min-height:32px}.mast .line{gap:6px 8px}}
+.mast .head{padding-block:clamp(22px,2.6vw,36px) clamp(24px,2.6vw,36px)}
+
+/* ---------- work area ---------- */
+.work{display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:0 44px;align-items:start}
+/* as wide as the sheet: panel 372px + gap 44px */
+@media(min-width:1121px){.setup{margin-right:416px}}
+.ctx{display:grid;grid-template-columns:1.3fr 1.3fr 1.3fr .7fr;gap:12px 16px;align-items:start;margin-bottom:20px}
+.mast .head p{max-width:78ch;margin-top:14px}
+.mast .head .link{font-size:inherit;min-height:0}
+.ex{display:flex;flex-wrap:wrap;align-items:center;gap:2px 18px;min-height:44px;margin-bottom:20px;font-size:15px;color:var(--muted)}
+.ex.on{background:var(--wash);color:var(--ink);padding:6px 14px;border-radius:4px}
+
+/* the scoring sheet (Figure 3) */
+.sheet{--cols:14px minmax(0,1.32fr) repeat(4,minmax(0,1fr));border:1px solid var(--rule-strong)}
+.hdr,.row{display:grid;grid-template-columns:var(--cols)}
+.hdr{position:sticky;top:0;z-index:4;font-weight:600;font-size:15px;border-bottom:1px solid var(--rule-strong);background:var(--wash)}
+.hdr>span{padding:7px 12px}
+.hdr .h{border-left:1px solid var(--rule-strong);background:var(--k)}
+.hdr .h small{font-weight:400;font-size:13px;margin-left:6px}
+.k0{--k:var(--l0)}.k1{--k:var(--l1)}.k2{--k:var(--l2)}.k3{--k:var(--l3)}
+.b0{--b:var(--info);--bl:var(--info-line)}.b1{--b:var(--phys);--bl:var(--phys-line)}.b2{--b:var(--fin);--bl:var(--fin-line)}
+.row+.row{border-top:1px solid var(--rule-strong)}
+.bar{background:var(--b);border-right:1px solid var(--rule-strong)}
+.att{padding:11px 12px 12px}
+.att b{display:block;font-weight:600;font-size:15px;line-height:1.35}
+.att small{display:block;font-size:13px;line-height:1.4;color:var(--muted);margin-top:2px}
+.opt{position:relative;display:block;padding:11px 12px 12px;border-left:1px solid var(--rule);font-size:14px;line-height:1.42;cursor:pointer;transition:background-color .12s}
+.opt input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.opt .n{display:none}
+.opt:hover{background:var(--wash)}
+.opt.on{background:var(--k);font-weight:500}
+.opt:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:-3px;z-index:1}
+.tog{display:none}
+.calc{margin-top:4px;font-size:13px}
+.calc summary{cursor:pointer;color:var(--accent);text-decoration:underline;text-underline-offset:3px;padding-block:5px}
+.calc .in{display:grid;gap:8px;padding-block:6px}
+.calc .field{font-size:13px}.calc .field input{min-height:40px}.calc .btn{min-height:40px}
+.key{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:12px;font-size:14px}
+.key span{display:flex;align-items:center;gap:8px}
+.key i{width:26px;height:14px;background:var(--b);border:1px solid var(--bl)}
+
+/* live panel (Figure 4) */
+.panel{position:sticky;top:20px}
+@media(min-width:1121px){
+  .sheetcol{grid-column:1;min-width:0}
+  .panel{grid-column:2}
+}
+@media(min-width:1121px) and (max-height:750px){.panel .cap{display:none}.panel{top:4px}.score{padding-top:8px;margin-bottom:6px}#radar{max-height:calc(100vh - 385px)}.panel .btn{min-height:38px}}
+.score{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid var(--rule-strong);padding:13px 0 12px;margin-bottom:14px}
+.total{display:flex;align-items:baseline;gap:8px;font-family:var(--serif);font-weight:300;line-height:.72;letter-spacing:-.04em}
+.total b{font-weight:300;font-size:4.75rem}
+.total span{font-size:1.7rem;color:var(--muted);letter-spacing:-.02em}
+.state{font-size:15px;text-align:right;color:var(--muted)}
+#radar{display:block;width:100%;height:auto;margin-top:6px}
+#radar text{font-family:var(--sans)}
+.lobe{stroke-width:var(--sw,2.2)}
+.slot,.peek,.pnext{display:none}
+.dom{margin-top:12px}
+.dom>div{display:grid;grid-template-columns:6.2em minmax(0,1fr) 3.4em;gap:12px;align-items:center;padding:7px 0;border-top:1px solid var(--rule);font-size:15px}
+.dom .t{height:12px;background:var(--wash);position:relative}
+.dom .t i{position:absolute;inset:0 auto 0 0;background:var(--b);border-right:2px solid var(--bl);transition:width .25s}
+.dom .t i.z{border:0}
+.dom span:last-child{text-align:right}
+
+/* phone summary */
+.dock{display:none}
+
+/* ---------- sections ---------- */
+section{margin-top:clamp(48px,6vw,84px)}
+.sech{border-top:3px solid #b9bfbd;padding-top:14px;margin-bottom:18px}
+.lead{max-width:70ch;margin-top:8px}
+.sub{margin-top:32px}.stog{display:none}
+.tools{margin-top:10px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.acts .btn{padding-inline:8px}.acts #print{grid-column:1/-1}
+.msg{margin-top:8px;font-size:15px}.msg:empty{display:none}
+.msg button{margin-left:6px}
+textarea{width:100%;border:1px solid var(--rule-strong);border-radius:4px;padding:10px;font-size:14px;background:#fff}
+
+.plist{width:100%;border-collapse:collapse}.plist td{padding:5px 10px 5px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.plist td:first-child{font-weight:600;width:42%}.plist i{display:inline-block;width:22px;font-style:normal;font-weight:600;text-align:center;background:var(--k)}
+#plist{display:none}
+
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:26px 56px;margin-top:8px}
+.cols p{max-width:66ch;margin-top:6px}
+.refs{padding-left:1.2em;margin:8px 0 0;max-width:100ch;font-size:15px}.refs li{margin-bottom:8px}
+footer{margin-top:56px;border-top:1px solid var(--rule);padding-block:20px 40px;font-size:14px;color:var(--muted)}
+footer p{max-width:90ch}
+.printhead{display:none}
+
+/* ---------- narrower ---------- */
+@media(max-width:1120px){
+  .work{grid-template-columns:minmax(0,1fr)}
+  .panel{position:static;margin-top:44px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:0 40px;align-items:center}
+  .panel .fig{grid-column:2;grid-row:1/4}
+  .tools{margin-top:20px}
+  .score{margin-bottom:0}.dom{margin-top:0}.dom>div:first-child{border-top:0}
+  .dock{display:flex;position:fixed;inset:auto 0 0 0;z-index:20;align-items:center;gap:16px;background:#fff;border-top:1px solid var(--rule-strong);padding:8px max(16px,env(safe-area-inset-left,0px)) calc(8px + env(safe-area-inset-bottom,0px))}
+  .dock .dt{font-family:var(--serif);font-size:1.9rem;letter-spacing:-.03em;line-height:1}.dock .dt small{font-size:1rem;color:var(--muted)}
+  .dock .dn{font-size:14px;color:var(--muted);flex:1}
+  .dmini{width:46px;height:46px;--sw:5}.dmini text{display:none}
+  .dock{transition:transform .2s,visibility .2s}.dock.away{transform:translateY(100%);visibility:hidden}
+  body{padding-bottom:64px}
+}
+@media(max-width:760px){
+  /* compact fields; the text stays 16px because iOS zooms the page into anything smaller */
+  .ctx{grid-template-columns:1fr 1fr;gap:8px 10px;margin-bottom:16px}
+  .ctx .field{font-size:12.5px;gap:2px}
+  .ctx .field select,.ctx .field input{min-height:36px;padding:4px 8px}
+  .ctx .field select{padding-right:24px;background-position:right 8px center;background-size:10px auto}
+  .sheet{border:0}
+  .hdr{display:none}
+  .row{display:block;position:relative;border:1px solid var(--rule-strong);padding-left:12px;margin-bottom:14px}
+  .row+.row{border-top:1px solid var(--rule-strong)}
+  .bar{position:absolute;inset:0 auto 0 0;width:12px}
+  .opt{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;min-height:46px;align-items:center;border-left:0;border-top:1px solid var(--rule);font-size:15px}
+  .opt .n{display:block;font-weight:600;text-align:center;background:var(--k);line-height:22px}
+  .opt.on .n{background:none}
+  /* each attribute is a closed box showing its name and, once rated, the chosen description; a tap opens it */
+  .row{margin-bottom:8px}
+  .att{padding-right:44px}
+  .row.open .att{position:relative}
+  .tog{display:block;position:absolute;inset:0;width:100%;border:0;padding:0;background:none;cursor:pointer;z-index:2}
+  .tog:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+  .tog::after{content:"";position:absolute;right:18px;top:15px;width:8px;height:8px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .15s}
+  .row.open .tog::after{transform:translateY(4px) rotate(225deg)}
+  .calc{position:relative;z-index:3}
+  .row:not(.open) .opt:not(.on),.row:not(.open) .opt input,.row:not(.open) .att small,.row:not(.open) .calc{display:none}
+  .row:not(.open) .opt{min-height:0;padding-block:8px;border-top:0}
+  /* The score panel is pinned to the bottom edge with only its top strip showing (sticky with a negative offset),
+     then scrolls into its own place after the last attribute. The radar is the same drawing throughout: the script
+     scales it from the strip's slot to full size as the panel comes into view. Tapping the strip raises the panel. */
+  .work{display:block}
+  .panel{--strip:64px;display:block;position:sticky;top:auto;z-index:6;bottom:calc(var(--show,var(--strip)) - var(--ph,640px));margin:32px -16px 0;padding:0 16px 20px;background:var(--page);border-top:1px solid var(--rule-strong)}
+  .panel.anim{transition:bottom .3s cubic-bezier(.2,.7,.2,1)}
+  .panel:not(.landed){box-shadow:0 -6px 18px rgba(20,35,45,.09)}
+  .panel .score{position:relative;height:var(--strip);padding:0;margin:0;align-items:center;gap:12px;border-bottom:0}
+  .panel .total b{font-size:2.5rem}.panel .total span{font-size:1.05rem}
+  .panel .state{flex:1;text-align:left;font-size:14px;line-height:1.3}
+  .slot{display:block;flex:none;width:46px;height:46px}
+  .peek{display:block;position:absolute;inset:0 -16px;border:0;background:none;cursor:pointer;z-index:2}
+  .peek::before{content:"";position:absolute;top:6px;left:50%;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:#b9bfbd}
+  .peek:focus-visible{outline:3px solid var(--accent);outline-offset:-4px}
+  .landed .peek{display:none}
+  .pnext{display:block;position:relative;z-index:3;padding-inline:14px}
+  .pnext{transition:opacity .15s,visibility .15s}.full .pnext.done{opacity:0;visibility:hidden} /* nothing left to jump to once the panel is open */
+  .panel .total{white-space:nowrap;gap:5px}
+  #radar{position:relative;z-index:1;margin-top:0;transform-origin:50% 47.95%;pointer-events:none;will-change:transform}
+  #radar text{opacity:var(--lab,1)}
+  .dom{margin-top:12px}.dom>div:first-child{border-top:1px solid var(--rule)}
+  .cols{grid-template-columns:minmax(0,1fr)}
+}
+/* phones, on screen only (a printout must never lose a closed section): method and references start closed */
+@media screen and (max-width:760px){
+  #method{margin-top:20px}.sub{margin-top:0}
+  .fsec .sech,.subh{position:relative;border-top:1px solid var(--rule-strong);padding:16px 40px 16px 0;margin:0}
+  .fsec h2,.subh h3{font-family:var(--serif);font-weight:300;font-size:1.6rem;line-height:1.15;letter-spacing:-.02em}
+  .stog{display:block;position:absolute;inset:0;width:100%;border:0;padding:0;background:none;cursor:pointer}
+  .stog:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+  .stog::after{content:"";position:absolute;right:8px;top:24px;width:10px;height:10px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .15s}
+  .fsec.open .stog::after{transform:translateY(4px) rotate(225deg)}
+  .fsec:not(.open) .sbody{display:none}
+  .fsec.open{padding-bottom:28px}
+  footer{margin-top:0}
+}
+@media(max-width:350px){.panel .score{gap:8px}.panel .state{font-size:12.5px}.pnext{padding-inline:10px}.panel .total b{font-size:2.1rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* ---------- one-page report ---------- */
+@media print{
+  @page{margin:11mm 14mm}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{padding:0;font-size:11pt;background:#fff}
+  .mast,.setup,.sheetcol,.dock,.tools,#method,.lead{display:none!important}
+  .wrap{padding:0}
+  .printhead{display:block;border-bottom:2px solid var(--bar);padding-bottom:8px;margin-bottom:16px}
+  .printhead h2{font-size:22pt}
+  .work{display:block}
+  .panel{position:static;margin:0;display:grid;grid-template-columns:1fr 1.2fr;gap:0 24px;align-items:center}
+  .panel .fig{grid-column:2;grid-row:1/4}
+  .panel .fig .cap{display:none}
+  .score{margin-bottom:0}.dom{margin-top:0}.dom>div:first-child{border-top:0}
+  #radar{max-height:222px;transform:none!important}#radar text{opacity:1!important}.lobe{stroke-width:2.2}.slot,.peek,.pnext{display:none!important}.total b{font-size:4.6rem}section{margin-top:12px}#plist{display:block;margin-top:14px;font-size:9.5pt;line-height:1.35}.plist tr{break-inside:avoid}
+  footer{margin-top:8px;padding:6px 0 0;font-size:8pt}
+}
+</style>
+</head>
+<body>
+
+<header class="mast wrap">
+  <div class="line">
+    <span class="org">SVIN Mission Thrombectomy</span>
+    <a class="toplink" href="global/">See global scores</a>
+  </div>
+  <div class="head">
+    <h1>Mechanical Thrombectomy Access Score</h1>
+    <p>Start with your country, region, role and year. Then, for each of the 12 attributes below, select the description that best fits your country or region. See the <button class="link" type="button" data-ex="fig4">paper's worked example</button> for guidance.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="printhead"><h2>Mechanical Thrombectomy Access Score</h2><p id="ph"></p></div>
+
+  <div class="setup" id="sheet">
+    <div class="ctx" id="ctx">
+      <label class="field">Country<select id="country" required aria-describedby="n-country"><option value="">Select a country</option></select><span class="need" id="n-country" hidden>Select a country</span></label>
+      <label class="field">Region or state<input id="region" type="text" required list="areas" autocomplete="off" maxlength="80" placeholder="Or “Whole country”" aria-describedby="n-region"><span class="need" id="n-region" hidden>Enter a region, or “Whole country”</span></label>
+      <label class="field">Your role<select id="role" required aria-describedby="n-role"><option value="">Select a role</option><option>Vascular neurologist</option><option>Neurointerventionalist</option><option>Neurosurgeon</option><option>Emergency physician</option><option>EMS leader</option><option>Hospital administrator</option><option>Ministry or public health official</option><option>Other</option></select><span class="need" id="n-role" hidden>Select a role</span></label>
+      <label class="field">Year<input id="year" type="number" required inputmode="numeric" min="2015" max="2100" step="1" aria-describedby="n-year"><span class="need" id="n-year" hidden>Enter a year</span></label>
+    </div>
+    <datalist id="areas"><option value="Whole country"></option></datalist>
+    <div class="ex" id="ex"></div>
+  </div>
+
+  <div class="work">
+    <div class="sheetcol">
+      <div class="sheet" id="form">
+        <div class="hdr" aria-hidden="true"><span></span><span>Attribute</span><span class="h k0">0</span><span class="h k1">1</span><span class="h k2">2</span><span class="h k3">3</span></div>
+        <div id="rows"></div>
+      </div>
+      <div class="key"><span>Primary access barrier</span><span class="b0"><i></i>Information</span><span class="b1"><i></i>Physical</span><span class="b2"><i></i>Financial</span></div>
+      <p class="cap"><b>Abbreviations.</b> CTA, computed tomography angiogram; DIDO, door in door out; ED, emergency department; EMS, emergency medical services; LVO, large vessel occlusion; MT, mechanical thrombectomy.</p>
+    </div>
+
+    <aside class="panel" aria-label="Current score">
+      <div class="score">
+        <p class="total"><b id="tot">0</b><span>/ 36</span></p>
+        <p class="state" id="state"></p>
+        <span class="slot" id="slot" aria-hidden="true"></span>
+        <button class="peek" id="peek" type="button" aria-expanded="false" aria-label="Show score and radar map"></button>
+        <button class="btn primary pnext" id="pgo" type="button">Next</button>
+      </div>
+      <div class="fig">
+        <svg id="radar" viewBox="0 22 372 292" role="img" aria-labelledby="rdesc"></svg>
+        <p id="rdesc" class="sr"></p>
+        <p class="cap" style="margin-top:2px"><b>Radar map.</b> Axes grouped by access barrier.</p>
+      </div>
+      <div class="dom" id="dom"></div>
+      <div class="tools">
+        <div class="acts">
+        <button id="print" class="btn" type="button">Print or save as PDF</button>
+        <button id="copy" class="btn" type="button">Copy summary</button>
+        <button id="clear" class="btn" type="button">Clear ratings</button>
+        </div>
+        <p class="msg" id="msg" role="status"></p>
+        <textarea id="out" rows="6" readonly aria-label="Text to copy" hidden></textarea>
+      </div>
+    </aside>
+
+    <div id="plist"></div><!-- printout only: all 12 ratings -->
+  </div><!-- /.work: the score panel is sticky beside the sheet -->
+
+  <section id="method">
+    <div class="fsec">
+    <div class="sech"><h2>Method</h2><button class="stog" type="button" aria-expanded="false" aria-controls="mbody" aria-label="Method"></button></div>
+    <div class="cols sbody" id="mbody">
+      <div><h3>How the score was built</h3><p>A systematic review (MEDLINE, Embase and Web of Science to May 2021; 2,864 abstracts screened, 121 studies included) identified 34 attributes that may drive access. In 2022, six experts in vascular neurology and emergency medicine reduced these to 12 in a modified Delphi process, with 50% agreement as the threshold for consensus.</p></div>
+      <div><h3>How it is scored</h3><p>Each attribute is rated from 0 (worst) to 3 (best) and the 12 ratings are added. The paper's abstract describes the attributes as weighted, but the published sheet assigns no item weights, so each counts equally here. Each attribute is colored by its primary access barrier, although it may involve more than one.</p></div>
+      <div><h3>How to read it</h3><p>No cut-points for the total have been published, so this page does not label a total as good or poor. The score is designed to locate barriers. The paper's example names attributes rated 1 as targets for improvement. The authors state that the score “will need further validation in a prospective study.”</p></div>
+      <div><h3>Gaps in the published bands</h3><p>For EMS utilization and coverage, 66% to 67% is unassigned; choose the nearer band. For MT operators, 7% falls in two bands; the index calculator assigns it to level 2.</p></div>
+      <div><h3>MT operator availability index</h3><p>Number of MT operators ÷ (estimated thrombectomy-eligible LVOs per year ÷ 50) × 100, from the MT-GLASS study cited in the paper.</p></div>
+    </div>
+    </div>
+    <div class="sub fsec"><div class="subh"><h3>References</h3><button class="stog" type="button" aria-expanded="false" aria-controls="refbody" aria-label="References"></button></div>
+      <ol class="refs sbody" id="refbody">
+        <li>Aroor SR, Zevallos CB, Asif KS, et al. Mechanical Thrombectomy Access Score: a systematic review and modified Delphi of global barriers to endovascular therapy. Stroke. 2025;56(1):158-167. <a href="https://doi.org/10.1161/STROKEAHA.124.047805">doi:10.1161/STROKEAHA.124.047805</a></li>
+        <li>Al-Mufti F, Najdawi Z, Elfil M, et al. You cannot manage what you do not measure: advances in global stroke interventions and the role of the Mechanical Thrombectomy Access Score. Cardiol Rev. 2025;33(6):467-469. <a href="https://doi.org/10.1097/CRD.0000000000000914">doi:10.1097/CRD.0000000000000914</a></li>
+      </ol></div>
+  </section>
+
+  <footer><p>For health-system assessment, not for decisions about individual patients.</p></footer>
+</main>
+
+<div class="dock"><span class="dt"><span id="dtot">0</span> <small>/ 36</small></span><span class="dn" id="dn"></span><svg class="dmini" id="dmini" viewBox="76 52 220 220" aria-hidden="true"></svg><button class="btn primary" id="dgo" type="button">Next</button></div>
+<p class="sr" id="live" role="status"></p>
+
+<script>
+(()=>{
+'use strict';
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const BAR=['Information','Physical','Financial'];
+
+/* Figure 3, in published order. Descriptors are the sheet's own words: do not paraphrase.
+   s = label on the radar, as in Figure 4. */
+const I=[
+ {id:'edu',b:0,s:['Public education'],n:'Public education programs in stroke',h:'',a:['None','Only in local urban centers','Regional programs including rural campaigns','Local, regional, and national campaigns']},
+ {id:'ems',b:2,s:['EMS utilization'],n:'EMS utilization',h:'Percentage of stroke patients brought in by EMS',a:['<10%','10-32%','33-66%','>67%']},
+ {id:'lvo',b:0,s:['Prehospital','LVO screening'],n:'Prehospital LVO specific screening and triage protocols',h:'Stroke center: designated as such by the local or regional regulating body',a:['EMS transport to the nearest hospital (and not designated stroke center)','EMS transport to the nearest available stroke center','LVO screening based bypass, but inconsistently followed','LVO screening based bypass, consistently followed']},
+ {id:'trn',b:1,s:['Transportation','strategy'],n:'Availability of transportation strategies',h:'Including interhospital transport',a:['No communication between EMS and hospital or between two hospitals prior to transfer','Unofficial communication for EMS and between hub and spoke providers','Official hub and spoke transport protocols and EMS transport protocols','Regional policy for transfer that monitors DIDO and transfer times']},
+ {id:'edt',b:0,s:['ED triage','protocols'],n:'Emergency department stroke triage protocols',h:'Includes the code stroke alert process',a:['No protocols','Inconsistent protocols or performed at only a minority of EDs','Consistently performed by most EDs that receive patients with stroke','Consistently performed with prenotification from EMS']},
+ {id:'cta',b:0,s:['Vascular','imaging'],n:'Imaging including CTA',h:'Vascular imaging for emergent LVO detection',a:['Rarely performed','Performed only at thrombectomy-capable centers','Consistently performed at both thrombectomy-capable and primary stroke centers','Routinely performed as part of the code stroke protocol in majority of centers (including centers that do not give thrombolysis)']},
+ {id:'edx',b:1,s:['Stroke-trained','providers'],n:'Stroke trained providers in the ED',h:'For example, neurologists or emergency physicians with stroke expertise',a:['Not available','Only few EDs receiving stroke patients are staffed with stroke experts','Majority of EDs receiving stroke patients staffed with stroke experts','Always staffed with stroke experts']},
+ {id:'tel',b:1,s:['Telestroke'],n:'Telestroke networks',h:'In the absence of in-house neurologists',a:['Not available','Available in only a few EDs or inconsistently used','Frequently used by most EDs, but no established network (either over phone or text)','Established telestroke consult network in most EDs']},
+ {id:'ops',b:1,s:['MT operators'],n:'Availability of MT operators',h:'MT operator availability index',a:['<2%','2-7%','7-25%','>25%']},
+ {id:'ctr',b:1,s:['Thrombectomy','center'],n:'Access to thrombectomy center in the region',h:'',a:['None','One to a few in a large urban region','Several centers in most urban regions','Centers in urban and rural regions']},
+ {id:'dev',b:2,s:['Devices'],n:'Availability of devices for MT',h:'',a:['None','Only single option','Limited options','Many devices available']},
+ {id:'cov',b:2,s:['Insurance'],n:'Government and health insurance coverage for MT',h:'Percentage of procedures reimbursed',a:['<10%','10-32%','33-66%','>67%']}
+];
+/* Figure 4, clockwise from the top: axes grouped by barrier */
+const ORD=['edu','lvo','edt','cta','tel','trn','edx','ops','ctr','dev','cov','ems'].map(id=>I.findIndex(x=>x.id===id));
+const EX={
+ fig4:{t:"The paper's worked example: a hypothetical region scoring 22",cc:'',year:'',s:[2,2,1,2,3,2,2,1,2,2,2,1]}
+};
+
+/* ---------- storage ---------- */
+const DKEY='mtas.draft.v2';
+const st={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}};
+const okS=s=>Array.isArray(s)&&s.length===12&&s.every(v=>v===null||[0,1,2,3].includes(v));
+
+/* ---------- countries: ISO 3166-1 alpha-2 ---------- */
+const CC='AD AE AF AG AL AM AO AR AT AU AZ BA BB BD BE BF BG BH BI BJ BN BO BR BS BT BW BY BZ CA CD CF CG CH CI CL CM CN CO CR CU CV CY CZ DE DJ DK DM DO DZ EC EE EG ER ES ET FI FJ FM FR GA GB GD GE GH GM GN GQ GR GT GW GY HK HN HR HT HU ID IE IL IN IQ IR IS IT JM JO JP KE KG KH KI KM KN KP KR KW KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MG MH MK ML MM MN MR MT MU MV MW MX MY MZ NA NE NG NI NL NO NP NR NZ OM PA PE PG PH PK PL PR PS PT PW PY QA RO RS RU RW SA SB SC SD SE SG SI SK SL SM SN SO SR SS ST SV SY SZ TD TG TH TJ TL TM TN TO TR TT TV TW TZ UA UG US UY UZ VA VC VE VN VU WS XK YE ZA ZM ZW'.split(' ');
+let DN=null;try{DN=new Intl.DisplayNames(['en'],{type:'region'})}catch{}
+const cname=c=>{try{return DN?.of(c)||c}catch{return c}};
+$('country').insertAdjacentHTML('beforeend',CC.map(c=>[c,cname(c)]).sort((a,b)=>a[1].localeCompare(b[1])).map(([c,n])=>`<option value="${c}">${esc(n)}</option>`).join(''));
+
+/* ---------- maths ---------- */
+const sum=a=>a.reduce((s,v)=>s+(v??0),0);
+const opLevel=ix=>ix<2?0:ix<7?1:ix<=25?2:3;
+
+/* ---------- state ---------- */
+const thisYear=new Date().getFullYear();
+const blank=()=>({cc:'',region:'',role:'',year:String(thisYear),s:Array(12).fill(null)});
+let cur=blank(),mode=null; /* mode: null, or the key of the worked example on screen */
+const d0=st.get(DKEY,null);if(d0&&okS(d0.s))cur={...blank(),...d0};
+const view=()=>mode?EX[mode].s:cur.s;
+
+/* ---------- sheet ---------- */
+const helper=`<details class="calc"><summary>Calculate the index</summary><div class="in"><label class="field">MT operators<input id="op-n" type="number" min="0" inputmode="numeric"></label><label class="field">Eligible LVOs per year<input id="op-l" type="number" min="1" inputmode="numeric"></label><button id="op-go" class="btn" type="button">Use this index</button><span id="op-r" role="status"></span></div></details>`;
+$('rows').innerHTML=I.map((x,i)=>`<div class="row b${x.b}" id="r-${x.id}" role="radiogroup" aria-labelledby="h-${x.id}"><div class="bar"></div><div class="att"><b id="h-${x.id}">${esc(x.n)}<span class="sr">, ${BAR[x.b]} barrier</span></b>${x.h?`<small>${esc(x.h)}</small>`:''}${x.id==='ops'?helper:''}<button type="button" class="tog" data-i="${i}" aria-expanded="false"></button></div>${x.a.map((t,l)=>`<label class="opt k${l}"><input type="radio" name="q-${x.id}" data-i="${i}" value="${l}" aria-label="${l}: ${esc(t)}"><span class="n">${l}</span><span>${esc(t)}</span></label>`).join('')}</div>`).join('');
+const rowEl=i=>$('r-'+I[i].id);
+
+/* ---------- radar: three lobes, one per barrier, as in Figure 4 ---------- */
+const CX=186,CY=162,R=106,NS='var(--rule-strong)';
+const P=(v,k)=>{const a=-Math.PI/2+k*Math.PI/6,r=R*v/3;return[CX+r*Math.cos(a),CY+r*Math.sin(a)]};
+const pts=a=>a.map(p=>p.map(n=>n.toFixed(1)).join()).join(' ');
+const LOBE=BAR.map((_,b)=>ORD.map((i,k)=>I[i].b===b?k:-1).filter(k=>k>=0));
+const FILL=['var(--info)','var(--phys)','var(--fin)'],LINE=['var(--info-line)','var(--phys-line)','var(--fin-line)'];
+function drawRadar(val,raw){
+ let g='';
+ LOBE.forEach((ks,b)=>{const c=Math.cos(Math.PI/12)*3,e=[[CX,CY],P(c,ks[0]-.5)];ks.forEach((k,j)=>{e.push(P(3,k));e.push(P(c,k+.5))});g+=`<polygon points="${pts(e)}" fill="${FILL[b]}" opacity=".26"/>`});
+ for(let r=1;r<=3;r++)g+=`<polygon points="${pts(ORD.map((_,k)=>P(r,k)))}" fill="none" stroke="${NS}" stroke-width="${r===3?1:.6}"/>`;
+ ORD.forEach((_,k)=>{const[x,y]=P(3,k);g+=`<line x1="${CX}" y1="${CY}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${NS}" stroke-width=".5"/>`});
+ LOBE.forEach((ks,b)=>{const q=ks.filter(k=>raw[ORD[k]]!==null);if(!q.length)return;g+=`<polygon points="${pts([[CX,CY],...q.map(k=>P(val[ORD[k]],k))])}" fill="${FILL[b]}" fill-opacity=".9" stroke="${LINE[b]}" class="lobe" stroke-linejoin="round"/>`});
+ ORD.forEach((i,k)=>{if(raw[i]===null)return;const[x,y]=P(val[i],k);g+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.4" fill="${LINE[I[i].b]}"/>`});
+ for(let r=1;r<=3;r++){const[x,y]=P(r,0);g+=`<text x="${x-5}" y="${y+4}" text-anchor="end" font-size="11" fill="var(--muted)" stroke="var(--page)" stroke-width="3" paint-order="stroke">${r}</text>`}
+ ORD.forEach((i,k)=>{const a=-Math.PI/2+k*Math.PI/6,c=Math.cos(a),s=Math.sin(a),L=I[i].s,v=raw[i],x=CX+(R+9)*c,an=c>.2?'start':c<-.2?'end':'middle';
+  const lines=[...L];let y=CY+(R+9)*s+4;if(lines.length>1)y+=s<-.5?-9:s>.5?0:-6;if(s>.9)y+=8;else if(s>.8)y+=4;if(s<-.9)y-=12;
+  g+=`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${an}" font-size="12.5" fill="${v===null?'var(--muted)':'var(--ink)'}">${lines.map((t,j)=>`<tspan x="${x.toFixed(1)}" dy="${j?14:0}">${t}${j===lines.length-1&&v!==null?` <tspan font-weight="600">${v}</tspan>`:''}</tspan>`).join('')}</text>`});
+ $('radar').innerHTML=g;$('dmini').innerHTML=g;
+}
+let shown=Array(12).fill(0),raf=0;
+function radar(){
+ const raw=view(),to=raw.map(v=>v??0),from=[...shown],t0=performance.now();cancelAnimationFrame(raf);
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches||document.hidden||to.every((v,i)=>v===from[i])){shown=to;drawRadar(to,raw)}
+ else{const step=t=>{const p=Math.min(1,Math.max(0,(t-t0)/260)),e=1-(1-p)**3;shown=from.map((f,i)=>f+(to[i]-f)*e);drawRadar(shown,raw);if(p<1)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
+ $('rdesc').textContent='Radar map by access barrier. '+BAR.map((n,b)=>n+': '+LOBE[b].map(k=>`${I[ORD[k]].s.join(' ')} ${raw[ORD[k]]??'not rated'}`).join(', ')).join('. ')+'.';
+}
+
+/* ---------- render ---------- */
+function render(){
+ const v=view(),n=v.filter(x=>x!==null).length,t=sum(v),done=n===12;
+ I.forEach((x,i)=>{const r=rowEl(i);r.querySelectorAll('.opt').forEach((o,l)=>{o.classList.toggle('on',v[i]===l);o.firstElementChild.checked=v[i]===l});r.querySelector('.tog').setAttribute('aria-label',`${x.n}, ${v[i]===null?'not rated':`rated ${v[i]}: ${x.a[v[i]]}`}`)});
+ const src=mode?{cc:EX[mode].cc,region:'',role:'',year:EX[mode].year}:cur;
+ $('country').value=src.cc;if(document.activeElement!==$('region'))$('region').value=src.region;$('role').value=src.role;if(document.activeElement!==$('year'))$('year').value=src.year;
+ ['country','region','role','year'].forEach(k=>$(k).disabled=!!mode);
+ $('tot').textContent=$('dtot').textContent=t;
+ $('state').textContent=`${n} of 12 rated`;
+ $('dn').textContent=`${n} of 12 rated`;$('dgo').textContent=$('pgo').textContent=done?'Score':'Next';$('pgo').classList.toggle('done',done);
+ $('ex').className='ex on';$('ex').hidden=!mode;
+ $('ex').innerHTML=mode?`<span>${esc(EX[mode].t)}</span><button class="link" type="button" data-ex="">${cur.s.some(x=>x!==null)?'Return to my ratings':'Start my own'}</button>`:'';
+ $('dom').innerHTML=BAR.map((p,b)=>{const ix=I.map((x,i)=>x.b===b?i:-1).filter(i=>i>=0),mx=ix.length*3,s=ix.reduce((a,i)=>a+(v[i]??0),0);return`<div class="b${b}"><span>${p}</span><span class="t"><i class="${s?'':'z'}" style="width:${s/mx*100}%"></i></span><span>${s} / ${mx}</span></div>`}).join('');
+ const place=mode?'Hypothetical example from the paper':[cname(cur.cc||'')&&cur.cc?cname(cur.cc):'Country not given',cur.region].filter(Boolean).join(', ');
+ $('ph').textContent=[place,src.year,src.role].filter(Boolean).join('; ')+(done?'':' (incomplete)');
+ /* printout: every rating with its description */
+ $('plist').innerHTML=`<table class="plist"><tbody>${I.map((x,i)=>`<tr><td>${esc(x.n)}</td><td>${v[i]===null?'':`<i class="k${v[i]}">${v[i]}</i>`}</td><td>${v[i]===null?'Not rated':esc(x.a[v[i]])}</td></tr>`).join('')}</tbody></table>`;
+ radar();
+ if(!mode)st.set(DKEY,cur);
+}
+
+/* ---------- actions ---------- */
+const say=(t,id='msg')=>{$(id).textContent=t};
+/* phones: boxes open and close independently */
+const phone=matchMedia('(max-width:760px)');
+const setOpen=(i,on)=>{const r=rowEl(i);r.classList.toggle('open',on);r.querySelector('.tog').setAttribute('aria-expanded',on)};
+const toRow=i=>{const r=rowEl(i);setOpen(i,true);r.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});r.querySelector(phone.matches?'.tog':'input').focus({preventScroll:true})};
+let touchT=0;document.addEventListener('pointerdown',()=>{touchT=performance.now()},true);
+/* country, region, role and year are required before anything can be rated, copied or printed */
+const FIELDS=['country','region','role','year'];
+const flag=(k,bad)=>{$(k).toggleAttribute('aria-invalid',bad);if(bad)$(k).setAttribute('aria-invalid','true');$('n-'+k).hidden=!bad};
+const filled=k=>$(k).value.trim()!==''&&$(k).checkValidity();
+function ready(){
+ const bad=FIELDS.filter(k=>!filled(k));FIELDS.forEach(k=>flag(k,bad.includes(k)));
+ if(!bad.length)return true;
+ if(phone.matches)raise(false);
+ $('live').textContent='Fill in country, region, role and year first.';
+ $(bad[0]).focus({preventScroll:true});$('ctx').scrollIntoView({block:'center',behavior:still.matches?'auto':'smooth'});
+ return false;
+}
+function rate(i,l){
+ if(mode){mode=null;render()} /* never mix example ratings into the user's own */
+ if(!ready()){render();return false}
+ cur.s[i]=l;
+ render();$('live').textContent=`Total ${sum(cur.s)} of 36, ${cur.s.filter(x=>x!==null).length} of 12 rated`;
+ return true;
+}
+$('rows').addEventListener('change',e=>{const t=e.target;if(t.type!=='radio')return;const i=+t.dataset.i;if(rate(i,+t.value)&&phone.matches&&performance.now()-touchT<900){setOpen(i,false);const b=rowEl(i).querySelector('.tog');b.focus({preventScroll:true});if(b.getBoundingClientRect().top<0)rowEl(i).scrollIntoView({block:'start'})}}); /* close only after a tap, so arrow keys keep every option */
+$('rows').addEventListener('click',e=>{const b=e.target.closest('.tog');if(b)setOpen(+b.dataset.i,b.getAttribute('aria-expanded')!=='true')});
+$('op-go').addEventListener('click',()=>{const n=$('op-n').value,l=+$('op-l').value;if(n===''||+n<0||!(l>0)){say('Enter the number of operators and the eligible LVOs per year.','op-r');return}const ix=Math.round(+n/(l/50)*1e8)/1e6,k=opLevel(ix);if(rate(8,k))say(`Index ${ix.toFixed(1)}%: level ${k}.`,'op-r')});
+[['country','cc'],['region','region'],['role','role'],['year','year']].forEach(([id,k])=>$(id).addEventListener(id==='region'||id==='year'?'input':'change',()=>{cur[k]=$(id).value;if(filled(id))flag(id,false);render()}));
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(!b)return;mode=b.dataset.ex||null;render();(mode?$('ex').querySelector('button'):document.querySelector('.head [data-ex]')).focus({preventScroll:true})});
+/* the panel's own place is just below the sheet (while pinned, its position on screen is not where it lives) */
+const toScore=()=>scrollTo({top:scrollY+sheetcol.getBoundingClientRect().bottom+12,behavior:still.matches?'auto':'smooth'});
+const openSec=(sec,on)=>{sec.classList.toggle('open',on);sec.querySelector('.stog').setAttribute('aria-expanded',on)};
+document.querySelectorAll('.stog').forEach(b=>b.addEventListener('click',()=>{const f=b.closest('.fsec');openSec(f,!f.classList.contains('open'))}));
+const go=()=>{const i=view().indexOf(null);if(phone.matches)raise(false);if(i<0)toScore();else toRow(i)};
+$('dgo').addEventListener('click',go);$('pgo').addEventListener('click',go);
+async function copy(t,l){$('out').hidden=true;try{await navigator.clipboard.writeText(t);say(l+' copied.')}catch{$('out').value=t;$('out').hidden=false;$('out').focus();$('out').select();say('This browser blocked copying. The text is selected in the box below.')}}
+$('copy').addEventListener('click',()=>{if(!mode&&!ready())return;const v=view();copy([`Mechanical Thrombectomy Access Score: ${sum(v)} / 36${v.includes(null)?' (incomplete)':''}`,$('ph').textContent,'',...I.map((x,i)=>`${x.n}: ${v[i]===null?'not rated':`${v[i]} (${x.a[v[i]]})`}`),'','Aroor et al. Stroke. 2025;56:158-167. doi:10.1161/STROKEAHA.124.047805'].join('\n'),'Summary')});
+$('print').addEventListener('click',()=>{if(mode||ready())window.print()});
+/* print the finished radar, never a frame of its animation */
+addEventListener('beforeprint',()=>{cancelAnimationFrame(raf);shown=view().map(v=>v??0);drawRadar(shown,view())});
+let undo=null;const offer=(t,fn)=>{say(t);undo=fn;const b=document.createElement('button');b.className='link';b.type='button';b.textContent='Undo';b.onclick=()=>{undo?.();undo=null;say('Restored.')};$('msg').append(b)};
+$('clear').addEventListener('click',()=>{if(mode){mode=null;render();return}if(cur.s.every(x=>x===null)){say('There are no ratings to clear.');return}const old={...cur,s:[...cur.s]};cur={...cur,s:Array(12).fill(null)};render();offer('Ratings cleared.',()=>{cur=old;render()})});
+/* ---------- phones: the pinned score panel ---------- */
+const panel=document.querySelector('.panel'),sheetcol=document.querySelector('.sheetcol'),still=matchMedia('(prefers-reduced-motion:reduce)');
+const STRIP=64;let queued=0;
+function place(){
+ queued=0;
+ const pr=panel.getBoundingClientRect(),H=innerHeight,m=$('method').getBoundingClientRect().top<H*.55,rd=$('radar');
+ /* the separate bar is for tablets only, until Method; on phones the panel scrolls away with the page */
+ document.querySelector('.dock').classList.toggle('away',m||phone.matches);
+ if(!phone.matches){rd.style.transform='';rd.style.removeProperty('--lab');rd.style.removeProperty('--sw');return}
+ const landed=pr.top>=sheetcol.getBoundingClientRect().bottom;
+ if(landed&&raised)raise(false);
+ panel.classList.toggle('landed',landed);
+ /* 0 = strip only, 1 = radar fully in view */
+ const fig=rd.parentElement,w=fig.clientWidth,h=w*292/372,full=STRIP+h;
+ let p=Math.min(1,Math.max(0,(H-pr.top-STRIP)/(full-STRIP)));if(still.matches)p=p<1?0:1;
+ const sl=$('slot'),sr=sl.getBoundingClientRect(),k0=sr.width/(w*220/372),k=k0+(1-k0)*p;
+ const dx=(sr.left+sr.width/2)-(pr.left+pr.width/2),dy=(sr.top-pr.top+sr.height/2)-(STRIP+h*.4795);
+ rd.style.transform=p<1?`translate(${(dx*(1-p)).toFixed(2)}px,${(dy*(1-p)).toFixed(2)}px) scale(${k.toFixed(4)})`:'';
+ panel.classList.toggle('full',p>.5);
+ rd.style.setProperty('--lab',Math.max(0,(p-.6)/.4).toFixed(2));rd.style.setProperty('--sw',(5-2.8*p).toFixed(2));
+}
+const ask=()=>{queued||=requestAnimationFrame(place)};
+let raised=false;
+function raise(on){
+ if(on===raised)return;raised=on;
+ const want=Math.min(panel.offsetHeight,innerHeight-48);
+ panel.classList.add('anim');panel.style.setProperty('--show',on?want+'px':'var(--strip)');
+ /* the panel cannot rise above the sheet it belongs to, so near the top of the page bring the sheet up with it */
+ const short=sheetcol.getBoundingClientRect().top-(innerHeight-want);if(on&&short>0)scrollBy({top:short,behavior:still.matches?'auto':'smooth'});
+ $('peek').setAttribute('aria-expanded',on);$('peek').setAttribute('aria-label',on?'Hide score and radar map':'Show score and radar map');
+ const t0=performance.now(),run=()=>{place();if(performance.now()-t0<360)requestAnimationFrame(run);else panel.classList.remove('anim')};requestAnimationFrame(run);
+}
+$('peek').addEventListener('click',()=>raise(!raised));
+document.addEventListener('click',e=>{if(raised&&!panel.contains(e.target))raise(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&raised)raise(false)});
+new ResizeObserver(()=>{panel.style.setProperty('--ph',panel.offsetHeight+'px');ask()}).observe(panel);
+new ResizeObserver(ask).observe(sheetcol);
+addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);
+
+
+render();
+})();
+</script>
+</body>
+</html>

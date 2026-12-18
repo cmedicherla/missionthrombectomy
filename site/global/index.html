@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Global MTAS scores</title>
+<meta name="description" content="World map of published Mechanical Thrombectomy Access Scores by country.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap" rel="stylesheet">
+<style>
+/* tokens and type match ../index.html */
+:root{
+  color-scheme:light;
+  --page:#fefefd; --ink:#16211f; --muted:#5a6664; --rule:#dde2e0; --rule-strong:#a9b1af; --wash:#f4f6f5;
+  --navy:#06264d; --accent:#1d4f87; --bar:#5aa9dc;
+  --l0:#f47b69; --l1:#fdb04e; --l2:#aed873; --l3:#55c487;
+  --info:#fff0c2; --info-line:#b98700;
+  --phys:#b4c6e7; --phys-line:#3f68b5;
+  --fin:#ffaade;  --fin-line:#cf4a9f;
+  --serif:"Newsreader",Georgia,serif; --sans:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:400 16px/1.55 var(--sans);font-variant-numeric:tabular-nums;overflow-x:clip}
+h1,h2{font-family:var(--serif);font-weight:300;letter-spacing:-.03em;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.1rem,4.6vw,3.4rem)}
+h2{font-size:clamp(1.8rem,3vw,2.3rem)}
+h3{font-size:1rem;font-weight:600;margin:0}
+p{margin:0}
+a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}
+button,select,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:1360px;margin-inline:auto;padding-inline:clamp(16px,3.2vw,44px)}
+.mast{padding-top:22px}
+.line{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 16px;padding-bottom:7px;border-bottom:2px solid var(--bar)}
+.org{font-weight:600;color:var(--navy)}
+.toplink{display:inline-flex;align-items:center;min-height:34px;padding:0 13px;border:1px solid var(--accent);border-radius:4px;color:var(--accent);font-size:14px;font-weight:500;text-decoration:none;margin-bottom:2px}
+.toplink:hover{background:var(--accent);color:#fff}
+@media(max-width:520px){.org{font-size:14px}.toplink{font-size:13px;padding:0 9px;min-height:32px}.line{gap:6px 8px}}
+.head{padding-block:clamp(22px,2.6vw,36px) 20px}.head p{max-width:78ch;margin-top:14px}
+.tools{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px 28px;margin-bottom:14px}
+.field{display:grid;gap:4px;font-size:14px;color:var(--muted);width:min(100%,300px)}
+.field select{width:100%;min-height:42px;padding:6px 10px;border:1px solid var(--rule-strong);border-radius:4px;background:#fff;color:var(--ink);font-size:16px}
+.legend{font-size:14px;color:var(--muted);display:flex;align-items:center;gap:10px}
+.ramp{width:170px;height:12px;background:linear-gradient(90deg,#d6e6f4,#5b9bd0 50%,#0b3565)}
+.none{width:22px;height:12px;background:#e6eae8;margin-left:10px}
+.map{position:relative;border:1px solid var(--rule);background:#fff;overflow:hidden}
+.map svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.map.z svg{touch-action:none;cursor:grab}
+.c{fill:#e6eae8;stroke:#fff;stroke-width:.6;vector-effect:non-scaling-stroke}
+.c.s{cursor:pointer}
+.c.on{stroke:var(--ink);stroke-width:1.6}
+.pin{stroke:#fff;stroke-width:1.5;vector-effect:non-scaling-stroke;pointer-events:none}
+.zoom{position:absolute;right:10px;top:10px;display:grid;gap:4px}
+.zoom button{width:36px;height:36px;border:1px solid var(--rule-strong);border-radius:4px;background:#fff;font-size:20px;line-height:1;cursor:pointer}
+.zoom button:hover{border-color:var(--ink)}
+.tip{position:absolute;z-index:3;pointer-events:none;width:max-content;max-width:230px;background:#fff;border:1px solid var(--rule-strong);border-radius:4px;box-shadow:0 4px 14px rgba(20,35,45,.14);padding:9px 12px;font-size:14px;line-height:1.4}
+.tip b{display:block;font-weight:600}.tip .n{font-family:var(--serif);font-weight:300;font-size:2rem;line-height:1.1;letter-spacing:-.03em}.tip .n small{font-size:1rem;color:var(--muted)}
+.tip span{color:var(--muted)}
+h2{margin:44px 0 14px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:14px;font-weight:500;color:var(--muted);padding:0 16px 8px 0;border-bottom:1px solid var(--ink)}
+td{padding:12px 16px 12px 0;border-bottom:1px solid var(--rule);vertical-align:top}td:first-child{font-weight:600}
+.note{font-size:14px;color:var(--muted);max-width:90ch;margin-top:16px}
+footer{margin-top:44px;border-top:1px solid var(--rule);padding-block:20px 40px;font-size:14px;color:var(--muted)}
+@media(max-width:620px){
+  .tip{position:static;max-width:none;width:auto;border:0;border-top:1px solid var(--rule);border-radius:0;box-shadow:none} /* below the small map, not over it */
+  .map{min-height:262px}.hov{display:block}
+  thead{display:none}tr{display:block;padding-block:12px;border-bottom:1px solid var(--rule)}td{display:block;border:0;padding:2px 0}
+  td[data-l]::before{content:attr(data-l) ": ";color:var(--muted)}
+}
+</style>
+</head>
+<body>
+<header class="mast wrap">
+  <div class="line"><span class="org">SVIN Mission Thrombectomy</span><a class="toplink" href="../">Score your country</a></div>
+  <div class="head"><h1>Global scores</h1>
+  <p>Published Mechanical Thrombectomy Access Scores by country, out of 36. <span class="hov">Hover over or tap a country to see its score.</span></p></div>
+</header>
+<main class="wrap">
+  <div class="tools">
+    <label class="field">Find a country<select id="find"><option value="">Select a country</option></select></label>
+    <div class="legend"><span>0</span><span class="ramp"></span><span>36</span><span class="none"></span><span>No score yet</span></div>
+  </div>
+  <div class="map" id="map">
+    <svg id="svg" role="img" aria-label="World map of published scores. The same scores are listed in the table below."></svg>
+    <div class="zoom"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">&minus;</button></div>
+    <div class="tip" id="tip" role="status" hidden></div>
+  </div>
+  <h2>Published scores</h2>
+  <div class="scroll"><table><thead><tr><th>Country</th><th>Score</th><th>Interquartile range</th><th>Raters</th><th>Published</th><th>Source</th></tr></thead><tbody id="tb"></tbody></table></div>
+  <p class="note">Map outlines are from Natural Earth and imply no position on borders or territories.</p>
+</main>
+<footer class="wrap"><p>For health-system assessment, not for decisions about individual patients.</p></footer>
+<script src="map.js"></script>
+<script src="scores.js"></script>
+<script>
+(()=>{'use strict';
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const M=MTAS_MAP,S=MTAS_SCORES;
+let dn=null;try{dn=new Intl.DisplayNames(['en'],{type:'region'})}catch{}
+const name=c=>{try{return c[0]?dn.of(c[0]):c[1]}catch{return c[1]}};
+/* one hue, light to dark: the paper sets no cut-points, so no red/green and no bands */
+const stops=[[214,230,244],[91,155,208],[11,53,101]];
+const shade=v=>{const t=Math.max(0,Math.min(1,v/36))*2,i=Math.min(1,Math.floor(t)),f=t-i;return`rgb(${stops[i].map((a,k)=>Math.round(a+(stops[i+1][k]-a)*f))})`};
+const svg=$('svg'),tip=$('tip'),box=$('map');
+svg.setAttribute('viewBox',`0 0 ${M.w} ${M.h}`);
+svg.innerHTML=M.c.map((c,i)=>{const s=S[c[0]];return`<path class="c${s?' s':''}" data-i="${i}" d="${c[2]}"${s?` style="fill:${shade(s.score)}"`:''}/>`}).join('')
+ +M.c.map((c,i)=>S[c[0]]?`<circle class="pin" data-k="${i}" cx="${c[3]}" cy="${c[4]}" r="5" fill="${shade(S[c[0]].score)}"/>`:'').join('');
+const paths=[...svg.querySelectorAll('.c')];
+$('find').insertAdjacentHTML('beforeend',M.c.map((c,i)=>[name(c),i,c[0]]).filter(x=>x[2]).sort((a,b)=>a[0].localeCompare(b[0])).map(([n,i,k])=>`<option value="${i}">${esc(n)}${S[k]?` (${S[k].score})`:''}</option>`).join(''));
+const html=i=>{const c=M.c[i],s=S[c[0]];return`<b>${esc(name(c))}</b>`+(s?`<div class="n">${s.score} <small>/ 36</small></div><span>Median of ${s.raters} raters, published ${s.year}</span>`:'<span>No score yet</span>')};
+let on=-1;
+function show(i,x,y){
+ if(on>=0)paths[on].classList.remove('on');on=i;if(i<0){tip.hidden=true;return}
+ paths[i].classList.add('on');tip.innerHTML=html(i);tip.hidden=false;
+ const W=box.clientWidth,H=box.clientHeight,w=tip.offsetWidth,h=tip.offsetHeight;
+ tip.style.left=Math.max(4,Math.min(W-w-4,x+14+w>W?x-w-14:x+14))+'px';tip.style.top=Math.max(4,Math.min(H-h-4,y+14+h>H?y-h-14:y+14))+'px';
+}
+/* zoom and drag, by moving the viewBox */
+let v={x:0,y:0,k:1};
+function apply(){
+ const w=M.w/v.k,h=M.h/v.k;v.x=Math.max(0,Math.min(M.w-w,v.x));v.y=Math.max(0,Math.min(M.h-h,v.y));
+ svg.setAttribute('viewBox',`${v.x} ${v.y} ${w} ${h}`);box.classList.toggle('z',v.k>1);
+ const px=w/(svg.clientWidth||M.w);svg.querySelectorAll('.pin').forEach(p=>{p.setAttribute('r',5.5*px);p.style.display=M.c[p.dataset.k][5]/px/px>500?'none':''}); /* pin only while the country is too small to see */
+ $('zout').disabled=v.k<=1;$('zin').disabled=v.k>=12;
+}
+const zoom=(f,cx=v.x+M.w/v.k/2,cy=v.y+M.h/v.k/2)=>{const k=Math.max(1,Math.min(12,v.k*f)),q=v.k/k;v={k,x:cx-(cx-v.x)*q,y:cy-(cy-v.y)*q};apply()};
+$('zin').onclick=()=>{show(-1);zoom(1.8)};$('zout').onclick=()=>{show(-1);zoom(1/1.8)};
+/* the nearest pin within a fingertip wins, so small scored countries are easy to hit */
+function hit(e){
+ const b=svg.getBoundingClientRect(),px=M.w/v.k/b.width,x=v.x+(e.clientX-b.left)*px,y=v.y+(e.clientY-b.top)*px,r=(e.pointerType==='touch'?18:8)*px;
+ let best=-1,d=r;M.c.forEach((c,i)=>{if(S[c[0]]){const q=Math.hypot(c[3]-x,c[4]-y);if(q<d){d=q;best=i}}});
+ if(best<0){const t=document.elementFromPoint(e.clientX,e.clientY);if(t?.dataset?.i)best=+t.dataset.i}
+ return[best,e.clientX-b.left,e.clientY-b.top];
+}
+const pts=new Map();let moved=0,gap=0;
+svg.addEventListener('pointerdown',e=>{pts.set(e.pointerId,[e.clientX,e.clientY]);moved=0;gap=0;if(v.k>1)svg.setPointerCapture(e.pointerId)});
+svg.addEventListener('pointermove',e=>{
+ const p=pts.get(e.pointerId);
+ if(!p){if(e.pointerType!=='touch')show(...hit(e));return}
+ const px=M.w/v.k/svg.clientWidth,dx=e.clientX-p[0],dy=e.clientY-p[1];moved+=Math.abs(dx)+Math.abs(dy);pts.set(e.pointerId,[e.clientX,e.clientY]);
+ if(pts.size===2){const[a,b]=[...pts.values()],g=Math.hypot(a[0]-b[0],a[1]-b[1]),r=svg.getBoundingClientRect();if(gap)zoom(g/gap,v.x+((a[0]+b[0])/2-r.left)*px,v.y+((a[1]+b[1])/2-r.top)*px);gap=g;show(-1)}
+ else if(v.k>1&&moved>4){show(-1);v.x-=dx*px;v.y-=dy*px;apply()}
+});
+const up=e=>{const had=pts.delete(e.pointerId);gap=0;if(had&&moved<=8&&e.type==='pointerup')show(...hit(e))};
+svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
+svg.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')show(-1)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')show(-1)});
+$('find').addEventListener('change',e=>{
+ if(e.target.value===''){show(-1);v={x:0,y:0,k:1};apply();return}
+ const i=+e.target.value,c=M.c[i],k=c[5]>6000?1.6:c[5]>900?3:c[5]>60?5:9;
+ v={k,x:c[3]-M.w/k/2,y:c[4]-M.h/k/2};apply();const px=M.w/v.k/svg.clientWidth;show(i,(c[3]-v.x)/px,(c[4]-v.y)/px);
+});
+addEventListener('resize',()=>{show(-1);apply()});apply();
+const rows=M.c.filter(c=>S[c[0]]).map(c=>[name(c),S[c[0]]]).sort((a,b)=>b[1].score-a[1].score||a[0].localeCompare(b[0]));
+$('tb').innerHTML=rows.map(([n,s])=>`<tr><td>${esc(n)}</td><td data-l="Score">${s.score} / 36</td><td data-l="Interquartile range">${s.iqr.join(' to ')}</td><td data-l="Raters">${s.raters}</td><td data-l="Published">${s.year}</td><td data-l="Source"><a href="https://doi.org/${esc(s.doi)}">${esc(s.source)}</a></td></tr>`).join('');
+})();
+</script>
+</body>
+</html>
