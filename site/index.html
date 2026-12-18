@@ -68,9 +68,14 @@ button,select,input,textarea{font:inherit;color:inherit}
 
 /* ---------- work area ---------- */
 .work{display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:0 44px;align-items:start}
-.ctx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start;margin-top:20px;max-width:880px}
-.aacts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:20px}
-#about-h:focus{outline:0}
+/* as wide as the sheet: panel 372px + gap 44px */
+@media(min-width:1121px){.setup{margin-right:416px}}
+.ctx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 16px;align-items:start;margin-bottom:20px}
+dialog{width:min(460px,calc(100vw - 32px));border:1px solid var(--rule-strong);border-radius:6px;padding:24px;background:var(--page);color:var(--ink)}
+dialog::backdrop{background:rgba(6,38,77,.45)}
+dialog h2{font-size:1.75rem}dialog h2:focus{outline:0}
+.dsum{margin:10px 0 18px}.dacts{display:flex;gap:10px;margin-top:18px}
+.hp{position:absolute;left:-9999px}
 .mast .head p{max-width:78ch;margin-top:14px}
 .mast .head .link{font-size:inherit;min-height:0}
 .ex{display:flex;flex-wrap:wrap;align-items:center;gap:2px 18px;min-height:44px;margin-bottom:20px;font-size:15px;color:var(--muted)}
@@ -138,7 +143,7 @@ section{margin-top:clamp(48px,6vw,84px)}
 .sub{margin-top:32px}.stog{display:none}
 .tools{margin-top:10px}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.acts .btn{padding-inline:8px}.acts #print,.acts #add{grid-column:1/-1}
+.acts .btn{padding-inline:8px}.acts #print,.acts #submit{grid-column:1/-1}
 .msg{margin-top:8px;font-size:15px}.msg:empty{display:none}
 .msg button{margin-left:6px}
 textarea{width:100%;border:1px solid var(--rule-strong);border-radius:4px;padding:10px;font-size:14px;background:#fff}
@@ -170,11 +175,9 @@ footer p{max-width:90ch}
 }
 @media(max-width:760px){
   /* compact fields; the text stays 16px because iOS zooms the page into anything smaller */
-  .ctx{grid-template-columns:1fr 1fr;gap:12px 10px}
-  .ctx .field:nth-child(3n+1){grid-column:1/-1}
-  #about+#method{margin-top:36px}
-  .ctx .field{font-size:13.5px;gap:3px}
-  .ctx .field select,.ctx .field input{min-height:44px;padding:6px 8px}
+  .ctx{grid-template-columns:1fr 1fr;gap:8px 10px;margin-bottom:16px}
+  .ctx .field{font-size:12.5px;gap:2px}
+  .ctx .field select,.ctx .field input{min-height:38px;padding:4px 8px}
   .ctx .field select{padding-right:24px;background-position:right 8px center;background-size:10px auto}
   .sheet{border:0}
   .hdr{display:none}
@@ -239,7 +242,7 @@ footer p{max-width:90ch}
   @page{margin:11mm 14mm}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   body{padding:0;font-size:11pt;background:#fff}
-  .mast,.setup,.sheetcol,.dock,.tools,#about,#method,.lead{display:none!important}
+  .mast,.setup,.sheetcol,.dock,.tools,dialog,#method,.lead{display:none!important}
   .wrap{padding:0}
   .printhead{display:block;border-bottom:2px solid var(--bar);padding-bottom:8px;margin-bottom:16px}
   .printhead h2{font-size:22pt}
@@ -262,7 +265,7 @@ footer p{max-width:90ch}
   </div>
   <div class="head">
     <h1>Mechanical Thrombectomy Access Score</h1>
-    <p>For each of the 12 attributes below, select the description that best fits your country or region. See the <button class="link" type="button" data-ex="fig4">paper's worked example</button> for guidance.</p>
+    <p>Fill in your information, then select the description that best fits your country or region for each of the 12 attributes below. See the <button class="link" type="button" data-ex="fig4">paper's worked example</button> for guidance. When you finish, we welcome you to submit your scores to the MT database.</p>
   </div>
 </header>
 
@@ -270,6 +273,14 @@ footer p{max-width:90ch}
   <div class="printhead"><h2>Mechanical Thrombectomy Access Score</h2><p id="ph"></p><p id="by"></p></div>
 
   <div class="setup" id="sheet">
+    <div class="ctx" id="ctx">
+      <label class="field">Name<input id="name" aria-describedby="n-name" type="text" autocomplete="name" maxlength="80"><span class="need" id="n-name" hidden>Enter your name</span></label>
+      <label class="field">Role<select id="role" aria-describedby="n-role"><option value="">Select a role</option><option>Vascular neurologist</option><option>Neurointerventionalist</option><option>Neurosurgeon</option><option>Emergency physician</option><option>EMS leader</option><option>Hospital administrator</option><option>Ministry or public health official</option><option>Other</option></select><span class="need" id="n-role" hidden>Select a role</span></label>
+      <label class="field">Years of experience<input id="yrs" type="number" inputmode="numeric" min="0" max="70" step="1" aria-describedby="n-yrs"><span class="need" id="n-yrs" hidden>Enter a whole number from 0 to 70</span></label>
+      <label class="field">Country<select id="country" aria-describedby="n-country"><option value="">Select a country</option></select><span class="need" id="n-country" hidden>Select a country</span></label>
+      <label class="field">Region or state<input id="region" aria-describedby="n-region" type="text" autocomplete="off" maxlength="80"><span class="need" id="n-region" hidden>Enter a region, or “Whole country”</span></label>
+      <label class="field">Year<input id="year" type="number" inputmode="numeric" min="2015" max="2100" step="1" aria-describedby="n-year"><span class="need" id="n-year" hidden>Enter a year from 2015 to 2100</span></label>
+    </div>
     <div class="ex" id="ex"></div>
   </div>
 
@@ -299,7 +310,7 @@ footer p{max-width:90ch}
       <div class="dom" id="dom"></div>
       <div class="tools">
         <div class="acts">
-        <button id="add" class="btn primary" type="button" hidden>Add your details (optional)</button>
+        <button id="submit" class="btn primary" type="button">Submit to MT database</button>
         <button id="print" class="btn" type="button">Print or save as PDF</button>
         <button id="copy" class="btn" type="button">Copy summary</button>
         <button id="clear" class="btn" type="button">Clear ratings</button>
@@ -311,21 +322,6 @@ footer p{max-width:90ch}
 
     <div id="plist"></div><!-- printout only: all 12 ratings -->
   </div><!-- /.work: the score panel is sticky beside the sheet -->
-
-  <section id="about" hidden>
-    <div class="sech"><h2 id="about-h" tabindex="-1">Add your details</h2></div>
-    <p class="lead">Optional. Anything you add appears on your printout and copied summary. It stays in this browser and is not sent to anyone.</p>
-    <div class="ctx">
-      <label class="field">Name<input id="name" type="text" autocomplete="name" maxlength="80"></label>
-      <label class="field">Role<select id="role"><option value="">Select a role</option><option>Vascular neurologist</option><option>Neurointerventionalist</option><option>Neurosurgeon</option><option>Emergency physician</option><option>EMS leader</option><option>Hospital administrator</option><option>Ministry or public health official</option><option>Other</option></select></label>
-      <label class="field">Years of experience<input id="yrs" type="number" inputmode="numeric" min="0" max="70" step="1" aria-describedby="n-yrs"><span class="need" id="n-yrs" hidden>Enter a whole number from 0 to 70</span></label>
-      <label class="field">Country scored<select id="country"><option value="">Select a country</option></select></label>
-      <label class="field">Region or state<input id="region" type="text" autocomplete="off" maxlength="80"></label>
-      <label class="field">Year scored<input id="year" type="number" inputmode="numeric" min="2015" max="2100" step="1" aria-describedby="n-year"><span class="need" id="n-year" hidden>Enter a year from 2015 to 2100</span></label>
-    </div>
-    <div class="aacts"><button id="aprint" class="btn" type="button">Print or save as PDF</button><button id="acopy" class="btn" type="button">Copy summary</button><button id="aclear" class="link" type="button">Clear details</button></div>
-    <p class="msg" id="amsg" role="status"></p>
-  </section>
 
   <section id="method">
     <div class="fsec">
@@ -350,6 +346,19 @@ footer p{max-width:90ch}
 
 <div class="dock"><span class="dt"><span id="dtot">0</span> <small>/ 36</small></span><span class="dn" id="dn"></span><svg class="dmini" id="dmini" viewBox="76 52 220 220" aria-hidden="true"></svg><button class="btn primary" id="dgo" type="button">Next</button></div>
 <p class="sr" id="live" role="status"></p>
+
+<dialog id="dlg" aria-labelledby="dlg-h">
+  <form id="sform" novalidate>
+    <h2 id="dlg-h">Submit to MT database</h2>
+    <p id="dlg-sum" class="dsum"></p>
+    <label class="field">Email<input id="email" type="email" autocomplete="email" inputmode="email" maxlength="254" aria-describedby="n-email dlg-note"><span class="need" id="n-email" hidden>Enter a valid email address</span></label>
+    <label class="hp" aria-hidden="true">Website<input id="website" type="text" tabindex="-1" autocomplete="off"></label>
+    <p id="dlg-note" class="cap">Your information, email and 12 ratings will be saved in the MT database. Your email is for contact about this submission. Your name and email will not be shown on this site.</p>
+    <p class="msg need" id="smsg" role="alert"></p>
+    <div class="dacts"><button class="btn primary" id="send" type="submit">Submit</button><button class="btn" id="cancel" type="button">Cancel</button></div>
+  </form>
+  <div id="sent" hidden><h2 id="sent-h" tabindex="-1">Thank you</h2><p class="dsum">Your scores were submitted to the MT database.</p><div class="dacts"><button class="btn primary" id="done" type="button">Close</button></div></div>
+</dialog>
 
 <script>
 (()=>{
@@ -434,7 +443,7 @@ function radar(){
  $('rdesc').textContent='Radar map by access barrier. '+BAR.map((n,b)=>n+': '+LOBE[b].map(k=>`${I[ORD[k]].s.join(' ')} ${raw[ORD[k]]??'not rated'}`).join(', ')).join('. ')+'.';
 }
 
-/* ---------- optional details: [field id, saved key] ---------- */
+/* ---------- information boxes: [field id, saved key]. Needed to submit, never to rate, print or copy ---------- */
 const DET=[['name','name'],['role','role'],['yrs','yrs'],['country','cc'],['region','region'],['year','year']];
 const okNum=(id,v)=>{const e=$(id),n=Number(v);return v!==''&&Number.isInteger(n)&&n>=+e.min&&n<=+e.max?String(v):''};
 
@@ -442,9 +451,9 @@ const okNum=(id,v)=>{const e=$(id),n=Number(v);return v!==''&&Number.isInteger(n
 function render(){
  const v=view(),n=v.filter(x=>x!==null).length,t=sum(v),done=n===12;
  I.forEach((x,i)=>{const r=rowEl(i);r.querySelectorAll('.opt').forEach((o,l)=>{o.classList.toggle('on',v[i]===l);o.firstElementChild.checked=v[i]===l});r.querySelector('.tog').setAttribute('aria-label',`${x.n}, ${v[i]===null?'not rated':`rated ${v[i]}: ${x.a[v[i]]}`}`)});
- /* optional details: offered once all 12 are rated, and kept on the page while any are filled in */
- const own=!mode&&done;$('about').hidden=!!mode||!(done||DET.some(([,k])=>k!=='year'&&cur[k]));$('add').hidden=!own;
- DET.forEach(([id,k])=>{if(document.activeElement!==$(id))$(id).value=cur[k]});
+ /* the worked example is not the user's: blank and lock their fields while it shows */
+ $('submit').disabled=!!mode;
+ DET.forEach(([id,k])=>{if(document.activeElement!==$(id))$(id).value=mode?'':cur[k];$(id).disabled=!!mode});
  $('tot').textContent=$('dtot').textContent=t;
  $('state').textContent=`${n} of 12 rated`;
  $('dn').textContent=`${n} of 12 rated`;$('dgo').textContent=$('pgo').textContent=done?'Score':'Next';$('pgo').classList.toggle('done',done);
@@ -476,34 +485,55 @@ function rate(i,l){
 $('rows').addEventListener('change',e=>{const t=e.target;if(t.type!=='radio')return;const i=+t.dataset.i;rate(i,+t.value);if(phone.matches&&performance.now()-touchT<900){setOpen(i,false);const b=rowEl(i).querySelector('.tog');b.focus({preventScroll:true});if(b.getBoundingClientRect().top<0)rowEl(i).scrollIntoView({block:'start'})}}); /* close only after a tap, so arrow keys keep every option */
 $('rows').addEventListener('click',e=>{const b=e.target.closest('.tog');if(b)setOpen(+b.dataset.i,b.getAttribute('aria-expanded')!=='true')});
 $('op-go').addEventListener('click',()=>{const n=$('op-n').value,l=+$('op-l').value;if(n===''||+n<0||!(l>0)){say('Enter the number of operators and the eligible LVOs per year.','op-r');return}const ix=Math.round(+n/(l/50)*1e8)/1e6,k=opLevel(ix);rate(8,k);say(`Index ${ix.toFixed(1)}%: level ${k}.`,'op-r')});
-DET.forEach(([id,k])=>$(id).addEventListener($(id).tagName==='SELECT'?'change':'input',()=>{cur[k]=$(id).value;render()}));
+const flag=(id,bad)=>{$(id).setAttribute('aria-invalid',bad);$('n-'+id).hidden=!bad};
+DET.forEach(([id,k])=>$(id).addEventListener($(id).tagName==='SELECT'?'change':'input',()=>{cur[k]=$(id).value;if(cur[k].trim())flag(id,false);render()}));
 /* numbers are checked on leaving the field; one that does not fit is left off the printout and summary */
-['yrs','year'].forEach(id=>$(id).addEventListener('change',()=>{const e=$(id),bad=e.validity.badInput||(e.value!==''&&!okNum(id,e.value));e.setAttribute('aria-invalid',bad);$('n-'+id).hidden=!bad}));
-$('add').addEventListener('click',()=>{if(phone.matches)raise(false);$('about').scrollIntoView({block:'start',behavior:still.matches?'auto':'smooth'});$('about-h').focus({preventScroll:true})});
-$('aclear').addEventListener('click',()=>{const b=blank();DET.forEach(([id,k])=>{cur[k]=b[k];$(id).value=b[k]});['yrs','year'].forEach(id=>{$(id).setAttribute('aria-invalid',false);$('n-'+id).hidden=true});render();say('Details cleared.','amsg')});
-$('aprint').addEventListener('click',()=>window.print());
-
-document.addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(!b)return;mode=b.dataset.ex||null;render();(mode?$('ex').querySelector('button'):document.querySelector('.head [data-ex]')).focus({preventScroll:true})});
-/* the panel's own place is just below the sheet (while pinned, its position on screen is not where it lives) */
-const toScore=()=>scrollTo({top:scrollY+sheetcol.getBoundingClientRect().bottom+12,behavior:still.matches?'auto':'smooth'});
-const openSec=(sec,on)=>{sec.classList.toggle('open',on);sec.querySelector('.stog').setAttribute('aria-expanded',on)};
-document.querySelectorAll('.stog').forEach(b=>b.addEventListener('click',()=>{const f=b.closest('.fsec');openSec(f,!f.classList.contains('open'))}));
-const go=()=>{const i=view().indexOf(null);if(phone.matches)raise(false);if(i<0)toScore();else toRow(i)};
-$('dgo').addEventListener('click',go);$('pgo').addEventListener('click',go);
+['yrs','year'].forEach(id=>$(id).addEventListener('change',()=>{const e=$(id),bad=e.validity.badInput||(e.value!==''&&!okNum(id,e.value));flag(id,bad)}));
 async function copy(t,id){$('out').hidden=true;try{await navigator.clipboard.writeText(t);say('Summary copied.',id)}catch{$(id).after($('out'));$('out').value=t;$('out').hidden=false;$('out').focus();$('out').select();say('This browser blocked copying. The text is selected in the box below.',id)}}
 const copySum=id=>{const v=view();copy([`Mechanical Thrombectomy Access Score: ${sum(v)} / 36`,$('ph').textContent,$('by').textContent,'',...I.map((x,i)=>`${x.n}: ${v[i]===null?'not rated':`${v[i]} (${x.a[v[i]]})`}`),'','Aroor et al. Stroke. 2025;56:158-167. doi:10.1161/STROKEAHA.124.047805'].filter((x,i)=>x||i!==2).join('\n'),id)};
-$('copy').addEventListener('click',()=>copySum('msg'));$('acopy').addEventListener('click',()=>copySum('amsg'));
+$('copy').addEventListener('click',()=>copySum('msg'));
 $('print').addEventListener('click',()=>window.print());
 /* print the finished radar, never a frame of its animation */
 addEventListener('beforeprint',()=>{cancelAnimationFrame(raf);shown=view().map(v=>v??0);drawRadar(shown,view())});
 let undo=null;const offer=(t,fn)=>{say(t);undo=fn;const b=document.createElement('button');b.className='link';b.type='button';b.textContent='Undo';b.onclick=()=>{undo?.();undo=null;say('Restored.')};$('msg').append(b)};
 $('clear').addEventListener('click',()=>{if(mode){mode=null;render();return}if(cur.s.every(x=>x===null)){say('There are no ratings to clear.');return}const old={...cur,s:[...cur.s]};cur={...cur,s:Array(12).fill(null)};render();offer('Ratings cleared.',()=>{cur=old;render()})});
+/* ---------- submit: all boxes and all 12 ratings, then an email, then /api/submit ---------- */
+const dlg=$('dlg'),smooth=()=>still.matches?'auto':'smooth';
+let sid='',busy=false; /* sid stays the same on a retry, so one submission is never stored twice */
+const payload=()=>({name:cur.name.trim(),role:cur.role,years:Number(cur.yrs),country:cur.cc,region:cur.region.trim(),year:Number(cur.year),scores:Object.fromEntries(I.map((x,i)=>[x.id,cur.s[i]]))});
+let sentKey='';
+$('submit').addEventListener('click',()=>{
+ const bad=DET.filter(([id,k])=>id==='yrs'||id==='year'?!okNum(id,cur[k]):!cur[k].trim()).map(([id])=>id);
+ DET.forEach(([id])=>flag(id,bad.includes(id)));
+ if(bad.length){if(phone.matches)raise(false);say('Fill in your information to submit.');$(bad[0]).focus({preventScroll:true});$('ctx').scrollIntoView({block:'center',behavior:smooth()});return}
+ const left=cur.s.filter(x=>x===null).length;
+ if(left){say(`Rate all 12 attributes to submit. ${left} left.`);go();return}
+ if(sentKey===JSON.stringify(payload())){say('You have already submitted these scores.');return}
+ say('');say('','smsg');flag('email',false);$('sform').hidden=false;$('sent').hidden=true;dlg.setAttribute('aria-labelledby','dlg-h');
+ $('dlg-sum').textContent=`Score ${sum(cur.s)} / 36 for ${$('ph').textContent}`;
+ sid=crypto.randomUUID();dlg.showModal();$('email').focus();
+});
+$('cancel').addEventListener('click',()=>dlg.close());$('done').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('cancel',e=>{if(busy)e.preventDefault()});
+$('email').addEventListener('input',()=>flag('email',false));
+$('sform').addEventListener('submit',async e=>{
+ e.preventDefault();if(busy)return;
+ const email=$('email').value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){flag('email',true);$('email').focus();return}
+ const data=payload();busy=true;$('send').disabled=$('cancel').disabled=true;$('send').textContent='Submitting…';say('','smsg');
+ try{
+  const res=await fetch('/api/submit/',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...data,id:sid,email,website:$('website').value}),signal:AbortSignal.timeout(20000)});
+  if(!res.ok)throw new Error(res.status);
+  sentKey=JSON.stringify(data);$('email').value='';$('sform').hidden=true;$('sent').hidden=false;dlg.setAttribute('aria-labelledby','sent-h');$('sent-h').focus();say('Submitted to the MT database.');
+ }catch{say('Your scores were not confirmed as submitted. Check your connection and try again.','smsg')}
+ finally{busy=false;$('send').disabled=$('cancel').disabled=false;$('send').textContent='Submit'}
+});
+
 /* ---------- phones: the pinned score panel ---------- */
 const panel=document.querySelector('.panel'),sheetcol=document.querySelector('.sheetcol'),still=matchMedia('(prefers-reduced-motion:reduce)');
 const STRIP=64;let queued=0;
 function place(){
  queued=0;
- const pr=panel.getBoundingClientRect(),H=innerHeight,m=$($('about').hidden?'method':'about').getBoundingClientRect().top<H*.55,rd=$('radar');
+ const pr=panel.getBoundingClientRect(),H=innerHeight,m=$('method').getBoundingClientRect().top<H*.55,rd=$('radar');
  /* the separate bar is for tablets only, until Method; on phones the panel scrolls away with the page */
  document.querySelector('.dock').classList.toggle('away',m||phone.matches);
  if(!phone.matches){rd.style.transform='';rd.style.removeProperty('--lab');rd.style.removeProperty('--sw');return}
