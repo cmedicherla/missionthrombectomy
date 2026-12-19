@@ -432,7 +432,7 @@ footer p{max-width:90ch}
       <div><h3>How it is scored</h3><p>Each attribute is rated from 0 (worst) to 3 (best) and the 12 ratings are added. The paper's abstract describes the attributes as weighted, but the published sheet assigns no item weights, so each counts equally here. Each attribute is colored by its primary access barrier, although it may involve more than one.</p></div>
       <div><h3>How to read it</h3><p>No cut-points for the total have been published, so this page does not label a total as good or poor. The score is designed to locate barriers. The paper's example names attributes rated 1 as targets for improvement. The authors state that the score “will need further validation in a prospective study.”</p></div>
       <div><h3>How center recommendations work</h3><p>Each rated attribute (0 to 3) and selected multi-attribute patterns are mapped to recommendations from the 2026 AHA/ASA Acute Ischemic Stroke Guidelines and the 2026 SVIN Focused Guideline on medium and distal vessel occlusions. Recommendations target individual barrier gaps rather than assigning cut-points to the total score, and are intended for center quality improvement and system planning—not decisions about individual patients.</p></div>
-      <div><h3>Gaps in the published bands</h3><p>For EMS utilization and coverage, 66% to 67% is unassigned; choose the nearer band. For MT operators, 7% falls in two bands; the index calculator assigns it to level 2.</p></div>
+      <div><h3>Edges of the published bands</h3><p>The sheet keeps the published bands. Where they leave a gap or overlap, this page follows the first author’s clarification (S. Aroor, personal communication, 2026). For EMS utilization and coverage, anything below 67% belongs in the 33-66% band. For MT operators, the middle bands are 2-6.9% and 7-24.9%.</p></div>
       <div><h3>MT operator availability index</h3><p>Number of MT operators ÷ (estimated thrombectomy-eligible LVOs per year ÷ 50) × 100, from the MT-GLASS study cited in the paper.</p></div>
     </div>
     </div>
@@ -476,17 +476,17 @@ const BAR=['Information','Physical','Financial'];
    s = label on the radar, as in Figure 4. */
 const I=[
  {id:'edu',b:0,s:['Public education'],n:'Public education programs in stroke',h:'',a:['None','Only in local urban centers','Regional programs including rural campaigns','Local, regional, and national campaigns']},
- {id:'ems',b:2,s:['EMS utilization'],n:'EMS utilization',h:'Percentage of stroke patients brought in by EMS',a:['<10%','10-32%','33-66%','>67%']},
+ {id:'ems',b:2,s:['EMS utilization'],n:'EMS utilization',h:'Percentage of stroke patients brought in by EMS. Anything below 67% belongs in the 33-66% band.',a:['<10%','10-32%','33-66%','>67%']},
  {id:'lvo',b:0,s:['Prehospital','LVO screening'],n:'Prehospital LVO specific screening and triage protocols',h:'Stroke center: designated as such by the local or regional regulating body',a:['EMS transport to the nearest hospital (and not designated stroke center)','EMS transport to the nearest available stroke center','LVO screening based bypass, but inconsistently followed','LVO screening based bypass, consistently followed']},
  {id:'trn',b:1,s:['Transportation','strategy'],n:'Availability of transportation strategies',h:'Including interhospital transport',a:['No communication between EMS and hospital or between two hospitals prior to transfer','Unofficial communication for EMS and between hub and spoke providers','Official hub and spoke transport protocols and EMS transport protocols','Regional policy for transfer that monitors DIDO and transfer times']},
  {id:'edt',b:0,s:['ED triage','protocols'],n:'Emergency department stroke triage protocols',h:'Includes the code stroke alert process',a:['No protocols','Inconsistent protocols or performed at only a minority of EDs','Consistently performed by most EDs that receive patients with stroke','Consistently performed with prenotification from EMS']},
  {id:'cta',b:0,s:['Vascular','imaging'],n:'Imaging including CTA',h:'Vascular imaging for emergent LVO detection',a:['Rarely performed','Performed only at thrombectomy-capable centers','Consistently performed at both thrombectomy-capable and primary stroke centers','Routinely performed as part of the code stroke protocol in majority of centers (including centers that do not give thrombolysis)']},
  {id:'edx',b:1,s:['Stroke-trained','providers'],n:'Stroke trained providers in the ED',h:'For example, neurologists or emergency physicians with stroke expertise',a:['Not available','Only few EDs receiving stroke patients are staffed with stroke experts','Majority of EDs receiving stroke patients staffed with stroke experts','Always staffed with stroke experts']},
  {id:'tel',b:1,s:['Telestroke'],n:'Telestroke networks',h:'In the absence of in-house neurologists',a:['Not available','Available in only a few EDs or inconsistently used','Frequently used by most EDs, but no established network (either over phone or text)','Established telestroke consult network in most EDs']},
- {id:'ops',b:1,s:['MT operators'],n:'Availability of MT operators',h:'MT operator availability index',a:['<2%','2-7%','7-25%','>25%']},
+ {id:'ops',b:1,s:['MT operators'],n:'Availability of MT operators',h:'MT operator availability index. Read the middle bands as 2-6.9% and 7-24.9%.',a:['<2%','2-7%','7-25%','>25%']},
  {id:'ctr',b:1,s:['Thrombectomy','center'],n:'Access to thrombectomy center in the region',h:'',a:['None','One to a few in a large urban region','Several centers in most urban regions','Centers in urban and rural regions']},
  {id:'dev',b:2,s:['Devices'],n:'Availability of devices for MT',h:'',a:['None','Only single option','Limited options','Many devices available']},
- {id:'cov',b:2,s:['Insurance'],n:'Government and health insurance coverage for MT',h:'Percentage of procedures reimbursed',a:['<10%','10-32%','33-66%','>67%']}
+ {id:'cov',b:2,s:['Insurance'],n:'Government and health insurance coverage for MT',h:'Percentage of procedures reimbursed. Anything below 67% belongs in the 33-66% band.',a:['<10%','10-32%','33-66%','>67%']}
 ];
 /* Figure 4, clockwise from the top: axes grouped by barrier */
 const ORD=['edu','lvo','edt','cta','tel','trn','edx','ops','ctr','dev','cov','ems'].map(id=>I.findIndex(x=>x.id===id));
@@ -507,7 +507,7 @@ $('country').insertAdjacentHTML('beforeend',CC.map(c=>[c,cname(c)]).sort((a,b)=>
 
 /* ---------- maths ---------- */
 const sum=a=>a.reduce((s,v)=>s+(v??0),0);
-const opLevel=ix=>ix<2?0:ix<7?1:ix<=25?2:3;
+const opLevel=ix=>ix<2?0:ix<7?1:ix<25?2:3;
 
 /* ---------- state ---------- */
 const thisYear=new Date().getFullYear();
