@@ -158,10 +158,10 @@
           summary: 'Integrate prehospital LVO severity screening with a local-system destination policy balancing direct EVT transport against spoke transfer speed.',
           actions: [
             'Train EMS crews on a single regional LVO severity scale paired with standardized last-known-well assessment and hospital prenotification.',
-            'Calibrate bypass criteria to real local performance: route suspected LVO directly to an EVT-capable hospital where spoke transfer times are slow, while keeping nearest thrombolytic-center routing only if local IVT and DIDO times are consistently fast.'
+            'Calibrate bypass criteria to real local performance: route suspected LVO directly to an EVT-capable hospital where spoke transfer times are slow, while keeping nearest thrombolytic-center routing only if local IVT and DIDO times are consistently fast (direct transport: Class 2a with a local thrombectomy center, Class 2b without one).'
           ],
-          basis: 'AHA/ASA 2026 Section 2.4 adopts context-dependent destination management—favoring direct EVT transport when rapid interhospital transfer is absent, while noting routine 45–60 min extra bypass in well-optimized local networks offers no 3-month benefit (Class 3: No Benefit).',
-          evidence: 'AHA/ASA 2026 · Sec. 2.3–2.4 · Class 1 / Class 3',
+          basis: 'AHA/ASA 2026 Section 2.4 adopts context-dependent destination management—supporting direct transport where a thrombectomy center is local (Class 2a) and allowing it where one is not and rapid interhospital transfer is absent (Class 2b), while noting routine 45–60 min extra bypass in well-optimized local networks offers no 3-month benefit (Class 3: No Benefit).',
+          evidence: 'AHA/ASA 2026 · Sec. 2.3–2.4 · Class 1 / 2a / 2b / 3',
           sources: ['aha2026']
         },
         {
@@ -216,13 +216,13 @@
           sources: ['aha2026']
         },
         {
-          title: 'Monitor DIDO times (target ≤90 min) and streamline drip-and-ship',
+          title: 'Monitor DIDO times (target ≤120 min) and streamline drip-and-ship',
           summary: 'Add systematic DIDO and transfer-time tracking with regular spoke-hub feedback and single-bolus tenecteplase to accelerate interfacility transfers.',
           actions: [
-            'Measure and report door-in–door-out (DIDO) times for every transferred EVT candidate, targeting ≤90 minutes through parallel imaging, consent, and ambulance activation.',
+            'Measure and report door-in–door-out (DIDO) times for every transferred EVT candidate, targeting ≤120 minutes through parallel imaging, consent, and ambulance activation.',
             'Consider transitioning eligible drip-and-ship IV thrombolysis protocols to single-bolus tenecteplase (Class 1 within 4.5 h) to eliminate infusion-pump delays during ambulance transfer.'
           ],
-          basis: 'AHA/ASA 2026 Sections 2.4, 2.9, and IVT recommendations endorse active DIDO reduction (Class 1, LOE B-NR; target ≤90 min) and support either tenecteplase or alteplase as Class 1 within 4.5 hours.',
+          basis: 'AHA/ASA 2026 Sections 2.4, 2.9, and IVT recommendations endorse active DIDO reduction (Class 1, LOE B-NR), cite ≤120 minutes as the recommended target, and support either tenecteplase or alteplase as Class 1 within 4.5 hours.',
           evidence: 'AHA/ASA 2026 · Sec. 2.4 & 2.9 · Class 1 (LOE B-NR)',
           sources: ['aha2026']
         },
@@ -230,10 +230,10 @@
           title: 'Align monitored transfer networks with 2026 EVT and DMVO selection',
           summary: 'Sustain DIDO benchmarking while updating hub-spoke transfer criteria for expanded 2026 LVO indications and selective DMVO review.',
           actions: [
-            'Update regional transfer criteria to rapidly move eligible patients meeting 2026 Class 1 EVT criteria—including large-core anterior LVO (ASPECTS 3–5 up to 24 h) and basilar artery occlusion (NIHSS ≥10 within 24 h).',
+            'Update regional transfer criteria to rapidly move eligible patients meeting 2026 Class 1 EVT criteria—including large-core anterior LVO (ASPECTS 3–5, in selected patients under 80 without significant mass effect from 6 to 24 h) and basilar artery occlusion (NIHSS ≥10 within 24 h).',
             'Use hub vascular-imaging review before transfer so patients with disabling dominant M2 occlusions transfer promptly while non-indicated distal/non-dominant occlusions avoid unnecessary transfer.'
           ],
-          basis: 'AHA/ASA 2026 (Class 1 for large-core ASPECTS 3–5 and basilar EVT; Class 3: No Benefit for non-dominant/distal branch EVT) and SVIN 2026 DMVO guidance support hub imaging review to focus transfer capacity on EVT-eligible patients.',
+          basis: 'AHA/ASA 2026 (Class 1 for basilar EVT and for large-core ASPECTS 3–5, in selected patients under 80 without significant mass effect from 6 to 24 h; Class 3: No Benefit for non-dominant/distal branch EVT) and SVIN 2026 DMVO guidance support hub imaging review to focus transfer capacity on EVT-eligible patients.',
           evidence: 'AHA/ASA 2026 & SVIN 2026 · Sec. 2.4 & EVT',
           sources: ['aha2026', 'svin2026']
         }
@@ -332,7 +332,7 @@
           title: 'Add 2026 ASPECTS, perfusion mismatch, pediatric MRI, and DMVO criteria',
           summary: 'Leverage universal CTA infrastructure to support expanded 2026 EVT/IVT windows, pediatric MRI/MRA pathways, and precise DMVO triage.',
           actions: [
-            'Standardize baseline ASPECTS and posterior-circulation imaging interpretation to identify newly Class 1 large-core (ASPECTS 3–5) and basilar artery occlusion EVT candidates up to 24 hours, plus CTP/MRI mismatch for extended-window thrombolysis and EVT.',
+            'Standardize baseline ASPECTS and posterior-circulation imaging interpretation to identify newly Class 1 EVT candidates with basilar artery occlusion up to 24 hours or large core (ASPECTS 3–5, in selected patients under 80 without significant mass effect from 6 to 24 h), plus CTP/MRI mismatch for extended-window thrombolysis and EVT.',
             'Use high-resolution CTA and perfusion profiles to distinguish disabling dominant M2 occlusions (where EVT remains reasonable per SVIN 2026) from non-dominant/distal occlusions, and prioritize MRI/MRA in suspected pediatric AIS when feasible (Class 2a).'
           ],
           basis: 'AHA/ASA 2026 Section 3.2 (Class 1 vascular imaging; Class 2a pediatric MRI/MRA; expanded large-core/basilar/extended-window selection) and SVIN 2026 DMVO imaging triage recommendations.',
@@ -464,7 +464,7 @@
           summary: 'Strengthen 24/7 operator availability by concentrating volume at designated hubs, enforcing credentialing standards, and planning for rising 2026 EVT demand.',
           actions: [
             'Credential all EVT operators using established training and certification standards (Class 1) and concentrate limited operator capacity into sustainable regional hub call pools rather than low-volume fragmented centers.',
-            'Forecast staffing needs for expanding 2026 Class 1 EVT indications—including large-core anterior LVO (ASPECTS 3–5 up to 24 h) and basilar artery occlusion.'
+            'Forecast staffing needs for expanding 2026 Class 1 EVT indications—including large-core anterior LVO (ASPECTS 3–5, in selected patients under 80 without significant mass effect from 6 to 24 h) and basilar artery occlusion.'
           ],
           basis: 'AHA/ASA 2026 Section 2.9 mandates standardized neurointerventionalist credentialing and comprehensive metric tracking (door-to-puncture, reperfusion, outcomes; Class 1).',
           evidence: 'AHA/ASA 2026 · Sec. 2.9 · Class 1',
@@ -486,7 +486,7 @@
           summary: 'Sustain rigorous credentialing and registry auditing while aligning experienced operators on large-core, pediatric, and selective DMVO protocols.',
           actions: [
             'Maintain routine registry review of door-to-puncture, first-pass mTICI 2b/2c/3 reperfusion, and 90-day outcomes (Class 1).',
-            'Establish multidisciplinary case-selection criteria for expanded 2026 pathways—selected ASPECTS 0–2 (Class 2a), specialized pediatric LVO (Class 2b), and selective disabling dominant M2 occlusions while avoiding routine non-dominant/distal EVT (AHA/ASA 2026 Class 3; SVIN 2026).'
+            'Establish multidisciplinary case-selection criteria for expanded 2026 pathways—selected ASPECTS 0–2 (Class 2a), specialized pediatric LVO (Class 2a for age 6 and older, Class 2b for 28 days to 6 years), and selective disabling dominant M2 occlusions while avoiding routine non-dominant/distal EVT (AHA/ASA 2026 Class 3; SVIN 2026).'
           ],
           basis: 'AHA/ASA 2026 Section 2.9 (Class 1 credentialing/tracking; EVT updates) and SVIN 2026 emphasize operator expertise and disciplined patient selection for complex distal anatomy.',
           evidence: 'AHA/ASA 2026 & SVIN 2026 · Sec. 2.9 & EVT',
@@ -628,7 +628,7 @@
           summary: 'Extend coverage across safety-net and rural populations and update reimbursement policies for expanded 2026 guideline criteria.',
           actions: [
             'Use registry equity audits (Class 1) to identify patient groups still facing high out-of-pocket costs for interhospital transport, telestroke, or EVT devices.',
-            'Engage payers to update coverage criteria for newly Class 1 2026 indications—including large-core anterior LVO (ASPECTS 3–5), basilar artery occlusion, extended 6–24 h windows, and single-bolus tenecteplase.'
+            'Engage payers to update coverage criteria for newly Class 1 2026 indications—including large-core anterior LVO (ASPECTS 3–5, in selected patients under 80 without significant mass effect from 6 to 24 h), basilar artery occlusion, extended 6–24 h windows, and single-bolus tenecteplase.'
           ],
           basis: 'AHA/ASA 2026 broadens Class 1 reperfusion indications (tenecteplase, large-core ASPECTS 3–5, basilar EVT) and emphasizes registry-tracked equity across healthcare settings (Section 2.10, Class 1).',
           evidence: 'AHA/ASA 2026 · Sec. 2.10 & EVT · Class 1',
@@ -657,14 +657,14 @@
       title: 'Prioritize direct LVO transport while formalizing interhospital transfers',
       scope: 'Regional',
       roles: ['EMS leader', 'Emergency physician', 'Vascular neurologist', 'Neurointerventionalist', 'Hospital administrator'],
-      evidence: 'AHA/ASA 2026 · Sec. 2.4 · Class 1',
+      evidence: 'AHA/ASA 2026 · Sec. 2.4 · Class 2a / 2b; transfer agreements Class 1',
       sources: ['aha2026'],
       summary: 'Your ratings combine limited interhospital transfer protocols with regional EVT center availability. Under the 2026 AHA/ASA guideline, destination routing depends directly on local transfer speed.',
       actions: [
-        'Where rapid, reliable interhospital transfers do not yet exist, coordinate with EMS to route suspected LVO patients directly to the closest EVT-capable center rather than delaying at a hospital without formal transfer pathways.',
+        'Where rapid, reliable interhospital transfers do not yet exist, coordinate with EMS to route suspected LVO patients directly to the closest EVT-capable center rather than delaying at a hospital without formal transfer pathways (Class 2a with a local thrombectomy center, Class 2b without one, if transport will not rule out IV thrombolysis).',
         'In parallel, establish written hub-and-spoke transfer agreements and DIDO monitoring (Class 1, LOE B-NR) so patients presenting to spoke hospitals still transfer swiftly.'
       ],
-      basis: 'AHA/ASA 2026 Section 2.4 shifts away from a one-size-fits-all destination rule, supporting direct prehospital EVT-center transport when local transfer networks are not rapid while mandating formal transfer agreements to cut DIDO times (Class 1, LOE B-NR).'
+      basis: 'AHA/ASA 2026 Section 2.4 shifts away from a one-size-fits-all destination rule, supporting direct transport where a thrombectomy center is local (Class 2a, LOE B-NR) and allowing it where one is not and local transfer networks are not well coordinated (Class 2b, LOE B-NR), while recommending formal transfer agreements to cut DIDO times (Class 1, LOE B-NR).'
     },
     {
       id: 'avoid-long-bypass-strong-spoke',
@@ -677,7 +677,7 @@
       summary: 'Your system already has established ED stroke triage and official hub-spoke transport protocols. In well-coordinated local networks, bypassing a proficient spoke for a long extra drive may not improve outcomes.',
       actions: [
         'Audit local spoke door-to-needle and DIDO times before mandating long-distance bypass: routine bypass adding 45–60 minutes of extra travel in well-functioning local systems shows no 3-month functional benefit (Class 3: No Benefit).',
-        'Focus instead on tightening spoke DIDO times (target ≤90 min; Class 1, LOE B-NR), adopting single-bolus tenecteplase for drip-and-ship transfers (Class 1), and sharing CTA images electronically.'
+        'Focus instead on tightening spoke DIDO times (Class 1, LOE B-NR; target ≤120 min), adopting single-bolus tenecteplase for drip-and-ship transfers (Class 1), and sharing CTA images electronically.'
       ],
       basis: 'AHA/ASA 2026 Section 2.4 notes that in well-coordinated stroke systems with rapid local thrombolysis and efficient transfer, bypassing a closer stroke center for an extra 45–60 minute drive does not improve 3-month functional outcomes (Class 3: No Benefit).'
     },
@@ -721,7 +721,7 @@
       sources: ['aha2026'],
       summary: 'Your region has EVT centers and vascular imaging, but constrained operator availability (rated 0–2). The 2026 AHA/ASA guideline substantially expands EVT-eligible stroke volume.',
       actions: [
-        'Model increased thrombectomy demand from newly Class 1 2026 indications: large-core anterior LVO (ASPECTS 3–5 up to 24 h) and basilar artery occlusion (NIHSS ≥10 within 24 h), plus selected ASPECTS 0–2 within 6 h (Class 2a) and specialized pediatric LVO pathways (Class 2b).',,
+        'Model increased thrombectomy demand from newly Class 1 2026 indications: large-core anterior LVO (ASPECTS 3–5, in selected patients under 80 without significant mass effect from 6 to 24 h) and basilar artery occlusion (NIHSS ≥10 within 24 h), plus selected ASPECTS 0–2 within 6 h (Class 2a) and specialized pediatric LVO pathways (Class 2a for age 6 and older, Class 2b for 28 days to 6 years).',
         'Enforce established neurointerventionalist credentialing standards (Class 1), optimize regional on-call sharing, and track door-to-puncture and reperfusion metrics in a stroke registry (Class 1).'
       ],
       basis: 'AHA/ASA 2026 expands Class 1 EVT recommendations to large-core anterior LVO and basilar artery occlusion while mandating standardized credentialing and outcome tracking at EVT-providing hospitals (Section 2.9, Class 1).'
