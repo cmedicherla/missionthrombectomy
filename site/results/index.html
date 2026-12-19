@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MTAS submissions</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap" rel="stylesheet">
+<style>
+/* tokens and type match ../index.html */
+:root{
+  color-scheme:light;
+  --page:#fefefd; --ink:#16211f; --muted:#5a6664; --rule:#dde2e0; --rule-strong:#a9b1af; --wash:#f4f6f5;
+  --navy:#06264d; --accent:#1d4f87; --bar:#5aa9dc;
+  --l0:#f47b69; --l1:#fdb04e; --l2:#aed873; --l3:#55c487;
+  --info:#fff0c2; --info-line:#b98700;
+  --phys:#b4c6e7; --phys-line:#3f68b5;
+  --fin:#ffaade;  --fin-line:#cf4a9f;
+  --serif:"Newsreader",Georgia,serif; --sans:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:400 16px/1.55 var(--sans);font-variant-numeric:tabular-nums;overflow-x:clip}
+h1,h2{font-family:var(--serif);font-weight:300;letter-spacing:-.03em;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.1rem,4.6vw,3.4rem)}
+h2{font-size:clamp(1.8rem,3vw,2.3rem)}
+h3{font-size:1rem;font-weight:600;margin:0}
+p{margin:0}
+a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}
+button,select,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:1360px;margin-inline:auto;padding-inline:clamp(16px,3.2vw,44px)}
+.mast{padding-top:22px}
+.line{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 16px;padding-bottom:7px;border-bottom:2px solid var(--bar)}
+.org{font-weight:600;color:var(--navy)}
+.toplink{display:inline-flex;align-items:center;min-height:34px;padding:0 13px;border:1px solid var(--accent);border-radius:4px;color:var(--accent);font-size:14px;font-weight:500;text-decoration:none;margin-bottom:2px}
+.toplink:hover{background:var(--accent);color:#fff}
+@media(max-width:520px){.org{font-size:14px}.toplink{font-size:13px;padding:0 9px;min-height:32px}.line{gap:6px 8px}}
+.head{padding-block:clamp(22px,2.6vw,36px) 20px}.head p{max-width:70ch;margin-top:14px}
+.btn{min-height:44px;padding:0 18px;border:1px solid var(--rule-strong);border-radius:4px;background:#fff;font-weight:500;font-size:15px;cursor:pointer}
+.btn:hover{border-color:var(--ink)}.btn:disabled{opacity:.55;cursor:default}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}.btn.primary:hover{background:#163d69}
+#gate{max-width:380px;display:grid;gap:12px}
+#gate label{display:grid;gap:4px;font-size:14px;color:var(--muted)}
+#gate input{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--rule-strong);border-radius:4px;background:#fff;color:var(--ink);font-size:16px}
+#gate .btn{justify-self:start}
+.err{color:#b3261e;font-size:14px;min-height:1.5em}
+.test{background:var(--info);padding:10px 14px;border-radius:4px;font-size:15px;margin-bottom:22px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.bar p{margin-right:auto}
+h2{margin:38px 0 14px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:14px;font-weight:500;color:var(--muted);padding:0 18px 8px 0;border-bottom:1px solid var(--ink);white-space:nowrap}
+td{padding:12px 18px 12px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+#avg{max-width:720px}#avg td:first-child,.who{font-weight:600}
+.sub{display:block;font-weight:400;color:var(--muted);font-size:14px}.sub a{overflow-wrap:anywhere}
+.tot{font-weight:600;white-space:nowrap}.tot small{font-weight:400;color:var(--muted);font-size:14px}
+.more{background:none;border:0;padding:0;min-height:24px;color:var(--accent);text-decoration:underline;text-underline-offset:3px;cursor:pointer;white-space:nowrap}
+.open td{border-bottom:0}
+.detail td{padding-top:0}
+dl{margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:0 28px;background:var(--wash);padding:10px 16px;border-radius:4px;font-size:14px}
+dl div{display:flex;justify-content:space-between;gap:12px;padding:5px 0}dt{color:var(--muted)}dd{margin:0;font-weight:600}
+footer{margin-top:44px;border-top:1px solid var(--rule);padding-block:20px 40px;font-size:14px;color:var(--muted)}
+@media(max-width:760px){
+  .bar p{flex-basis:100%}
+  #list thead,#avg thead{display:none}
+  #list tr,#avg tr{display:block;padding-block:12px;border-bottom:1px solid var(--rule)}
+  #list td,#avg td{display:block;border:0;padding:2px 0}
+  #list tr.open{border-bottom:0;padding-bottom:6px}#list tr.detail{padding-top:0}
+  td[data-l]::before{content:attr(data-l) ": ";color:var(--muted);font-weight:400}
+}
+</style>
+</head>
+<body>
+<header class="mast wrap">
+  <div class="line"><span class="org">SVIN Mission Thrombectomy</span><a class="toplink" href="../">Calculator</a></div>
+  <div class="head"><h1>Submissions</h1><p id="intro">Scores submitted to the MT database. Enter the password to see them.</p></div>
+</header>
+<main class="wrap">
+  <form id="gate">
+    <input type="text" name="username" autocomplete="username" value="mtas-results" hidden>
+    <label>Password<input type="password" id="pw" autocomplete="current-password" required></label>
+    <button class="btn primary" id="go">See submissions</button>
+    <p class="err" id="err" role="alert"></p>
+  </form>
+  <div id="out" hidden>
+    <p class="test" id="test" hidden>This is the test version. The entries here are not real submissions.</p>
+    <div class="bar"><p id="count" role="status"></p><button type="button" class="btn" id="csv">Download spreadsheet</button><button type="button" class="btn" id="again">Refresh</button><button type="button" class="btn" id="lock">Lock</button></div>
+    <div id="full">
+      <h2>Average by country</h2>
+      <div class="scroll"><table id="avg"><thead><tr><th>Country</th><th>Average score</th><th>Lowest to highest</th><th>Submissions</th></tr></thead><tbody></tbody></table></div>
+      <h2>All submissions</h2>
+      <div class="scroll"><table id="list"><thead><tr><th>Submitted</th><th>Name</th><th>Role</th><th>Place</th><th>Year scored</th><th>Score</th><th aria-label="Ratings"></th></tr></thead><tbody></tbody></table></div>
+    </div>
+  </div>
+</main>
+<footer class="wrap"><p>Contains names and email addresses. Share the password and downloads only with people who need them.</p></footer>
+<script>
+(()=>{'use strict';
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const ATTR={"edu": "Public education programs in stroke", "ems": "EMS utilization", "lvo": "Prehospital LVO specific screening and triage protocols", "trn": "Availability of transportation strategies", "edt": "Emergency department stroke triage protocols", "cta": "Imaging including CTA", "edx": "Stroke trained providers in the ED", "tel": "Telestroke networks", "ops": "Availability of MT operators", "ctr": "Access to thrombectomy center in the region", "dev": "Availability of devices for MT", "cov": "Government and health insurance coverage for MT"};
+let dn=null;try{dn=new Intl.DisplayNames(['en'],{type:'region'})}catch{}
+const place=c=>{try{return dn.of(c)}catch{return c}};
+const one=n=>(Math.round(n*10)/10).toString(),day=s=>new Date(s).toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'});
+/* the password and the submissions stay in this tab's memory only; a reload asks again */
+let key='',rows=[];
+/* the firewall rule that limits guesses answers 403 */
+const WHY={401:'That password is not right.',403:'Too many tries. Wait 10 minutes and try again.',503:'No password has been set for this page yet.'};
+async function load(btn){
+ btn.disabled=true;$('err').textContent='';
+ let why='';
+ try{
+  const r=await fetch('/api/results/',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({password:key})});
+  if(r.ok){const d=await r.json();rows=d.rows;$('test').hidden=!d.test;draw()}else why=WHY[r.status]||'The submissions could not be loaded. Try again.';
+ }catch{why='The submissions could not be loaded. Check your connection and try again.'}
+ btn.disabled=false;
+ if(why){if($('out').hidden)$('err').textContent=why;else $('count').textContent=why}
+ return!why;
+}
+function draw(){
+ $('gate').hidden=true;$('intro').hidden=true;$('out').hidden=false;
+ const n=rows.length,by={};rows.forEach(r=>(by[r.country]??=[]).push(r.total));
+ const c=Object.entries(by).map(([k,t])=>({n:place(k),t})).sort((a,b)=>a.n.localeCompare(b.n));
+ $('count').textContent=n?`${n} submission${n>1?'s':''} from ${c.length} ${c.length>1?'countries':'country'}`:'No submissions yet. They appear here as soon as someone submits.';
+ $('full').hidden=$('csv').hidden=!n;
+ $('avg').tBodies[0].innerHTML=c.map(({n,t})=>`<tr><td>${esc(n)}</td><td data-l="Average score" class="tot">${one(t.reduce((a,b)=>a+b,0)/t.length)} <small>/ 36</small></td><td data-l="Lowest to highest">${[...new Set([Math.min(...t),Math.max(...t)])].join(' to ')}</td><td data-l="Submissions">${t.length}</td></tr>`).join('');
+ $('list').tBodies[0].innerHTML=rows.map((r,i)=>`<tr><td data-l="Submitted">${day(r.submittedAt)}</td><td><span class="who">${esc(r.name)}</span><span class="sub"><a href="mailto:${esc(encodeURIComponent(r.email).replace('%40','@'))}">${esc(r.email)}</a></span></td><td>${esc(r.role)}<span class="sub">${r.years} year${r.years===1?'':'s'} of experience</span></td><td>${esc(place(r.country))}<span class="sub">${esc(r.region)}</span></td><td data-l="Year scored">${r.year}</td><td data-l="Score" class="tot">${r.total} <small>/ 36</small></td><td><button type="button" class="more" data-i="${i}" aria-expanded="false" aria-label="Ratings from ${esc(r.name)}">See ratings</button></td></tr>`).join('');
+}
+$('list').addEventListener('click',e=>{
+ const b=e.target.closest('.more');if(!b)return;
+ const tr=b.closest('tr'),was=b.getAttribute('aria-expanded')==='true';
+ b.setAttribute('aria-expanded',!was);b.textContent=was?'See ratings':'Hide ratings';tr.classList.toggle('open',!was);
+ if(was)tr.nextElementSibling.remove();
+ else tr.insertAdjacentHTML('afterend',`<tr class="detail"><td colspan="7"><dl>${Object.entries(ATTR).map(([k,n])=>`<div><dt>${esc(n)}</dt><dd>${rows[b.dataset.i].scores[k]}</dd></div>`).join('')}</dl></td></tr>`);
+});
+$('gate').addEventListener('submit',async e=>{e.preventDefault();key=$('pw').value;if(await load($('go')))$('pw').value='';else $('pw').select()});
+$('again').onclick=()=>load($('again'));
+$('lock').onclick=()=>location.reload();
+$('csv').onclick=()=>{
+ /* a leading quote stops a spreadsheet from running text as a formula */
+ const cell=v=>`"${String(v??'').replace(/^[=+\-@\t]/,"'$&").replace(/"/g,'""')}"`;
+ const out=[['Submitted','Name','Email','Role','Years of experience','Country','Region or state','Year scored','Total',...Object.values(ATTR)],...rows.map(r=>[r.submittedAt,r.name,r.email,r.role,r.years,place(r.country),r.region,r.year,r.total,...Object.keys(ATTR).map(k=>r.scores[k])])];
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+out.map(l=>l.map(cell).join(',')).join('\r\n')],{type:'text/csv'}));
+ a.download=`mtas-submissions-${new Date().toISOString().slice(0,10)}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e3);
+};
+})();
+</script>
+</body>
+</html>
