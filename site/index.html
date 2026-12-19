@@ -475,7 +475,7 @@ const BAR=['Information','Physical','Financial'];
    s = label on the radar, as in Figure 4. */
 const I=[
  {id:'edu',b:0,s:['Public education'],n:'Public education programs in stroke',h:'',a:['None','Only in local urban centers','Regional programs including rural campaigns','Local, regional, and national campaigns']},
- {id:'ems',b:2,s:['EMS utilization'],n:'EMS utilization',h:'Percentage of stroke patients brought in by EMS',a:['<10%','10-32%','33-66%','≥67%']},
+ {id:'ems',b:2,s:['EMS utilization'],n:'EMS utilization',h:'Percentage of stroke patients brought in by EMS',a:['<10%','≥10%, <33%','≥33%, <67%','≥67%']},
  {id:'lvo',b:0,s:['Prehospital','LVO screening'],n:'Prehospital LVO specific screening and triage protocols',h:'Stroke center: designated as such by the local or regional regulating body',a:['EMS transport to the nearest hospital (and not designated stroke center)','EMS transport to the nearest available stroke center','LVO screening based bypass, but inconsistently followed','LVO screening based bypass, consistently followed']},
  {id:'trn',b:1,s:['Transportation','strategy'],n:'Availability of transportation strategies',h:'Including interhospital transport',a:['No communication between EMS and hospital or between two hospitals prior to transfer','Unofficial communication for EMS and between hub and spoke providers','Official hub and spoke transport protocols and EMS transport protocols','Regional policy for transfer that monitors DIDO and transfer times']},
  {id:'edt',b:0,s:['ED triage','protocols'],n:'Emergency department stroke triage protocols',h:'Includes the code stroke alert process',a:['No protocols','Inconsistent protocols or performed at only a minority of EDs','Consistently performed by most EDs that receive patients with stroke','Consistently performed with prenotification from EMS']},
@@ -485,7 +485,7 @@ const I=[
  {id:'ops',b:1,s:['MT operators'],n:'Availability of MT operators',h:'MT operator availability index',a:['<2%','≥2%, <7%','≥7%, <25%','≥25%']},
  {id:'ctr',b:1,s:['Thrombectomy','center'],n:'Access to thrombectomy center in the region',h:'',a:['None','One to a few in a large urban region','Several centers in most urban regions','Centers in urban and rural regions']},
  {id:'dev',b:2,s:['Devices'],n:'Availability of devices for MT',h:'',a:['None','Only single option','Limited options','Many devices available']},
- {id:'cov',b:2,s:['Insurance'],n:'Government and health insurance coverage for MT',h:'Percentage of procedures reimbursed',a:['<10%','10-32%','33-66%','≥67%']}
+ {id:'cov',b:2,s:['Insurance'],n:'Government and health insurance coverage for MT',h:'Percentage of procedures reimbursed',a:['<10%','≥10%, <33%','≥33%, <67%','≥67%']}
 ];
 /* Figure 4, clockwise from the top: axes grouped by barrier */
 const ORD=['edu','lvo','edt','cta','tel','trn','edx','ops','ctr','dev','cov','ems'].map(id=>I.findIndex(x=>x.id===id));
