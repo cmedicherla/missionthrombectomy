@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mechanical Thrombectomy Access Score (MTAS) calculator</title>
-<meta name="description" content="Score access to mechanical thrombectomy in a country or region on the 12 published MTAS attributes, see the radar map by access barrier.">
+<meta name="description" content="Score access to mechanical thrombectomy in a country or region on the 12 published MTAS attributes, see the radar map by access barrier, and review center recommendations based on 2026 AHA/ASA and SVIN guidelines.">
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -116,7 +116,7 @@ dialog h2{font-size:1.75rem}dialog h2:focus{outline:0}
   .sheetcol{grid-column:1;min-width:0}
   .panel{grid-column:2}
 }
-@media(min-width:1121px) and (max-height:750px){.panel .cap{display:none}.panel{top:4px}.score{padding-top:8px;margin-bottom:6px}#radar{max-height:calc(100vh - 385px)}.panel .btn{min-height:38px}}
+@media(min-width:1121px) and (max-height:750px){.panel .cap{display:none}.panel{top:4px}.score{padding-top:8px;margin-bottom:6px}#radar{max-height:calc(100vh - 420px)}.panel .btn{min-height:38px}.rjump-btn{min-height:36px;padding:6px 10px}}
 .score{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid var(--rule-strong);padding:13px 0 12px;margin-bottom:14px}
 .total{display:flex;align-items:baseline;gap:8px;font-family:var(--serif);font-weight:300;line-height:.72;letter-spacing:-.04em}
 .total b{font-weight:300;font-size:4.75rem}
@@ -132,6 +132,72 @@ dialog h2{font-size:1.75rem}dialog h2:focus{outline:0}
 .dom .t i{position:absolute;inset:0 auto 0 0;background:var(--b);border-right:2px solid var(--bl);transition:width .25s}
 .dom .t i.z{border:0}
 .dom span:last-child{text-align:right}
+.rjump{margin-top:10px;padding-top:10px;border-top:1px solid var(--rule)}
+.rjump-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:42px;padding:8px 12px;border:1px solid var(--accent);border-radius:4px;background:var(--wash);color:var(--navy);font-size:14px;font-weight:500;text-align:left;cursor:pointer;transition:background-color .12s,color .12s}
+.rjump-btn:hover{background:var(--accent);color:#fff}
+.rjump-btn span:last-child{flex:none;font-weight:600}
+
+/* ---------- recommendations ---------- */
+.rlead{max-width:78ch;margin-top:8px;color:var(--muted)}
+#recs-h:focus{outline:0}
+.rempty{padding:20px 22px;border:1px solid var(--rule-strong);border-radius:4px;background:var(--wash);max-width:74ch}
+.rempty p+p{margin-top:8px}
+.rnote{margin-bottom:18px;padding:10px 14px;border-left:3px solid var(--bar);background:var(--wash);font-size:14.5px}
+.rsum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:20px}
+.rstat{padding:12px 14px;border:1px solid var(--rule);border-radius:4px;background:#fff}
+.rstat small{display:block;font-size:13px;color:var(--muted);line-height:1.3}
+.rstat strong{display:block;margin-top:4px;font-family:var(--serif);font-weight:400;font-size:1.75rem;line-height:1.1;letter-spacing:-.02em}
+.rstat .rdom{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:6px;font-size:14.5px;font-weight:600;line-height:1.35}
+.rstat .rdom span{display:inline-flex;align-items:center;gap:6px}
+.rstat .rdom i{width:14px;height:14px;flex:none;background:var(--b);border:1px solid var(--bl)}
+.rbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid var(--rule)}
+.rfilt{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:36px;padding:0 12px;border:1px solid var(--rule-strong);border-radius:4px;background:#fff;color:var(--ink);font-size:14px;font-weight:500;cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.rctrl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.rctrl .btn{min-height:36px;padding:0 13px;font-size:14px}
+.rmsg{font-size:14px;color:var(--muted)}.rmsg:empty{display:none}
+.rgrp{margin-top:24px}.rgrp:first-child{margin-top:0}
+.rgrp>h3{margin-bottom:12px;font-size:1.05rem;font-weight:600}
+.rgrp>h3 span{font-weight:400;color:var(--muted)}
+.rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.rcard{position:relative;border:1px solid var(--rule-strong);border-radius:4px;background:#fff;padding:15px 16px 15px 22px}
+.rcard::before{content:"";position:absolute;inset:0 auto 0 0;width:8px;background:var(--b);border-right:1px solid var(--bl);border-radius:3px 0 0 3px}
+.rcard.ins{background:var(--wash);border-color:var(--rule-strong)}
+.rcard.ins::before{background:var(--accent);border-right:0;width:5px}
+.rmeta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-bottom:8px;font-size:13px}
+.rlvl{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;border-radius:2px;font-weight:600;background:var(--k);color:var(--ink)}
+.ratt{font-weight:600;color:var(--ink)}
+.rtag{display:inline-flex;align-items:center;padding:1px 7px;border:1px solid var(--rule-strong);border-radius:3px;background:#fff;color:var(--navy);font-size:12px;font-weight:500;line-height:1.45}
+.rtag.scope{color:var(--muted);border-color:var(--rule)}
+.rtag.role{background:#e8f1fa;border-color:#93b6dc;color:var(--navy)}
+.rcard h4{margin:0 0 6px;font-size:1.02rem;font-weight:600;line-height:1.35;color:var(--ink)}
+.rcur{font-size:13.5px;color:var(--muted);margin-bottom:8px}
+.rcard .rtxt{font-size:14.5px;line-height:1.5;color:var(--ink)}
+.racts{margin:10px 0 0;padding-left:1.15em;font-size:14px;line-height:1.48}
+.racts li+li{margin-top:5px}
+.rdet{margin-top:10px;padding-top:8px;border-top:1px solid var(--rule);font-size:13.5px;color:var(--muted)}
+.rdet summary{list-style:none;display:inline-flex;align-items:center;gap:6px;cursor:pointer;color:var(--accent);font-weight:500;padding-block:2px}
+.rdet summary::-webkit-details-marker{display:none}
+.rdet summary::before{content:"";width:7px;height:7px;flex:none;border:solid currentColor;border-width:0 1.8px 1.8px 0;transform:rotate(-45deg);transition:transform .16s}
+.rdet[open]>summary::before{transform:translateY(-1px) rotate(45deg)}
+.rdet p{margin-top:6px;line-height:1.48;color:var(--muted)}
+.rdet::details-content{interpolate-size:allow-keywords;overflow:clip;contain:layout}
+.rdet:not([open])::details-content{block-size:0}
+@media(prefers-reduced-motion:no-preference){
+  .rdet::details-content{transition:block-size .2s ease,content-visibility .2s ease;transition-behavior:allow-discrete}
+}
+.rmaint{margin-top:24px;border:1px solid var(--rule-strong);border-radius:4px;background:var(--wash)}
+.rmaint>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:13px 16px;cursor:pointer;font-weight:600;font-size:15px;color:var(--ink)}
+.rmaint>summary::-webkit-details-marker{display:none}
+.rmaint>summary::before{content:"";width:8px;height:8px;flex:none;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .16s}
+.rmaint[open]>summary::before{transform:translateY(-2px) rotate(45deg)}
+.rmaint-in{padding:0 16px 16px}
+.rmaint .rgrid{margin-top:4px}
+.rcite{margin-top:16px;font-size:13.5px;color:var(--muted);max-width:92ch}
+.rnone{padding:16px;border:1px solid var(--rule);border-radius:4px;background:var(--wash);font-size:14.5px;color:var(--muted)}
+.rprint-refs{display:none}
 
 /* phone summary */
 .dock{display:none}
@@ -163,7 +229,7 @@ footer p{max-width:90ch}
 @media(max-width:1120px){
   .work{grid-template-columns:minmax(0,1fr)}
   .panel{position:static;margin-top:44px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:0 40px;align-items:center}
-  .panel .fig{grid-column:2;grid-row:1/4}
+  .panel .fig{grid-column:2;grid-row:1/5}
   .tools{margin-top:20px}
   .score{margin-bottom:0}.dom{margin-top:0}.dom>div:first-child{border-top:0}
   .dock{display:flex;position:fixed;inset:auto 0 0 0;z-index:20;align-items:center;gap:16px;background:#fff;border-top:1px solid var(--rule-strong);padding:8px max(16px,env(safe-area-inset-left,0px)) calc(8px + env(safe-area-inset-bottom,0px))}
@@ -220,7 +286,10 @@ footer p{max-width:90ch}
   #radar text{opacity:var(--lab,1)}
   .dom{margin-top:12px}.dom>div:first-child{border-top:1px solid var(--rule)}
   .cols{grid-template-columns:minmax(0,1fr)}
+  .rsum{grid-template-columns:1fr 1fr}
+  .rgrid{grid-template-columns:minmax(0,1fr)}
 }
+@media(max-width:960px){.rgrid{grid-template-columns:minmax(0,1fr)}.rsum{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* phones, on screen only (a printout must never lose a closed section): method and references start closed */
 @media screen and (max-width:760px){
   #method{margin-top:20px}.sub{margin-top:0}
@@ -242,7 +311,7 @@ footer p{max-width:90ch}
   @page{margin:11mm 14mm}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   body{padding:0;font-size:11pt;background:#fff}
-  .mast,.setup,.sheetcol,.dock,.tools,dialog,#method,.lead{display:none!important}
+  .mast,.setup,.sheetcol,.dock,.tools,.rjump,.rbar,.rempty,dialog,#method,.lead{display:none!important}
   .wrap{padding:0}
   .printhead{display:block;border-bottom:2px solid var(--bar);padding-bottom:8px;margin-bottom:16px}
   .printhead h2{font-size:22pt}
@@ -252,6 +321,27 @@ footer p{max-width:90ch}
   .panel .fig .cap{display:none}
   .score{margin-bottom:0}.dom{margin-top:0}.dom>div:first-child{border-top:0}
   #radar{max-height:222px;transform:none!important}#radar text{opacity:1!important}.lobe{stroke-width:2.2}.slot,.peek,.pnext{display:none!important}.total b{font-size:4.6rem}section{margin-top:12px}#plist{display:block;margin-top:14px;font-size:9.5pt;line-height:1.35}.plist tr{break-inside:avoid}
+  #recs[data-empty=true]{display:none!important}
+  #recs{break-before:page;margin-top:0}
+  #recs .sech{padding-top:8px;margin-bottom:10px}
+  #recs h2{font-size:16pt}
+  .rlead{font-size:9pt;margin-top:4px}
+  .rnote{font-size:9pt;padding:6px 10px;margin-bottom:10px}
+  .rsum{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px;break-inside:avoid}
+  .rstat{padding:7px 9px}.rstat small{font-size:8pt}.rstat strong{font-size:14pt}.rstat .rdom{font-size:8.5pt}
+  .rgrp{margin-top:12px}.rgrp>h3{font-size:10.5pt;margin-bottom:6px;break-after:avoid;page-break-after:avoid}
+  .rgrid{grid-template-columns:1fr;gap:8px}
+  .rcard{padding:8px 10px 8px 14px;break-inside:avoid;font-size:9pt}
+  .rcard h4{font-size:9.5pt;margin-bottom:3px}
+  .rmeta{font-size:8pt;margin-bottom:4px}.rtag{font-size:7.5pt;padding:0 5px}
+  .rcur,.rcard .rtxt,.racts{font-size:8.5pt;line-height:1.35}
+  .racts{margin-top:5px}
+  .rdet{font-size:8pt;margin-top:5px;padding-top:4px}
+  .rdet:not([open]){display:none}
+  .rmaint:not([open]){display:none!important}
+  .rmaint{margin-top:10px}.rmaint>summary{padding:7px 10px;font-size:9.5pt}.rmaint-in{padding:0 10px 10px}
+  .rcite{display:none}
+  .rprint-refs{display:block;margin-top:12px;padding-top:8px;border-top:1px solid var(--rule);font-size:8pt;line-height:1.35;color:var(--muted)}
   footer{margin-top:8px;padding:6px 0 0;font-size:8pt}
 }
 </style>
@@ -308,6 +398,9 @@ footer p{max-width:90ch}
         <p class="cap" style="margin-top:2px"><b>Radar map.</b> Axes grouped by access barrier.</p>
       </div>
       <div class="dom" id="dom"></div>
+      <div class="rjump" id="rjump" hidden>
+        <button class="rjump-btn" id="rgo" type="button"></button>
+      </div>
       <div class="tools">
         <div class="acts">
         <button id="submit" class="btn primary" type="button">Submit to MT database</button>
@@ -323,6 +416,14 @@ footer p{max-width:90ch}
     <div id="plist"></div><!-- printout only: all 12 ratings -->
   </div><!-- /.work: the score panel is sticky beside the sheet -->
 
+  <section id="recs" aria-labelledby="recs-h" data-empty="true">
+    <div class="sech">
+      <h2 id="recs-h" tabindex="-1">Center and system recommendations</h2>
+      <p class="rlead">Actionable priorities for your center and regional stroke network based on your rated MTAS barriers, grounded in the 2026 AHA/ASA Acute Ischemic Stroke Guidelines and the 2026 SVIN Medium and Distal Vessel Occlusion Focused Guideline.</p>
+    </div>
+    <div id="recs-body"></div>
+  </section>
+
   <section id="method">
     <div class="fsec">
     <div class="sech"><h2>Method</h2><button class="stog" type="button" aria-expanded="false" aria-controls="mbody" aria-label="Method"></button></div>
@@ -330,6 +431,7 @@ footer p{max-width:90ch}
       <div><h3>How the score was built</h3><p>A systematic review (MEDLINE, Embase and Web of Science to May 2021; 2,864 abstracts screened, 121 studies included) identified 34 attributes that may drive access. In 2022, six experts in vascular neurology and emergency medicine reduced these to 12 in a modified Delphi process, with 50% agreement as the threshold for consensus.</p></div>
       <div><h3>How it is scored</h3><p>Each attribute is rated from 0 (worst) to 3 (best) and the 12 ratings are added. The paper's abstract describes the attributes as weighted, but the published sheet assigns no item weights, so each counts equally here. Each attribute is colored by its primary access barrier, although it may involve more than one.</p></div>
       <div><h3>How to read it</h3><p>No cut-points for the total have been published, so this page does not label a total as good or poor. The score is designed to locate barriers. The paper's example names attributes rated 1 as targets for improvement. The authors state that the score “will need further validation in a prospective study.”</p></div>
+      <div><h3>How center recommendations work</h3><p>Each rated attribute (0 to 3) and selected multi-attribute patterns are mapped to recommendations from the 2026 AHA/ASA Acute Ischemic Stroke Guidelines and the 2026 SVIN Focused Guideline on medium and distal vessel occlusions. Recommendations target individual barrier gaps rather than assigning cut-points to the total score, and are intended for center quality improvement and system planning—not decisions about individual patients.</p></div>
       <div><h3>Gaps in the published bands</h3><p>For EMS utilization and coverage, 66% to 67% is unassigned; choose the nearer band. For MT operators, 7% falls in two bands; the index calculator assigns it to level 2.</p></div>
       <div><h3>MT operator availability index</h3><p>Number of MT operators ÷ (estimated thrombectomy-eligible LVOs per year ÷ 50) × 100, from the MT-GLASS study cited in the paper.</p></div>
     </div>
@@ -338,6 +440,8 @@ footer p{max-width:90ch}
       <ol class="refs sbody" id="refbody">
         <li>Aroor SR, Zevallos CB, Asif KS, et al. Mechanical Thrombectomy Access Score: a systematic review and modified Delphi of global barriers to endovascular therapy. Stroke. 2025;56(1):158-167. <a href="https://doi.org/10.1161/STROKEAHA.124.047805">doi:10.1161/STROKEAHA.124.047805</a></li>
         <li>Al-Mufti F, Najdawi Z, Elfil M, et al. You cannot manage what you do not measure: advances in global stroke interventions and the role of the Mechanical Thrombectomy Access Score. Cardiol Rev. 2025;33(6):467-469. <a href="https://doi.org/10.1097/CRD.0000000000000914">doi:10.1097/CRD.0000000000000914</a></li>
+        <li>Prabhakaran S, Gonzalez NR, Zachrison KS, et al. 2026 Guideline for the Early Management of Patients With Acute Ischemic Stroke: a guideline from the American Heart Association/American Stroke Association. Stroke. 2026;57(8):e316-e436. <a href="https://doi.org/10.1161/STR.0000000000000513">doi:10.1161/STR.0000000000000513</a></li>
+        <li>Majidi S, Mehta A, Al-Kasab S, et al. Endovascular thrombectomy in medium and distal vessel occlusions: a focused guideline from the Society of Vascular and Interventional Neurology Guidelines and Practice Standards Committee. Stroke Vasc Interv Neurol. 2026;6(4):e002314. <a href="https://doi.org/10.1161/SVIN.125.002314">doi:10.1161/SVIN.125.002314</a></li>
       </ol></div>
   </section>
 
@@ -360,6 +464,7 @@ footer p{max-width:90ch}
   <div id="sent" hidden><h2 id="sent-h" tabindex="-1">Thank you</h2><p class="dsum">Your scores were submitted to the MT database.</p><div class="dacts"><button class="btn primary" id="done" type="button">Close</button></div></div>
 </dialog>
 
+<script src="recommendations.js"></script>
 <script>
 (()=>{
 'use strict';
@@ -466,8 +571,130 @@ function render(){
  $('by').textContent=by.length?'Rated by: '+by.join(', '):'';
  /* printout: every rating with its description */
  $('plist').innerHTML=`<table class="plist"><tbody>${I.map((x,i)=>`<tr><td>${esc(x.n)}</td><td>${v[i]===null?'':`<i class="k${v[i]}">${v[i]}</i>`}</td><td>${v[i]===null?'Not rated':esc(x.a[v[i]])}</td></tr>`).join('')}</tbody></table>`;
+ renderRecs(v);
  radar();
  if(!mode)st.set(DKEY,cur);
+}
+
+/* ---------- center and system recommendations ---------- */
+const REC=window.MTAS_RECOMMENDATIONS;
+let recFilter='all',recsKey='',lastPlan=null;
+const openRecDets=new Set();
+const recFilterMatch=(item,f)=>{
+ if(f==='all')return true;
+ if(f==='priority')return item.tier==='priority';
+ if(f==='role')return !!item.roleMatch;
+ if(f==='b0'||f==='b1'||f==='b2')return item.barrier===+f[1];
+ return true;
+};
+const insightFilterMatch=(ins,f)=>{
+ if(f==='all'||f==='priority')return true;
+ if(f==='role')return !!ins.roleMatch;
+ return false;
+};
+const visibleRecDets=()=>[...$('recs-body').querySelectorAll('details.rdet')].filter(d=>!d.closest('.rmaint:not([open])'));
+const syncExpandBtn=()=>{
+ const b=$('rtogall');if(!b)return;
+ const dets=visibleRecDets();
+ if(!dets.length){b.hidden=true;return}
+ b.hidden=false;
+ const allOpen=dets.every(d=>d.open);
+ b.setAttribute('aria-expanded',allOpen);
+ b.textContent=allOpen?'Collapse all':'Expand all';
+};
+function renderRecCard(item){
+ const dk=`att-${item.id}-${item.score}`;
+ return `<article class="rcard b${item.barrier}"><div class="rmeta"><span class="rlvl k${item.score}">${item.score}</span><span class="ratt">${esc(item.attribute)}</span><span class="rtag scope">${esc(item.scope)}</span><span class="rtag">${esc(item.evidence)}</span>${item.roleMatch?'<span class="rtag role">Relevant to your role</span>':''}</div><h4>${esc(item.title)}</h4><p class="rcur">Rated ${item.score}: ${esc(item.descriptor)}</p><p class="rtxt">${esc(item.summary)}</p><ul class="racts">${item.actions.map(a=>`<li>${esc(a)}</li>`).join('')}</ul><details class="rdet" data-dk="${dk}"${openRecDets.has(dk)?' open':''}><summary>Guideline basis</summary><p>${esc(item.basis)}</p></details></article>`;
+}
+function renderInsightCard(ins){
+ const dk=`ins-${ins.id}`;
+ return `<article class="rcard ins"><div class="rmeta"><span class="rtag scope">${esc(ins.scope)}</span><span class="rtag">${esc(ins.evidence)}</span>${ins.roleMatch?'<span class="rtag role">Relevant to your role</span>':''}</div><h4>${esc(ins.title)}</h4><p class="rtxt">${esc(ins.summary)}</p><ul class="racts">${ins.actions.map(a=>`<li>${esc(a)}</li>`).join('')}</ul><details class="rdet" data-dk="${dk}"${openRecDets.has(dk)?' open':''}><summary>Guideline basis</summary><p>${esc(ins.basis)}</p></details></article>`;
+}
+function renderRecs(v){
+ if(!REC)return;
+ const role=mode?'':cur.role;
+ const plan=REC.evaluate(v,I,{role,isExample:!!mode});
+ lastPlan=plan;
+ $('recs').dataset.empty=plan.ratedCount?'false':'true';
+ const j=$('rjump'),jb=$('rgo');
+ if(plan.ratedCount){
+  j.hidden=false;
+  const label=plan.counts.priority
+   ?`Recommendations (${plan.counts.priority} priority ${plan.counts.priority===1?'target':'targets'})`
+   :plan.counts.advance
+    ?`Recommendations (${plan.counts.advance} advancement ${plan.counts.advance===1?'target':'targets'})`
+    :'Review 2026 guideline updates';
+  jb.innerHTML=`<span>${esc(label)}</span><span aria-hidden="true">&#8595;</span>`;
+ }else{
+  j.hidden=true;
+ }
+ /* validate active filter against current data */
+ const hasRole=!!plan.role&&([...plan.priority,...plan.advance,...plan.maintain,...plan.insights].some(x=>x.roleMatch));
+ const validFilters=new Set(['all']);
+ if(plan.counts.priority)validFilters.add('priority');
+ plan.barriers.forEach((b,i)=>{if(b.rated)validFilters.add('b'+i)});
+ if(hasRole)validFilters.add('role');
+ if(!validFilters.has(recFilter))recFilter='all';
+
+ const key=JSON.stringify([v,mode,plan.role,recFilter]);
+ if(key===recsKey)return;
+ recsKey=key;
+ if($('recs-body').contains($('out'))){$('msg').after($('out'));$('out').hidden=true}
+
+ if(!plan.ratedCount){
+  $('recs-body').innerHTML=`<div class="rempty"><p>Rate one or more attributes above to generate tailored recommendations for your center and regional stroke network. Lowest-rated attributes (0 and 1) appear first as priority targets.</p><p>You can also preview the recommendations using the <button class="link" type="button" data-ex="fig4">paper's worked example</button>.</p></div>`;
+  return;
+ }
+
+ const note=mode
+  ?`<p class="rnote">Showing recommendations for the paper's worked example (22 / 36). Rate your own region above to tailor recommendations to your center.</p>`
+  :!plan.complete
+   ?`<p class="rnote">Based on ${plan.ratedCount} of 12 rated attributes. Rate the remaining ${12-plan.ratedCount} ${12-plan.ratedCount===1?'attribute':'attributes'} for complete barrier localization and cross-attribute recommendations.</p>`
+   :'';
+
+ const lowest=plan.barriers.filter(b=>b.isLowest);
+ const focusHtml=lowest.length
+  ?lowest.map(b=>`<span class="b${b.index}"><i></i>${esc(b.name)} (${b.score}/${b.ratedMax})</span>`).join('')
+  :plan.counts.priority===0&&plan.counts.advance===0
+   ?'<span>All rated attributes at level 3</span>'
+   :'<span>Even across rated domains</span>';
+
+ const summary=`<div class="rsum"><div class="rstat"><small>Priority targets (0–1)</small><strong>${plan.counts.priority}</strong></div><div class="rstat"><small>Advancement targets (2)</small><strong>${plan.counts.advance}</strong></div><div class="rstat"><small>2026 updates (3)</small><strong>${plan.counts.maintain}</strong></div><div class="rstat"><small>Primary barrier focus</small><div class="rdom">${focusHtml}</div></div></div>`;
+
+ const filters=[['all','All rated']];
+ if(plan.counts.priority)filters.push(['priority',`Priority (${plan.counts.priority})`]);
+ plan.barriers.forEach((b,i)=>{if(b.rated)filters.push(['b'+i,b.name])});
+ if(hasRole)filters.push(['role',`My role (${plan.role})`]);
+
+ const toolbar=`<div class="rbar"><div class="rfilt" role="group" aria-label="Filter recommendations">${filters.map(([k,l])=>`<button class="chip" type="button" data-rf="${k}" aria-pressed="${recFilter===k}">${esc(l)}</button>`).join('')}</div><div class="rctrl"><button class="btn" id="rtogall" type="button" aria-expanded="false">Expand all</button><button class="btn" id="rcopy" type="button">Copy action plan</button><span class="rmsg" id="rmsg" role="status"></span></div></div>`;
+
+ const fIns=plan.insights.filter(x=>insightFilterMatch(x,recFilter));
+ const fPri=plan.priority.filter(x=>recFilterMatch(x,recFilter));
+ const fAdv=plan.advance.filter(x=>recFilterMatch(x,recFilter));
+ const fMnt=plan.maintain.filter(x=>recFilterMatch(x,recFilter));
+
+ let groups='';
+ if(fIns.length){
+  groups+=`<div class="rgrp"><h3>System-level considerations <span>(${fIns.length})</span></h3><div class="rgrid">${fIns.map(renderInsightCard).join('')}</div></div>`;
+ }
+ if(fPri.length){
+  groups+=`<div class="rgrp"><h3>Priority targets <span>(rated 0–1 · ${fPri.length})</span></h3><div class="rgrid">${fPri.map(renderRecCard).join('')}</div></div>`;
+ }
+ if(fAdv.length){
+  groups+=`<div class="rgrp"><h3>Advancement targets <span>(rated 2 · ${fAdv.length})</span></h3><div class="rgrid">${fAdv.map(renderRecCard).join('')}</div></div>`;
+ }
+ if(fMnt.length){
+  const openMaint=openRecDets.has('maint-group')||(!fPri.length&&!fAdv.length);
+  groups+=`<details class="rmaint" data-dk="maint-group"${openMaint?' open':''}><summary>2026 guideline alignment for areas rated 3 (${fMnt.length})</summary><div class="rmaint-in"><div class="rgrid">${fMnt.map(renderRecCard).join('')}</div></div></details>`;
+ }
+ if(!groups){
+  groups=`<p class="rnone">No recommendations match this filter. Select “All rated” to view all recommendations.</p>`;
+ }
+
+ const cite=`<p class="rcite">Recommendations reflect health-system and center-level guidance from the <a href="https://doi.org/${REC.GUIDELINES.aha2026.doi}">2026 AHA/ASA Acute Ischemic Stroke Guidelines</a> and the <a href="https://doi.org/${REC.GUIDELINES.svin2026.doi}">2026 SVIN DMVO Focused Guideline</a>, mapped onto the <a href="https://doi.org/${REC.GUIDELINES.mtas.doi}">MTAS framework</a>. They support center quality improvement and regional planning and do not replace individualized clinical judgment.</p><p class="rprint-refs">Sources: ${esc(REC.GUIDELINES.mtas.citation)} doi:${REC.GUIDELINES.mtas.doi} | ${esc(REC.GUIDELINES.aha2026.citation)} doi:${REC.GUIDELINES.aha2026.doi} | ${esc(REC.GUIDELINES.svin2026.citation)} doi:${REC.GUIDELINES.svin2026.doi}</p>`;
+
+ $('recs-body').innerHTML=note+summary+toolbar+groups+cite;
+ syncExpandBtn();
 }
 
 /* ---------- actions ---------- */
@@ -496,9 +723,28 @@ const openSec=(sec,on)=>{sec.classList.toggle('open',on);sec.querySelector('.sto
 document.querySelectorAll('.stog').forEach(b=>b.addEventListener('click',()=>{const f=b.closest('.fsec');openSec(f,!f.classList.contains('open'))}));
 const go=()=>{const i=view().indexOf(null);if(phone.matches)raise(false);if(i<0)toScore();else toRow(i)};
 $('dgo').addEventListener('click',go);$('pgo').addEventListener('click',go);
-async function copy(t,id){$('out').hidden=true;try{await navigator.clipboard.writeText(t);say('Summary copied.',id)}catch{$(id).after($('out'));$('out').value=t;$('out').hidden=false;$('out').focus();$('out').select();say('This browser blocked copying. The text is selected in the box below.',id)}}
+async function copy(t,id,okMsg='Summary copied.'){$('out').hidden=true;try{await navigator.clipboard.writeText(t);say(okMsg,id)}catch{$(id).after($('out'));$('out').value=t;$('out').hidden=false;$('out').focus();$('out').select();say('This browser blocked copying. The text is selected in the box below.',id)}}
 const copySum=id=>{const v=view();copy([`Mechanical Thrombectomy Access Score: ${sum(v)} / 36`,$('ph').textContent,$('by').textContent,'',...I.map((x,i)=>`${x.n}: ${v[i]===null?'not rated':`${v[i]} (${x.a[v[i]]})`}`),'','Aroor et al. Stroke. 2025;56:158-167. doi:10.1161/STROKEAHA.124.047805'].filter((x,i)=>x||i!==2).join('\n'),id)};
 $('copy').addEventListener('click',()=>copySum('msg'));
+$('rgo').addEventListener('click',()=>{if(phone.matches)raise(false);$('recs').scrollIntoView({block:'start',behavior:smooth()});$('recs-h').focus({preventScroll:true})});
+$('recs-body').addEventListener('click',e=>{
+ const f=e.target.closest('[data-rf]');
+ if(f){const k=f.dataset.rf;recFilter=k;renderRecs(view());$('recs-body').querySelector(`[data-rf="${k}"]`)?.focus({preventScroll:true});return}
+ if(e.target.id==='rtogall'){
+  const dets=visibleRecDets();
+  const expand=e.target.getAttribute('aria-expanded')!=='true';
+  dets.forEach(d=>{d.open=expand;if(expand)openRecDets.add(d.dataset.dk);else openRecDets.delete(d.dataset.dk)});
+  syncExpandBtn();return;
+ }
+ if(e.target.id==='rcopy'&&lastPlan&&REC){
+  copy(REC.formatPlanText(lastPlan,{context:$('ph').textContent,rater:$('by').textContent}),'rmsg','Action plan copied.');
+ }
+});
+$('recs-body').addEventListener('toggle',e=>{
+ const d=e.target;if(!(d instanceof HTMLDetailsElement)||!d.dataset.dk)return;
+ if(d.open)openRecDets.add(d.dataset.dk);else openRecDets.delete(d.dataset.dk);
+ if(d.classList.contains('rdet')||d.classList.contains('rmaint'))syncExpandBtn();
+},{capture:true});
 $('print').addEventListener('click',()=>window.print());
 /* print the finished radar, never a frame of its animation */
 addEventListener('beforeprint',()=>{cancelAnimationFrame(raf);shown=view().map(v=>v??0);drawRadar(shown,view())});
@@ -540,7 +786,7 @@ const panel=document.querySelector('.panel'),sheetcol=document.querySelector('.s
 const STRIP=64;let queued=0;
 function place(){
  queued=0;
- const pr=panel.getBoundingClientRect(),H=innerHeight,m=$('method').getBoundingClientRect().top<H*.55,rd=$('radar');
+ const pr=panel.getBoundingClientRect(),H=innerHeight,m=Math.min($('recs').getBoundingClientRect().top,$('method').getBoundingClientRect().top)<H*.55,rd=$('radar');
  /* the separate bar is for tablets only, until Method; on phones the panel scrolls away with the page */
  document.querySelector('.dock').classList.toggle('away',m||phone.matches);
  if(!phone.matches){rd.style.transform='';rd.style.removeProperty('--lab');rd.style.removeProperty('--sw');return}
