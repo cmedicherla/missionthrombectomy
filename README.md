@@ -39,7 +39,7 @@ To see them, open `/results/` and enter the password. The password is the `RESUL
 
 ## Content rules
 
-- The scoring descriptions are the published wording. Do not reword them.
+- The scoring descriptions are the published wording. Do not reword them. The only exceptions are the band edges for EMS utilization, coverage and MT operators, clarified by the paper's first author (published as >67%, 2-7%, 7-25% and >25%).
 - The paper sets no cut-points for the total, so do not label totals as good or poor.
 
 ## Sources
