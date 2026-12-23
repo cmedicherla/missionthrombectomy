@@ -46,6 +46,11 @@
       ],
       "destination": "https://missionthrombectomy.vercel.app/$1",
       "permanent": false
+    },
+    {
+      "source": "/assessment/:path*",
+      "destination": "/",
+      "permanent": false
     }
   ]
 }
