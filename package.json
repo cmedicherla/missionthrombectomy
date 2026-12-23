@@ -1,5 +1,5 @@
 {
-  "name": "mtas-calculator",
+  "name": "missionthrombectomy",
   "private": true,
   "type": "module",
   "dependencies": { "@vercel/blob": "3.0.0" },
