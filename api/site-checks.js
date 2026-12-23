@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 const PREFIX = 'site-checks/';
 const LEVELS = ['CSC', 'TSC', 'PSC', 'MT', 'NO'];
 const CERT = ['TJC', 'DNV', 'ACHC', 'CIHQ', 'STATE', 'NONE'];
-const STATES = 'AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA PR RI SC SD TN TX UT VT VA WA WV WI WY'.split(' ');
+const STATES = 'AL AK AZ AR CA CO CT DE DC FL GA GU HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA PR RI SC SD TN TX UT VT VA WA WV WI WY'.split(' ');
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
 const known = new Set(JSON.parse(readFileSync(new URL('../site/us-sites/sites.json', import.meta.url), 'utf8')).map((s) => s.id));
 

@@ -80,7 +80,7 @@ form.chk .hint{font-size:14px;color:var(--muted)}.err{color:#a3281a;font-size:15
     <button class="btn" type="button" id="addb">Add a missing hospital</button>
   </div>
   <details class="about"><summary>Where the stroke center levels come from</summary>
-    <p>Stroke centers are certified by a national organization (the Joint Commission, DNV, ACHC or CIHQ), designated by their state, or both. Each hospital here was compared with those lists as they stood on October 7, 2026. Hospitals not found there were looked up one by one on December 23, 2026, on government lists, hospital websites and local news. What was found is shown under each level.</p>
+    <p>Stroke centers are certified by a national organization (the Joint Commission, DNV, ACHC or CIHQ), designated by their state, or both. Each hospital here was compared with those lists as they stood on October 7, 2026. On December 23, 2026, every state was also searched for hospitals missing from those lists, using government lists, hospital websites, local news and a national list published in December 2024. What was found is shown under each level.</p>
     <ul>
       <li><b>Comprehensive</b> is the highest level. Thrombectomy is part of it.</li>
       <li><b>Thrombectomy-Capable</b> meets the primary standards and also does thrombectomy. DNV calls this level Primary Plus.</li>
@@ -112,7 +112,7 @@ function counts(){
  $('state').innerHTML='<option value="">All states</option>'+Object.entries(STATES).map(([k,n])=>`<option value="${k}">${n} (${by[k]?`${by[k][0]} of ${by[k][1]} verified`:'none listed'})</option>`).join('');
  $('state').value=keep;
  const found=a.filter(s=>s.cert).length,dif=a.filter(s=>s.cert_level).length;
- $('cov').textContent=`${found} of the ${a.filter(s=>!s.addedBy).length} starting hospitals have a source. For ${dif} of them, the source gives a different level from the one shown here. DNV has no list that can be downloaded, so its hospitals appear only where another source, often the hospital itself, names them.`;
+ $('cov').textContent=`${found} of the ${a.filter(s=>!s.addedBy).length} starting hospitals have a source. For ${dif} of them, the source gives a different level from the one shown here. DNV has no list that can be downloaded, so its hospitals come from state lists, hospital websites and the December 2024 national list, and some of those certifications may have changed since.`;
  $('prog').innerHTML=`<b>${a.filter(done).length} of ${a.length}</b> hospitals verified`;
 }
 function src(s){
