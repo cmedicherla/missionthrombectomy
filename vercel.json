@@ -48,7 +48,7 @@
       "permanent": false
     },
     {
-      "source": "/assessment/:path*",
+      "source": "/assessment/",
       "destination": "/",
       "permanent": false
     }

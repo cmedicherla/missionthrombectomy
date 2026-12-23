@@ -104,7 +104,7 @@ const dots=[...svg.querySelectorAll('.p')];
 function show(i,x,y){
  if(on>=0)dots[on].classList.remove('on');on=i;if(i<0){tip.hidden=true;return}
  const s=P[i],c=s.checks.at(-1);dots[i].classList.add('on');
- tip.innerHTML=`<b>${esc(s.name)}</b><span>${esc(s.city)}, ${esc(s.state)}</span>${esc(LEVELS[s.level])}<span>${c?`Verified by ${esc(c.by)}, ${US.day(c.at)}`:'Not yet verified'}</span>${s.approx?'<span>Map position is approximate</span>':''}`;tip.hidden=false;
+ tip.innerHTML=`<b>${esc(s.name)}</b><span>${esc(s.city)}, ${esc(s.state)}</span>${esc(LEVELS[s.level])}${US.sources(s).map(([t])=>`<span>${esc(t)}</span>`).join('')}<span>${c?`Verified by ${esc(c.by)}, ${US.day(c.at)}`:'Not yet verified'}</span>${s.approx?'<span>Map position is approximate</span>':''}`;tip.hidden=false;
  const W=box.clientWidth,H=box.clientHeight,w=tip.offsetWidth,h=tip.offsetHeight;
  tip.style.left=Math.max(4,Math.min(W-w-4,x+14+w>W?x-w-14:x+14))+'px';tip.style.top=Math.max(4,Math.min(H-h-4,y+14+h>H?y-h-14:y+14))+'px';
 }

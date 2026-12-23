@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 
 const PREFIX = 'site-checks/';
 const LEVELS = ['CSC', 'TSC', 'PSC', 'MT', 'NO'];
+const CERT = ['TJC', 'DNV', 'ACHC', 'CIHQ', 'STATE', 'NONE'];
 const STATES = 'AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA PR RI SC SD TN TX UT VT VA WA WV WI WY'.split(' ');
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
 const known = new Set(JSON.parse(readFileSync(new URL('../site/us-sites/sites.json', import.meta.url), 'utf8')).map((s) => s.id));
@@ -14,7 +15,7 @@ const text = (v, max) => (typeof v === 'string' ? v.replace(/[\u0000-\u001f\u007
 
 export function check(b) {
   if (!b || typeof b !== 'object' || Array.isArray(b)) return null;
-  const r = { id: b.id, by: text(b.by, 80), level: b.level, note: text(b.note, 400) };
+  const r = { id: b.id, by: text(b.by, 80), level: b.level, note: text(b.note, 400), ...(CERT.includes(b.cert) && { cert: b.cert }) };
   if (typeof r.id !== 'string' || !UUID.test(r.id) || !r.by || !LEVELS.includes(r.level)) return null;
   if (b.added) {
     const a = { name: text(b.added.name, 120), address: text(b.added.address, 160), city: text(b.added.city, 80), state: b.added.state };
