@@ -52,8 +52,11 @@ footer{margin-top:44px;border-top:1px solid var(--rule);padding-block:20px 40px;
 .st{display:flex;align-items:baseline;gap:12px;margin:34px 0 6px;padding-bottom:8px;border-bottom:1px solid var(--ink)}.st h2{margin:0}.st span{color:var(--muted);font-size:14px}
 .site{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(170px,3fr);gap:4px 24px;padding:13px 0;border-bottom:1px solid var(--rule);align-items:start}
 .site h3+p,.site small{font-size:14px;color:var(--muted)}.site small{display:block}
-.lv{font-size:15px}.act{justify-self:end;text-align:right}
+.lv{font-size:15px}.src{margin-top:5px}.src a{color:inherit;text-decoration-color:var(--rule-strong)}.src a:hover{color:var(--accent)}.site .dif{color:#8a5a00;font-weight:500}
+.about{margin:0 0 22px;max-width:86ch}.about summary{cursor:pointer;color:var(--accent);font-weight:500;padding:6px 0}.about p,.about ul{margin:8px 0 0;font-size:15px}.about ul{padding-left:20px}.about li{margin-top:5px}
+.act{justify-self:end;text-align:right}
 .ok{color:#1c6b43;font-size:15px;font-weight:500}.link{border:0;background:none;padding:4px 0;color:var(--accent);font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#flagb{display:block;font-size:16px;margin:-6px 0 14px}
 form.chk{grid-column:1/-1;background:var(--wash);border-radius:4px;padding:16px;margin-top:8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px 18px;align-items:end}
 form.chk .field{width:100%}form.chk .wide,form.chk .row{grid-column:1/-1}form.chk .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 form.chk .hint{font-size:14px;color:var(--muted)}.err{color:#a3281a;font-size:15px}
@@ -72,19 +75,30 @@ form.chk .hint{font-size:14px;color:var(--muted)}.err{color:#a3281a;font-size:15
 <main class="wrap">
   <div class="warn" id="warn" hidden></div>
   <p class="prog" id="prog" aria-live="polite">Loading hospitals&hellip;</p>
+  <button class="link" type="button" id="flagb"></button>
   <div class="tools">
     <label class="field">State<select id="state"><option value="">All states</option></select></label>
-    <label class="field">Show<select id="show"><option value="">All hospitals</option><option value="todo">Not yet verified</option><option value="done">Verified</option></select></label>
+    <label class="field">Show<select id="show"><option value="">All hospitals</option><option value="todo">Not yet verified</option><option value="done">Verified</option><option value="flag">Sources disagree</option></select></label>
     <button class="btn" type="button" id="addb">Add a missing hospital</button>
   </div>
+  <details class="about"><summary>Where the stroke center levels come from</summary>
+    <p>Stroke centers are certified by a national organization (the Joint Commission, DNV, ACHC or CIHQ), designated by their state, or both. Each hospital here was compared with those lists as they stood on October 7, 2026. On December 23, 2026, every state was also searched for hospitals missing from those lists, using government lists, hospital websites, local news and a national list published in December 2024. What was found is shown under each level.</p>
+    <ul>
+      <li><b>Comprehensive</b> is the highest level. Thrombectomy is part of it.</li>
+      <li><b>Thrombectomy-Capable</b> meets the primary standards and also does thrombectomy. DNV calls this level Primary Plus.</li>
+      <li><b>Primary</b> does not require thrombectomy, so a primary certification does not show that a hospital does it. Someone who knows the hospital needs to confirm.</li>
+      <li>Some states use numbers instead. Level I is usually the highest.</li>
+    </ul>
+    <p id="cov"></p>
+  </details>
   <div id="add"></div>
   <div id="list"></div>
 </main>
-<footer class="wrap"><p>Addresses are mainly from the Medicare hospital list. This list is not for finding emergency care. For a stroke emergency in the US, call 911.</p><p><a href="../calculator/">Mechanical Thrombectomy Access Score calculator</a></p></footer>
+<footer class="wrap"><p>Addresses are mainly from the Medicare hospital list. This list is not for finding emergency care. For a stroke emergency in the US, call 911.</p></footer>
 <script src="shared.js"></script>
 <script>
 (async()=>{'use strict';
-const $=i=>document.getElementById(i),{esc,STATES,LEVELS}=US;
+const $=i=>document.getElementById(i),{esc,STATES,LEVELS,CERT}=US;
 const{NO,...CAN}=LEVELS;
 let byId,live;
 try{({byId,live}=await US.load())}catch{$('prog').textContent='The hospital list did not load. Refresh the page to try again.';$('addb').disabled=true;return}
@@ -99,17 +113,24 @@ function counts(){
  a.forEach(s=>{const c=by[s.state]??=[0,0];c[1]++;if(done(s))c[0]++});
  $('state').innerHTML='<option value="">All states</option>'+Object.entries(STATES).map(([k,n])=>`<option value="${k}">${n} (${by[k]?`${by[k][0]} of ${by[k][1]} verified`:'none listed'})</option>`).join('');
  $('state').value=keep;
+ const found=a.filter(s=>s.cert).length,dif=a.filter(s=>US.flag(s)).length;
+ $('cov').textContent=`${found} of the ${a.filter(s=>!s.addedBy).length} starting hospitals have a source. ${dif} hospitals are flagged because their sources disagree or give a different level from the one shown here. DNV has no list that can be downloaded, so its hospitals come from state lists, hospital websites and the December 2024 national list, and some of those certifications may have changed since.`;
  $('prog').innerHTML=`<b>${a.filter(done).length} of ${a.length}</b> hospitals verified`;
+ $('flagb').textContent=$('show').value==='flag'?'Show all hospitals':`See the ${dif} hospitals where sources disagree`;
+}
+function src(s){
+ const said=s.checks.filter(c=>CERT[c.cert]).at(-1),a=US.sources(s);
+ return`<div class="src">${a.map(([t,u])=>`<small>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`:esc(t)}</small>`).join('')}${said?`<small>Certification reported by ${esc(said.by)}: ${esc(CERT[said.cert][0])}</small>`:''}${!a.length&&!said?'<small>No certification record found yet</small>':''}${US.flag(s)?`<small class="dif">${esc(US.flag(s))}</small>`:''}</div>`;
 }
 function row(s){
  const last=s.checks.at(-1),notes=s.checks.filter(c=>c.note);
  return`<div class="site" data-id="${esc(s.id)}"><div><h3>${esc(s.name)}</h3><p>${esc(US.place(s))}</p></div>
- <div class="lv">${esc(LEVELS[s.level])}${last&&s.level!==s.listed?`<small>First listed as: ${esc(LEVELS[s.listed])}</small>`:''}${notes.map(c=>`<small>Note from ${esc(c.by)}: ${esc(c.note)}</small>`).join('')}</div>
+ <div class="lv">${esc(LEVELS[s.level])}${last&&s.level!==s.listed?`<small>First listed as: ${esc(LEVELS[s.listed])}</small>`:''}${notes.map(c=>`<small>Note from ${esc(c.by)}: ${esc(c.note)}</small>`).join('')}${src(s)}</div>
  <div class="act">${last?`<div class="ok">Verified by ${esc(last.by)}</div><small>${US.day(last.at)}${s.checks.length>1?`, ${s.checks.length} checks`:''}</small><button class="link" type="button" data-open>Correct this</button>`:'<button class="btn" type="button" data-open>Verify</button>'}</div></div>`;
 }
 function draw(){
  const st=$('state').value,sh=$('show').value,g={};
- all().filter(s=>(!st||s.state===st)&&(!sh||done(s)===(sh==='done'))).forEach(s=>(g[s.state]??=[]).push(s));
+ all().filter(s=>(!st||s.state===st)&&(!sh||(sh==='flag'?!!US.flag(s):done(s)===(sh==='done')))).forEach(s=>(g[s.state]??=[]).push(s));
  const keys=Object.keys(g).sort((a,b)=>STATES[a].localeCompare(STATES[b]));
  $('list').innerHTML=keys.map(k=>`<section><div class="st"><h2>${esc(STATES[k])}</h2><span>${g[k].length} hospital${g[k].length>1?'s':''}</span></div>${g[k].sort((a,b)=>a.city.localeCompare(b.city)||a.name.localeCompare(b.name)).map(row).join('')}</section>`).join('')
   ||`<p class="empty">${st&&!sh?'No hospitals are listed here yet. Add any you know of.':'No hospitals match.'}</p>`;
@@ -117,6 +138,7 @@ function draw(){
 const form=(s)=>`<form class="chk" novalidate>
  ${s?'':`<label class="field">Hospital name<input name="hname" maxlength="120" required></label><label class="field">Street address (optional)<input name="address" maxlength="160"></label><label class="field">City<input name="city" maxlength="80" required></label><label class="field">State<select name="state" required>${opts(STATES,$('state').value,'Select a state')}</select></label>`}
  <label class="field">What is this hospital today?<select name="level" required>${opts(s?LEVELS:CAN,'','Select one')}</select></label>
+ <label class="field">Who certified it? (optional)<select name="cert"><option value="">Not sure</option>${Object.entries(CERT).map(([k,v])=>`<option value="${k}">${esc(v[0])}</option>`).join('')}</select></label>
  <label class="field">Your name<input name="by" maxlength="80" autocomplete="name" value="${esc(me)}" required></label>
  <label class="field wide">${s?'Is the name or address wrong, or anything else we should know? (optional)':'Notes (optional)'}<input name="note" maxlength="400"></label>
  <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
@@ -136,7 +158,7 @@ function open(at,s){
   if(bad){say(`Fill in "${bad.closest('label').firstChild.textContent}".`);bad.focus();return}
   say('');btn.disabled=true;btn.textContent='Saving…';
   try{
-   const body={id,by:v.by,level:v.level,note:v.note,website:v.website,...(s?{site:s.id}:{added:{name:v.hname,address:v.address,city:v.city,state:v.state}})};
+   const body={id,by:v.by,level:v.level,cert:v.cert,note:v.note,website:v.website,...(s?{site:s.id}:{added:{name:v.hname,address:v.address,city:v.city,state:v.state}})};
    const r=await fetch('/api/site-checks/',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(20000)});
    if(!r.ok)throw 0;
    const{row:saved}=await r.json();if(!saved)throw 0;
@@ -152,7 +174,8 @@ function open(at,s){
 }
 $('list').addEventListener('click',e=>{if(e.target.closest('[data-open]')){const at=e.target.closest('.site');open(at,byId.get(at.dataset.id))}});
 $('addb').onclick=()=>open($('add'),null);
-$('state').onchange=$('show').onchange=draw;
+$('state').onchange=$('show').onchange=()=>{counts();draw()};
+$('flagb').onclick=()=>{const on=$('show').value==='flag';$('show').value=on?'':'flag';$('state').value='';counts();draw()};
 counts();if(STATES[start])$('state').value=start;draw();
 })();
 </script>

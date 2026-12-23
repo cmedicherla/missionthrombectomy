@@ -49,7 +49,9 @@ To see them, open `/results/` and enter the password. The password is the `RESUL
 
 Anyone with the link can verify, correct or add a hospital. The name and note they enter show publicly on the page, unlike calculator submissions. Each check is saved as its own file under `site-checks/` in the same Blob store and is never overwritten. The latest check for a hospital is the one shown; to undo a check, delete its file. Never return anything from `submissions/` in `api/site-checks.js`.
 
-The starting list is not verified and not complete. Hospitals added on the page have no map position until they are added to `sites.json` with `lat` and `lon` and `scripts/build-us-map.mjs` is run. Keep the `added-...` id when doing this.
+The starting list is not verified and not complete. Hospitals added on the page have no map position until they are added to `sites.json` with `lat` and `lon`. Keep the `added-...` id when doing this.
+
+`cert` in `sites.json` holds who lists each hospital and at what level: the Joint Commission, DNV, ACHC and CIHQ, or a two-letter state code for that state's own list. `via` is the state list a DNV entry came from. `from` and `url` mark one looked up on December 23, 2026, on a hospital page, in the news or in the national list published in December 2024 (https://cdn.amegroups.cn/static/public/asj-24-45-1.pdf), and `who` names a state or county list, or says the source is the hospital website or local news. The lists were read on October 7, 2026; their addresses are in `shared.js`. `cert_level` is set only when the source's level differs from `level`. `conflict` flags a hospital whose sources disagree: `true` when the `cert` entries show it, or a sentence saying what the other source says. Massachusetts only publishes a list of primary stroke services, so its entries are not counted as a conflict.
 
 ## Content rules
 
@@ -62,4 +64,4 @@ The starting list is not verified and not complete. Hospitals added on the page 
 - Prabhakaran S, Gonzalez NR, Zachrison KS, et al. 2026 Guideline for the Early Management of Patients With Acute Ischemic Stroke: a guideline from the American Heart Association/American Stroke Association. Stroke. 2026;57(8):e316-e436. https://doi.org/10.1161/STR.0000000000000513
 - Majidi S, Mehta A, Al-Kasab S, et al. Endovascular thrombectomy in medium and distal vessel occlusions: a focused guideline from the Society of Vascular and Interventional Neurology Guidelines and Practice Standards Committee. Stroke Vasc Interv Neurol. 2026;6(4):e002314. https://doi.org/10.1161/SVIN.125.002314
 
-Map outlines: Natural Earth (public domain). US states: US Census Bureau, via us-atlas. US hospital addresses: CMS Hospital General Information. US hospital positions: US Census Bureau geocoder and OpenStreetMap contributors (ODbL).
+Map outlines: Natural Earth (public domain). US sites map: OpenFreeMap tiles (OpenMapTiles, data from OpenStreetMap contributors), drawn with MapLibre GL JS 6.23.1 (BSD-3-Clause), kept in `site/vendor/`. US hospital addresses: CMS Hospital General Information. US hospital positions: US Census Bureau geocoder and OpenStreetMap contributors (ODbL).
