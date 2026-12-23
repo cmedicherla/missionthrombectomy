@@ -37,7 +37,8 @@ button,select,input,textarea{font:inherit;color:inherit}
 .wrap{max-width:1360px;margin-inline:auto;padding-inline:clamp(16px,3.2vw,44px)}
 .mast{padding-top:22px}
 .line{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 16px;padding-bottom:7px;border-bottom:2px solid var(--bar)}
-.org{font-weight:600;color:var(--navy)}
+.org{font-weight:600;color:var(--navy);text-decoration:none}
+a.org:hover{text-decoration:underline}
 .toplink{display:inline-flex;align-items:center;min-height:34px;padding:0 13px;border:1px solid var(--accent);border-radius:4px;color:var(--accent);font-size:14px;font-weight:500;text-decoration:none;margin-bottom:2px}
 .toplink:hover{background:var(--accent);color:#fff}
 @media(max-width:520px){.org{font-size:14px}.toplink{font-size:13px;padding:0 9px;min-height:32px}.line{gap:6px 8px}}
@@ -78,7 +79,7 @@ footer{margin-top:44px;border-top:1px solid var(--rule);padding-block:20px 40px;
 </head>
 <body>
 <header class="mast wrap">
-  <div class="line"><span class="org">SVIN Mission Thrombectomy</span><a class="toplink" href="../">Score your country</a></div>
+  <div class="line"><a class="org" href="../">SVIN Mission Thrombectomy</a><a class="toplink" href="../calculator/">Score your country</a></div>
   <div class="head"><h1>Global scores</h1>
   <p>Published Mechanical Thrombectomy Access Scores by country, out of 36. <span class="hov">Hover over or tap a country to see its score.</span></p></div>
 </header>

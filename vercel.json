@@ -23,5 +23,29 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "mtas-calculator.vercel.app"
+        }
+      ],
+      "destination": "https://missionthrombectomy.vercel.app/calculator/",
+      "permanent": false
+    },
+    {
+      "source": "/((?!api/).+)",
+      "has": [
+        {
+          "type": "host",
+          "value": "mtas-calculator.vercel.app"
+        }
+      ],
+      "destination": "https://missionthrombectomy.vercel.app/$1",
+      "permanent": false
+    }
   ]
 }

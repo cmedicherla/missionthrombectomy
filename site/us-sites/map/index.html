@@ -37,7 +37,8 @@ button,select,input,textarea{font:inherit;color:inherit}
 .wrap{max-width:1360px;margin-inline:auto;padding-inline:clamp(16px,3.2vw,44px)}
 .mast{padding-top:22px}
 .line{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 16px;padding-bottom:7px;border-bottom:2px solid var(--bar)}
-.org{font-weight:600;color:var(--navy)}
+.org{font-weight:600;color:var(--navy);text-decoration:none}
+a.org:hover{text-decoration:underline}
 .toplink{display:inline-flex;align-items:center;min-height:34px;padding:0 13px;border:1px solid var(--accent);border-radius:4px;color:var(--accent);font-size:14px;font-weight:500;text-decoration:none;margin-bottom:2px}
 .toplink:hover{background:var(--accent);color:#fff}
 @media(max-width:520px){.org{font-size:14px}.toplink{font-size:13px;padding:0 9px;min-height:32px}.line{gap:6px 8px}}
@@ -67,7 +68,7 @@ button,select,input,textarea{font:inherit;color:inherit}
 </head>
 <body>
 <header class="mast wrap">
-  <div class="line"><span class="org">SVIN Mission Thrombectomy</span><a class="toplink" id="back" href="../">Verify hospitals</a></div>
+  <div class="line"><a class="org" href="../../">SVIN Mission Thrombectomy</a><a class="toplink" id="back" href="../">Verify hospitals</a></div>
   <div class="head"><h1>Map of US thrombectomy sites</h1>
   <p>Each dot is one hospital on the list. A filled dot has been verified and an open dot has not. Hover over or tap a dot for details.</p></div>
 </header>
@@ -84,7 +85,7 @@ button,select,input,textarea{font:inherit;color:inherit}
   </div>
   <p class="note" id="note"></p>
 </main>
-<footer class="wrap"><p>Hospital positions: US Census Bureau and &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. This map is not for finding emergency care. For a stroke emergency in the US, call 911.</p><p><a href="../../">Mechanical Thrombectomy Access Score calculator</a></p></footer>
+<footer class="wrap"><p>Hospital positions: US Census Bureau and &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. This map is not for finding emergency care. For a stroke emergency in the US, call 911.</p><p><a href="../../calculator/">Mechanical Thrombectomy Access Score calculator</a></p></footer>
 <script src="../shared.js"></script>
 <script src="outline.js"></script>
 <script>
