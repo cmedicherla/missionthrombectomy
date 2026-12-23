@@ -51,7 +51,7 @@ Anyone with the link can verify, correct or add a hospital. The name and note th
 
 The starting list is not verified and not complete. Hospitals added on the page have no map position until they are added to `sites.json` with `lat` and `lon` and `scripts/build-us-map.mjs` is run. Keep the `added-...` id when doing this.
 
-`cert` in `sites.json` holds who lists each hospital and at what level: the Joint Commission, DNV, ACHC and CIHQ, or a two-letter state code for that state's own list. `via` is the state list a DNV entry came from. The lists were read on October 7, 2026; their addresses are in `shared.js`. `cert_level` is set only when the source's level differs from `level`.
+`cert` in `sites.json` holds who lists each hospital and at what level: the Joint Commission, DNV, ACHC and CIHQ, or a two-letter state code for that state's own list. `via` is the state list a DNV entry came from. `from` and `url` mark one looked up on a hospital page or in the news on December 23, 2026, and `who` names a county list. The lists were read on October 7, 2026; their addresses are in `shared.js`. `cert_level` is set only when the source's level differs from `level`.
 
 ## Content rules
 
