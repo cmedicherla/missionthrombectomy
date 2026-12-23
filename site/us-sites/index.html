@@ -56,6 +56,7 @@ footer{margin-top:44px;border-top:1px solid var(--rule);padding-block:20px 40px;
 .about{margin:0 0 22px;max-width:86ch}.about summary{cursor:pointer;color:var(--accent);font-weight:500;padding:6px 0}.about p,.about ul{margin:8px 0 0;font-size:15px}.about ul{padding-left:20px}.about li{margin-top:5px}
 .act{justify-self:end;text-align:right}
 .ok{color:#1c6b43;font-size:15px;font-weight:500}.link{border:0;background:none;padding:4px 0;color:var(--accent);font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#flagb{display:block;font-size:16px;margin:-6px 0 14px}
 form.chk{grid-column:1/-1;background:var(--wash);border-radius:4px;padding:16px;margin-top:8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px 18px;align-items:end}
 form.chk .field{width:100%}form.chk .wide,form.chk .row{grid-column:1/-1}form.chk .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 form.chk .hint{font-size:14px;color:var(--muted)}.err{color:#a3281a;font-size:15px}
@@ -74,6 +75,7 @@ form.chk .hint{font-size:14px;color:var(--muted)}.err{color:#a3281a;font-size:15
 <main class="wrap">
   <div class="warn" id="warn" hidden></div>
   <p class="prog" id="prog" aria-live="polite">Loading hospitals&hellip;</p>
+  <button class="link" type="button" id="flagb"></button>
   <div class="tools">
     <label class="field">State<select id="state"><option value="">All states</option></select></label>
     <label class="field">Show<select id="show"><option value="">All hospitals</option><option value="todo">Not yet verified</option><option value="done">Verified</option><option value="flag">Sources disagree</option></select></label>
@@ -112,8 +114,9 @@ function counts(){
  $('state').innerHTML='<option value="">All states</option>'+Object.entries(STATES).map(([k,n])=>`<option value="${k}">${n} (${by[k]?`${by[k][0]} of ${by[k][1]} verified`:'none listed'})</option>`).join('');
  $('state').value=keep;
  const found=a.filter(s=>s.cert).length,dif=a.filter(s=>US.flag(s)).length;
- $('cov').textContent=`${found} of the ${a.filter(s=>!s.addedBy).length} starting hospitals have a source. ${dif} hospitals are flagged because their sources disagree or give a different level from the one shown here. To see only those, choose "Sources disagree" under Show. DNV has no list that can be downloaded, so its hospitals come from state lists, hospital websites and the December 2024 national list, and some of those certifications may have changed since.`;
+ $('cov').textContent=`${found} of the ${a.filter(s=>!s.addedBy).length} starting hospitals have a source. ${dif} hospitals are flagged because their sources disagree or give a different level from the one shown here. DNV has no list that can be downloaded, so its hospitals come from state lists, hospital websites and the December 2024 national list, and some of those certifications may have changed since.`;
  $('prog').innerHTML=`<b>${a.filter(done).length} of ${a.length}</b> hospitals verified`;
+ $('flagb').textContent=$('show').value==='flag'?'Show all hospitals':`See the ${dif} hospitals where sources disagree`;
 }
 function src(s){
  const said=s.checks.filter(c=>CERT[c.cert]).at(-1),a=US.sources(s);
@@ -171,7 +174,8 @@ function open(at,s){
 }
 $('list').addEventListener('click',e=>{if(e.target.closest('[data-open]')){const at=e.target.closest('.site');open(at,byId.get(at.dataset.id))}});
 $('addb').onclick=()=>open($('add'),null);
-$('state').onchange=$('show').onchange=draw;
+$('state').onchange=$('show').onchange=()=>{counts();draw()};
+$('flagb').onclick=()=>{const on=$('show').value==='flag';$('show').value=on?'':'flag';$('state').value='';counts();draw()};
 counts();if(STATES[start])$('state').value=start;draw();
 })();
 </script>
