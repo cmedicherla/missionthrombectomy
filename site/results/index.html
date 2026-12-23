@@ -34,13 +34,6 @@ button,select,input,textarea{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 [hidden]{display:none!important}
 .wrap{max-width:1360px;margin-inline:auto;padding-inline:clamp(16px,3.2vw,44px)}
-.mast{padding-top:22px}
-.line{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 16px;padding-bottom:7px;border-bottom:2px solid var(--bar)}
-.org{font-weight:600;color:var(--navy);text-decoration:none}
-a.org:hover{text-decoration:underline}
-.toplink{display:inline-flex;align-items:center;min-height:34px;padding:0 13px;border:1px solid var(--accent);border-radius:4px;color:var(--accent);font-size:14px;font-weight:500;text-decoration:none;margin-bottom:2px}
-.toplink:hover{background:var(--accent);color:#fff}
-@media(max-width:520px){.org{font-size:14px}.toplink{font-size:13px;padding:0 9px;min-height:32px}.line{gap:6px 8px}}
 .head{padding-block:clamp(22px,2.6vw,36px) 20px}.head p{max-width:70ch;margin-top:14px}
 .btn{min-height:44px;padding:0 18px;border:1px solid var(--rule-strong);border-radius:4px;background:#fff;font-weight:500;font-size:15px;cursor:pointer}
 .btn:hover{border-color:var(--ink)}.btn:disabled{opacity:.55;cursor:default}
@@ -77,8 +70,8 @@ footer{margin-top:44px;border-top:1px solid var(--rule);padding-block:20px 40px;
 </style>
 </head>
 <body>
+<script src="/menu.js"></script>
 <header class="mast wrap">
-  <div class="line"><a class="org" href="../">SVIN Mission Thrombectomy</a><a class="toplink" href="../calculator/">Calculator</a></div>
   <div class="head"><h1>Submissions</h1><p id="intro">Scores submitted to the MT database. Enter the password to see them.</p></div>
 </header>
 <main class="wrap">
