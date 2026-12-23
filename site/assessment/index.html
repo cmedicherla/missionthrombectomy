@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>Country stroke system assessment</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Prototype of a country stroke system assessment, with three made-up countries.">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap">
+<style>
+:root{color-scheme:light;--page:#fefefd;--ink:#16211f;--muted:#5a6664;--rule:#dde2e0;--line:#a9b1af;--wash:#f3f6f8;--navy:#06264d;--accent:#1d4f87;--sky:#5aa9dc;
+--l0:#f47b69;--l1:#fdb04e;--l2:#aed873;--l3:#55c487;--serif:"Newsreader",Georgia,serif;--sans:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:400 16px/1.55 var(--sans);font-variant-numeric:tabular-nums;overflow-x:clip}
+h1,h2{font-family:var(--serif);font-weight:300;letter-spacing:-.025em;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(2rem,4.4vw,3.1rem)}h2{font-size:clamp(1.7rem,3vw,2.2rem)}h2:focus{outline:0}
+h3{font-size:1.06rem;font-weight:600;margin:0;line-height:1.35}
+p{margin:0}a{color:var(--accent)}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:clamp(16px,3.4vw,44px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.mut{color:var(--muted)}.sm{font-size:14px;line-height:1.5}
+header .org{padding-block:18px 7px;border-bottom:2px solid var(--sky);display:flex;flex-wrap:wrap;gap:2px 18px;justify-content:space-between;font-weight:600;color:var(--navy)}
+header .org a{color:inherit;text-decoration:none}header .org a:hover{text-decoration:underline}
+header .org span{font-weight:400;color:var(--muted);font-size:14px}
+header .intro{padding-block:clamp(20px,2.6vw,34px) 22px;max-width:74ch}header .intro p{margin-top:12px}
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pick button{text-align:left;padding:12px 16px 13px;border:1px solid var(--line);border-radius:4px;background:#fff;cursor:pointer;line-height:1.4}
+.pick b{display:block;font-weight:600}.pick span{font-size:14px;color:var(--muted)}
+.pick button:hover{border-color:var(--navy)}
+.pick [aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}.pick [aria-pressed=true] span{color:#cfe0f0}
+nav{position:sticky;top:0;z-index:5;background:var(--page);border-bottom:1px solid var(--line);margin-top:22px}
+nav .wrap{display:flex;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;display:flex;align-items:center;gap:8px;min-height:52px;padding:0 15px;color:var(--muted);text-decoration:none;font-size:15px;border-bottom:3px solid transparent}
+nav a:first-child{margin-left:-15px}nav a:hover{color:var(--ink)}
+nav a[aria-current]{color:var(--navy);font-weight:600;border-color:var(--accent)}
+nav a:last-child{margin-left:auto}
+main{padding-block:clamp(24px,3vw,40px) 60px;min-height:70vh}
+.top{max-width:74ch}.top p{margin-top:10px}
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:20px 0 28px;background:var(--wash)}
+.who div{padding:12px 16px 14px;font-size:14px;line-height:1.5}.who div+div{border-left:1px solid var(--rule)}.who b{display:block;color:var(--accent);font-weight:600}
+.two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,52px);align-items:start}
+.btn{min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:4px;background:#fff;font-weight:500;font-size:15px;cursor:pointer}
+.btn:hover{border-color:var(--ink)}.btn.p{background:var(--accent);border-color:var(--accent);color:#fff}.btn.p:hover{background:#163d69}.btn:disabled{opacity:.6;cursor:default}
+.foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:36px;padding-top:20px;border-top:1px solid var(--rule)}
+input,select{min-height:44px;width:100%;padding:7px 10px;border:1px solid var(--line);border-radius:4px;background:#fff;font-size:16px}
+select{text-overflow:ellipsis}
+.nums{display:grid;gap:0}
+.nums label{display:grid;grid-template-columns:minmax(0,1fr) 124px;gap:14px;align-items:center;padding:7px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.nums input{text-align:right}
+.calc{margin-top:18px;background:var(--wash);padding:14px 16px;font-size:15px;display:grid;gap:7px}
+.calc div{display:flex;justify-content:space-between;gap:16px;align-items:center}
+.chip{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 7px;border-radius:4px;font-weight:600;background:var(--k,#e7eaea);color:var(--ink);flex:none}
+.k0{--k:var(--l0)}.k1{--k:var(--l1)}.k2{--k:var(--l2)}.k3{--k:var(--l3)}
+svg{display:block;width:100%;height:auto}
+.b0{--b:#fff0c2;--bl:#b98700}.b1{--b:#b4c6e7;--bl:#3f68b5}.b2{--b:#ffaade;--bl:#cf4a9f}
+.sites{list-style:none;margin:10px 0 0;padding:0;font-size:15px}
+.sites li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;padding:8px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.sites b{font-weight:600;color:var(--accent)}
+.row{display:grid;grid-template-columns:8px minmax(0,1.1fr) 34px minmax(0,1.5fr) minmax(0,1.3fr) 132px;gap:8px 14px;align-items:center;border-bottom:1px solid var(--rule);padding:9px 0}
+.row i{align-self:stretch;background:var(--b);outline:1px solid var(--bl)}.row .n{font-weight:500;font-size:15px;line-height:1.35}.row small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.scorehead{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:12px 40px;align-items:center;margin-bottom:22px}
+.big{font:300 clamp(3.2rem,7vw,5rem)/1 var(--serif);letter-spacing:-.04em}.big small{font-size:.36em;color:var(--muted);letter-spacing:0}
+.dims{display:grid;gap:9px;margin-top:18px;max-width:460px}.dims div{display:grid;grid-template-columns:100px minmax(0,1fr) 62px;gap:12px;align-items:center;font-size:15px}
+.dims u{height:14px;background:#edf0ef;display:block;text-decoration:none}.dims u s{display:block;height:100%;background:var(--b);border:1px solid var(--bl)}.dims div>:last-child{text-align:right}
+.gap{padding:20px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px clamp(20px,4vw,52px)}
+.gap .h{display:flex;gap:12px;align-items:flex-start}.gap .h p{font-size:15px;color:var(--muted)}
+.gap label.c{display:grid;gap:4px;font-size:14px;color:var(--muted);margin-top:12px}
+.gap .g{font-size:15px;margin-top:10px}
+.pk{display:grid;gap:8px;align-content:start}.row .sel small{margin-top:4px;line-height:1.35}select:disabled{background:var(--wash);color:var(--ink);opacity:1;appearance:none}
+.pk label{display:grid;grid-template-columns:22px minmax(0,1fr);gap:11px;padding:11px 13px;border:1px solid var(--rule);border-radius:4px;cursor:pointer;font-size:15px;line-height:1.4;background:#fff}
+.pk label:hover{border-color:var(--line)}.pk label:has(:checked){background:#e8f1f9;border-color:var(--accent)}
+.pk input{width:20px;min-height:20px;height:20px;margin:1px 0 0;accent-color:var(--accent)}.pk b{font-weight:600}.pk span span{display:block;font-size:14px;color:var(--muted)}
+.sys{background:var(--wash);padding:18px 20px;margin-top:26px}.sys ul{margin:10px 0 0;padding-left:20px;display:grid;gap:8px;font-size:15px}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}.tbl th{text-align:left;font-weight:600;font-size:14px;border-bottom:1px solid var(--line);padding:8px 10px 8px 0;vertical-align:bottom}.tbl td{padding:9px 10px 9px 0;border-bottom:1px solid var(--rule);vertical-align:middle}
+.tbl .r{text-align:right}.tbl select{padding:4px 6px;width:58px}
+.gantt{margin-top:14px}.gantt .ax,.gantt .g{display:grid;grid-template-columns:230px minmax(0,1fr);gap:14px;align-items:center;font-size:15px}
+.gantt .g{padding:6px 0;border-bottom:1px solid var(--rule)}.gantt .t{position:relative;height:26px;background:repeating-linear-gradient(90deg,var(--rule) 0 1px,transparent 1px 25%)}
+.gantt .t span{position:absolute;top:3px;height:20px;background:var(--accent);border-radius:2px}.gantt .ax .t{background:none;height:22px;font-size:13px;color:var(--muted);display:grid;grid-template-columns:repeat(4,1fr)}
+.sec{margin-top:36px}.sec>p{margin-top:6px;max-width:74ch}
+.rep{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(24px,4vw,52px);align-items:start}
+.paper{border:1px solid var(--line);padding:clamp(18px,4vw,52px);background:#fff;box-shadow:0 14px 34px -24px rgba(6,38,77,.5)}
+.paper h2{font-size:1.9rem}.paper h3{margin:26px 0 8px;color:var(--navy)}.paper p+p{margin-top:10px}.paper ul,.paper ol{margin:8px 0 0;padding-left:22px;display:grid;gap:6px}
+.paper .rad{max-width:430px;margin:14px auto}.stamp{display:inline-block;border:1px solid #b3261e;color:#b3261e;border-radius:3px;padding:2px 9px;font-size:14px;margin-bottom:14px}
+.side{position:sticky;top:72px;display:grid;gap:16px}.side .btn{width:100%}.side ul{margin:8px 0 0;padding-left:19px;font-size:15px;display:grid;gap:7px}
+.ai{border-left:0;background:#e8f1f9;padding:12px 14px}.ai small{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.sign{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 26px;margin-top:20px}.sign div{border-top:1px solid var(--ink);padding-top:6px;font-size:14px}
+.fu{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.5fr) 210px;gap:8px 20px;align-items:center;padding:8px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.trk{position:relative;height:30px;margin-inline:10px}.trk::before{content:"";position:absolute;inset:14px 0 auto;height:2px;background:var(--rule)}
+.trk span{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%}.trk .a{background:#fff;border:3px solid var(--line)}.trk .z{background:var(--accent)}.trk .m{height:4px;border-radius:0;margin:-2px 0 0;background:var(--accent)}.trk .t{width:3px;height:26px;margin:-13px 0 0 -1px;border-radius:0;background:#cf4a9f}
+.key{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;margin:16px 0 6px}.key span{display:flex;gap:8px;align-items:center}.key i{width:14px;height:14px;border-radius:50%}
+.heat td:not(:first-child),.heat th:not(:first-child){text-align:center;width:15%}
+footer{border-top:1px solid var(--rule);padding-block:20px 40px;font-size:14px;color:var(--muted)}footer p{max-width:90ch}
+@media(max-width:1000px){.row{grid-template-columns:8px minmax(0,1fr) 34px}.row i{grid-row:1/4}.row .sel,.row input{grid-column:2/4}.row i{grid-row:1/5}.row .st{grid-column:2/4}.rep{grid-template-columns:minmax(0,1fr)}.side{position:static;order:-1}.scorehead{grid-template-columns:minmax(0,1fr) minmax(0,360px)}}
+@media(max-width:760px){.two,.gap,.scorehead{grid-template-columns:minmax(0,1fr)}.pick{gap:8px}.pick button{padding:9px 10px}.pick span{font-size:13px;line-height:1.3;display:block}.who{grid-template-columns:minmax(0,1fr)}.who div+div{border-left:0;border-top:1px solid var(--rule)}
+.gantt .ax,.gantt .g{grid-template-columns:minmax(0,1fr);gap:4px}#reset{order:3;width:100%}.gantt .ax>:first-child{display:none}.fu{grid-template-columns:minmax(0,1fr) minmax(0,150px)}.fu .trk{grid-column:1/3;grid-row:2}
+.crit thead{display:none}.crit tr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px 6px;padding:12px 0;border-bottom:1px solid var(--rule)}.crit td{border:0;padding:0}.crit td:first-child{grid-column:1/5}.crit td:last-child{grid-column:5;grid-row:1}.crit td[data-l]::before{content:attr(data-l);display:block;font-size:13px;color:var(--muted)}.crit select{width:100%}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="org"><a href="https://missionthrombectomy.vercel.app/">SVIN Mission Thrombectomy</a><span>Prototype for discussion. All three countries are made up.</span></div>
+  <div class="intro"><h1>Country stroke system assessment</h1><p>Pick a country and follow the six steps, from the first numbers to a draft report and a 12-month check. Change any answer and everything after it updates.</p></div>
+  <div class="pick" id="pick" role="group" aria-label="Country"></div>
+</header>
+<nav aria-label="Steps"><div class="wrap" id="nav"></div></nav>
+<main class="wrap" id="main"></main>
+<footer class="wrap"><p>Ratings follow the Mechanical Thrombectomy Access Score (Aroor et al., Stroke 2025;56:158-167) with the first author's clarified percentage bands. Support packages, ranking method and review schedule follow the CHA Version 2.0 template. Guideline actions come from the MTAS calculator. For health-system planning, not for decisions about individual patients.</p></footer>
+<p class="sr" role="status" id="live"></p>
+<script src="../recommendations.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
