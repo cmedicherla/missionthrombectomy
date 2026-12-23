@@ -20,6 +20,8 @@ const US = {
     const via = c.via && US.STATES[c.via], who = c.who || US.CERT[c.by]?.[0] || (US.STATES[c.by] ? `${US.STATES[c.by]} state list` : 'Hospital website');
     return [`${who}: ${c.as}${via ? ` (from the ${via} state list)` : c.from ? ` (from ${c.from})` : ''}`, c.url || US.LISTS[c.via || c.by] || US.CERT[c.by]?.[1]];
   }),
+  /* why a hospital is flagged, or '' */
+  flag: s => s.conflict ? `Sources disagree${s.conflict === true ? ' on the level' : `: ${s.conflict}`}` : s.cert_level && s.level === s.listed ? 'The source lists a different level' : '',
   async load() {
     const sites = await fetch('/us-sites/sites.json').then(r => { if (!r.ok) throw 0; return r.json(); });
     let rows = [], live = true;

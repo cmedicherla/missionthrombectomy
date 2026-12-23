@@ -76,7 +76,7 @@ form.chk .hint{font-size:14px;color:var(--muted)}.err{color:#a3281a;font-size:15
   <p class="prog" id="prog" aria-live="polite">Loading hospitals&hellip;</p>
   <div class="tools">
     <label class="field">State<select id="state"><option value="">All states</option></select></label>
-    <label class="field">Show<select id="show"><option value="">All hospitals</option><option value="todo">Not yet verified</option><option value="done">Verified</option></select></label>
+    <label class="field">Show<select id="show"><option value="">All hospitals</option><option value="todo">Not yet verified</option><option value="done">Verified</option><option value="flag">Sources disagree</option></select></label>
     <button class="btn" type="button" id="addb">Add a missing hospital</button>
   </div>
   <details class="about"><summary>Where the stroke center levels come from</summary>
@@ -111,13 +111,13 @@ function counts(){
  a.forEach(s=>{const c=by[s.state]??=[0,0];c[1]++;if(done(s))c[0]++});
  $('state').innerHTML='<option value="">All states</option>'+Object.entries(STATES).map(([k,n])=>`<option value="${k}">${n} (${by[k]?`${by[k][0]} of ${by[k][1]} verified`:'none listed'})</option>`).join('');
  $('state').value=keep;
- const found=a.filter(s=>s.cert).length,dif=a.filter(s=>s.cert_level).length;
- $('cov').textContent=`${found} of the ${a.filter(s=>!s.addedBy).length} starting hospitals have a source. For ${dif} of them, the source gives a different level from the one shown here. DNV has no list that can be downloaded, so its hospitals come from state lists, hospital websites and the December 2024 national list, and some of those certifications may have changed since.`;
+ const found=a.filter(s=>s.cert).length,dif=a.filter(s=>US.flag(s)).length;
+ $('cov').textContent=`${found} of the ${a.filter(s=>!s.addedBy).length} starting hospitals have a source. ${dif} hospitals are flagged because their sources disagree or give a different level from the one shown here. To see only those, choose "Sources disagree" under Show. DNV has no list that can be downloaded, so its hospitals come from state lists, hospital websites and the December 2024 national list, and some of those certifications may have changed since.`;
  $('prog').innerHTML=`<b>${a.filter(done).length} of ${a.length}</b> hospitals verified`;
 }
 function src(s){
  const said=s.checks.filter(c=>CERT[c.cert]).at(-1),a=US.sources(s);
- return`<div class="src">${a.map(([t,u])=>`<small>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`:esc(t)}</small>`).join('')}${said?`<small>Certification reported by ${esc(said.by)}: ${esc(CERT[said.cert][0])}</small>`:''}${!a.length&&!said?'<small>No certification record found yet</small>':''}${s.cert_level&&s.level===s.listed?`<small class="dif">The source lists a different level</small>`:''}</div>`;
+ return`<div class="src">${a.map(([t,u])=>`<small>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`:esc(t)}</small>`).join('')}${said?`<small>Certification reported by ${esc(said.by)}: ${esc(CERT[said.cert][0])}</small>`:''}${!a.length&&!said?'<small>No certification record found yet</small>':''}${US.flag(s)?`<small class="dif">${esc(US.flag(s))}</small>`:''}</div>`;
 }
 function row(s){
  const last=s.checks.at(-1),notes=s.checks.filter(c=>c.note);
@@ -127,7 +127,7 @@ function row(s){
 }
 function draw(){
  const st=$('state').value,sh=$('show').value,g={};
- all().filter(s=>(!st||s.state===st)&&(!sh||done(s)===(sh==='done'))).forEach(s=>(g[s.state]??=[]).push(s));
+ all().filter(s=>(!st||s.state===st)&&(!sh||(sh==='flag'?!!US.flag(s):done(s)===(sh==='done')))).forEach(s=>(g[s.state]??=[]).push(s));
  const keys=Object.keys(g).sort((a,b)=>STATES[a].localeCompare(STATES[b]));
  $('list').innerHTML=keys.map(k=>`<section><div class="st"><h2>${esc(STATES[k])}</h2><span>${g[k].length} hospital${g[k].length>1?'s':''}</span></div>${g[k].sort((a,b)=>a.city.localeCompare(b.city)||a.name.localeCompare(b.name)).map(row).join('')}</section>`).join('')
   ||`<p class="empty">${st&&!sh?'No hospitals are listed here yet. Add any you know of.':'No hospitals match.'}</p>`;

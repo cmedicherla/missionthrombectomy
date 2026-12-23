@@ -48,7 +48,7 @@ button,select,input,textarea{font:inherit;color:inherit}
 .jump button:hover{border-color:var(--ink)}
 .maplibregl-popup{max-width:290px!important;font:400 14px/1.4 var(--sans);color:var(--ink)}
 .maplibregl-popup-content{padding:11px 14px;border-radius:4px;box-shadow:0 4px 16px rgba(20,35,45,.22)}
-.maplibregl-popup-content b{display:block;font-weight:600;padding-right:14px}.maplibregl-popup-content span,.maplibregl-popup-content a{display:block}.maplibregl-popup-content span{color:var(--muted)}
+.maplibregl-popup-content b{display:block;font-weight:600;padding-right:14px}.maplibregl-popup-content span,.maplibregl-popup-content a{display:block}.maplibregl-popup-content span{color:var(--muted)}.maplibregl-popup-content .dif{color:#8a5a00;font-weight:500}
 .maplibregl-popup-close-button{width:32px;height:32px;font-size:18px;color:var(--muted)}
 .hov{pointer-events:none}
 .maplibregl-ctrl-attrib{font:400 11px/1.6 var(--sans)}
@@ -115,7 +115,7 @@ try{
  map.setStyle('https://tiles.openfreemap.org/styles/liberty',{transformStyle:tint});
 }catch{warn('This browser cannot draw the map. All the hospitals are on the list page.')}
 
-const html=(i,pinned)=>{const s=P[i],c=s.checks.at(-1);return`<b>${esc(s.name)}</b><span>${esc(s.city)}, ${esc(s.state)}</span>${esc(LEVELS[s.level])}${US.sources(s).map(([t,u])=>pinned&&u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`:`<span>${esc(t)}</span>`).join('')}<span>${c?`Verified by ${esc(c.by)}, ${US.day(c.at)}`:'Not yet verified'}</span>${s.approx?'<span>Map position is approximate</span>':''}`};
+const html=(i,pinned)=>{const s=P[i],c=s.checks.at(-1);return`<b>${esc(s.name)}</b><span>${esc(s.city)}, ${esc(s.state)}</span>${esc(LEVELS[s.level])}${US.sources(s).map(([t,u])=>pinned&&u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`:`<span>${esc(t)}</span>`).join('')}${US.flag(s)?`<span class="dif">${esc(US.flag(s))}</span>`:''}<span>${c?`Verified by ${esc(c.by)}, ${US.day(c.at)}`:'Not yet verified'}</span>${s.approx?'<span>Map position is approximate</span>':''}`};
 const hov=new Popup({closeButton:false,closeOnClick:false,className:'hov',offset:10,maxWidth:'290px'}),pin=new Popup({offset:10,maxWidth:'290px'});
 const go=k=>{
  hov.remove();pin.remove();$('find').value=k;$('back').href=k?`../?state=${k}`:'../';
