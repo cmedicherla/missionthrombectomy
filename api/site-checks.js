@@ -1,0 +1,86 @@
+// US thrombectomy sites: GET returns every check, POST saves one. Checks are public and shown on the page.
+// Each check is its own file and is never overwritten, so a wrong one can always be traced and removed.
+import { put, head, list, get } from '@vercel/blob';
+import { readFileSync } from 'node:fs';
+
+const PREFIX = 'site-checks/';
+const LEVELS = ['CSC', 'TSC', 'PSC', 'MT', 'NO'];
+const STATES = 'AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA PR RI SC SD TN TX UT VT VA WA WV WI WY'.split(' ');
+const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
+const known = new Set(JSON.parse(readFileSync(new URL('../site/us-sites/sites.json', import.meta.url), 'utf8')).map((s) => s.id));
+
+const reply = (status, body) => Response.json(body, { status, headers: { 'cache-control': 'no-store' } });
+const text = (v, max) => (typeof v === 'string' ? v.replace(/[\u0000-\u001f\u007f]/g, ' ').trim() : '').slice(0, max);
+
+export function check(b) {
+  if (!b || typeof b !== 'object' || Array.isArray(b)) return null;
+  const r = { id: b.id, by: text(b.by, 80), level: b.level, note: text(b.note, 400) };
+  if (typeof r.id !== 'string' || !UUID.test(r.id) || !r.by || !LEVELS.includes(r.level)) return null;
+  if (b.added) {
+    const a = { name: text(b.added.name, 120), address: text(b.added.address, 160), city: text(b.added.city, 80), state: b.added.state };
+    return a.name && a.city && STATES.includes(a.state) && r.level !== 'NO' ? { ...r, site: `added-${r.id}`, added: a } : null;
+  }
+  const added = typeof b.site === 'string' && b.site.startsWith('added-') && UUID.test(b.site.slice(6));
+  return known.has(b.site) || added ? { ...r, site: b.site } : null;
+}
+
+// a saved check never changes, so each server instance reads a file only once
+const seen = new Map();
+async function read(path) {
+  if (!seen.has(path)) {
+    const r = await get(path, { access: 'private' });
+    seen.set(path, JSON.parse(await new Response(r.stream).text()));
+  }
+  return seen.get(path);
+}
+
+export async function GET() {
+  try {
+    const paths = [];
+    let cursor;
+    do {
+      const page = await list({ prefix: PREFIX, cursor });
+      paths.push(...page.blobs.map((b) => b.pathname));
+      cursor = page.hasMore ? page.cursor : undefined;
+    } while (cursor);
+    const rows = [];
+    for (let i = 0; i < paths.length; i += 20) rows.push(...await Promise.all(paths.slice(i, i + 20).map(read)));
+    return reply(200, { rows: rows.sort((a, b) => a.at.localeCompare(b.at)) });
+  } catch (e) {
+    console.error('checks not read:', e?.name);
+    return reply(502, { error: 'storage' });
+  }
+}
+
+export async function POST(request) {
+  const origin = request.headers.get('origin');
+  try {
+    if (!origin || new URL(origin).host !== request.headers.get('host')) return reply(403, { error: 'origin' });
+  } catch { return reply(403, { error: 'origin' }); }
+
+  let body;
+  try {
+    const raw = await request.text();
+    if (raw.length > 5000) return reply(413, { error: 'size' });
+    body = JSON.parse(raw);
+  } catch { return reply(400, { error: 'json' }); }
+
+  if (body?.website) return reply(200, { ok: true }); // hidden field that only bots fill in
+  const record = check(body);
+  if (!record) return reply(400, { error: 'fields' });
+
+  const path = `${PREFIX}${record.id}.json`;
+  const row = { ...record, at: new Date().toISOString() };
+  try {
+    await put(path, JSON.stringify(row), {
+      access: 'private', contentType: 'application/json', addRandomSuffix: false, allowOverwrite: false,
+    });
+  } catch (e) {
+    // a retry of a check that was already saved counts as saved
+    if (!(await head(path).then(() => true, () => false))) {
+      console.error('check not saved:', e?.name);
+      return reply(502, { error: 'storage' });
+    }
+  }
+  return reply(200, { ok: true, row });
+}

@@ -14,6 +14,10 @@ Plain HTML, CSS and JavaScript, plus one server function for submissions. There 
 - `api/submit.js`: checks a submission and saves it to private storage
 - `site/results/index.html`: private page listing submissions, at `/results/`
 - `api/results.js`: checks the results password and returns the submissions
+- `site/us-sites/`: US thrombectomy sites, listed by state for people to verify, with a map at `/us-sites/map/`
+- `site/us-sites/sites.json`: the starting list of hospitals. Never change an `id`: saved checks refer to it
+- `api/site-checks.js`: saves a check and returns all checks
+- `scripts/build-us-map.mjs`: writes the US map outlines and each hospital's map position
 - `scripts/export-submissions.mjs`: writes all submissions to a spreadsheet file (project owner only)
 
 ## View it on your computer
@@ -39,6 +43,12 @@ Submissions contain names and emails. They are saved in a private Vercel Blob st
 
 To see them, open `/results/` and enter the password. The password is the `RESULTS_PASSWORD` environment variable in the Vercel project, at least 12 characters, set separately for Preview and Production; a change takes effect on the next deployment. Never put it in this repository. A Vercel firewall rule limits repeated guesses.
 
+## US thrombectomy sites
+
+Anyone with the link can verify, correct or add a hospital. The name and note they enter show publicly on the page, unlike calculator submissions. Each check is saved as its own file under `site-checks/` in the same Blob store and is never overwritten. The latest check for a hospital is the one shown; to undo a check, delete its file. Never return anything from `submissions/` in `api/site-checks.js`.
+
+The starting list is not verified and not complete. Hospitals added on the page have no map position until they are added to `sites.json` with `lat` and `lon` and `scripts/build-us-map.mjs` is run. Keep the `added-...` id when doing this.
+
 ## Content rules
 
 - The scoring descriptions are the published wording. Do not reword them. The only exceptions are the band edges for EMS utilization, coverage and MT operators, clarified by the paper's first author (published as 10-32%, 33-66%, >67%, 2-7%, 7-25% and >25%).
@@ -50,4 +60,4 @@ To see them, open `/results/` and enter the password. The password is the `RESUL
 - Prabhakaran S, Gonzalez NR, Zachrison KS, et al. 2026 Guideline for the Early Management of Patients With Acute Ischemic Stroke: a guideline from the American Heart Association/American Stroke Association. Stroke. 2026;57(8):e316-e436. https://doi.org/10.1161/STR.0000000000000513
 - Majidi S, Mehta A, Al-Kasab S, et al. Endovascular thrombectomy in medium and distal vessel occlusions: a focused guideline from the Society of Vascular and Interventional Neurology Guidelines and Practice Standards Committee. Stroke Vasc Interv Neurol. 2026;6(4):e002314. https://doi.org/10.1161/SVIN.125.002314
 
-Map outlines: Natural Earth (public domain).
+Map outlines: Natural Earth (public domain). US states: US Census Bureau, via us-atlas. US hospital addresses: CMS Hospital General Information. US hospital positions: US Census Bureau geocoder and OpenStreetMap contributors (ODbL).
