@@ -23,25 +23,30 @@ h1{font-size:clamp(2.2rem,5vw,3.6rem);max-width:17em;padding-block:clamp(28px,4v
 h2{font-size:clamp(1.6rem,2.3vw,2rem);color:var(--navy)}
 p{margin:0}a{color:var(--accent);text-underline-offset:3px}
 :focus-visible{outline:2px solid var(--accent);outline-offset:4px}
-main ul{list-style:none;margin:0;padding:0 0 56px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(20px,2.6vw,36px)}
-.tool{display:block;color:inherit;text-decoration:none}
+/* Mission Thrombectomy's template: dark navy opening, white and light gray sections, navy footer, red for the main action */
+.menu.wrap .in{border-bottom:0}
+.band{background:radial-gradient(120% 170% at 82% 0,#0b4478 0,#06264d 52%,#041a35 100%);color:#fff}
+.band h1::after{content:"";display:block;width:72px;height:3px;background:#cc0001;margin-top:.42em}
+main{background:#efefef;flex:1}
+main ul{list-style:none;margin:0;padding:clamp(28px,4vw,52px) 0 clamp(36px,5vw,64px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(20px,2.6vw,36px)}
+.tool{display:block;height:100%;background:#fff;color:inherit;text-decoration:none;padding-bottom:26px}.tool h2,.tool p{padding-inline:clamp(18px,2vw,28px)}
 .pic{display:grid;place-items:center;height:clamp(210px,22vw,280px);background:var(--field);margin-bottom:18px;padding:18px}
 .pic img{width:100%;height:100%;object-fit:contain;min-height:0}
 .tool:hover h2{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
-.tool:hover .pic{background:#cfe5f8}
+.pic.dark{background:var(--navy)}
 .tool p{margin-top:10px}.tool .note{font-size:14px;color:var(--muted)}
-footer{margin-top:auto;border-top:1px solid var(--rule)}
-footer p{padding-block:20px 34px;font-size:14px;color:var(--muted)}
+footer{background:var(--navy);color:#e3f0fc;font-size:14px}footer a{color:#fff}
+footer p{padding-block:22px 30px}
 @media(max-width:820px){main ul{grid-template-columns:minmax(0,1fr);gap:36px}.pic{height:230px}}
 </style>
 </head>
 <body>
 <script src="/menu.js"></script>
-<header class="wrap"><h1>Tools for measuring and improving access to thrombectomy</h1></header>
-<main class="wrap"><ul>
+<header class="band"><div class="wrap"><h1>Tools for measuring and improving access to thrombectomy</h1></div></header>
+<main><div class="wrap"><ul>
   <li><a class="tool" href="calculator/"><div class="pic"><img src="radar.svg" alt="" width="400" height="360"></div><h2>MT Access Score calculator</h2><p>Rate a country or region on 12 attributes, see where access breaks down and get guideline-based recommendations.</p></a></li>
-  <li><a class="tool" href="sites/"><div class="pic"><img src="world.svg" alt="" width="996" height="475"></div><h2>Thrombectomy sites</h2><p>A list of hospitals that perform thrombectomy around the world, to check country by country, with a map.</p><p class="note">Most of the hospitals have not been verified yet, and many countries are incomplete.</p></a></li>
-</ul></main>
+  <li><a class="tool" href="sites/"><div class="pic dark"><img src="world.svg" alt="" width="996" height="475"></div><h2>Thrombectomy sites</h2><p>A list of hospitals that perform thrombectomy around the world, to check country by country, with a map.</p><p class="note">Most of the hospitals have not been verified yet, and many countries are incomplete.</p></a></li>
+</ul></div></main>
 <footer><p class="wrap">For health-system planning, not for decisions about individual patients. More about the campaign at <a href="https://missionthrombectomy.org">missionthrombectomy.org</a>. Hospital map: Natural Earth, US Census Bureau and <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</p></footer>
 </body>
 </html>
