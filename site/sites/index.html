@@ -99,7 +99,7 @@ form.chk .hint{font-size:14px;color:var(--muted)}.err{color:#a3281a;font-size:15
     </ul>
     <p id="cov"></p>
     <h3>Other countries</h3>
-    <p>Outside the US, stroke center names and levels differ from country to country, so this list only says whether a hospital does thrombectomy. Each hospital shows the source that says so, such as a health service, a stroke society, a published study or the hospital itself. A stroke unit or a stroke award alone does not count.</p>
+    <p>Outside the US, stroke center names and levels differ from country to country, so this list only says whether a hospital does thrombectomy. Each hospital shows the source that says so, such as a health service, a stroke society, a published study or the hospital itself. A stroke unit or a stroke award alone does not count. Hospitals named by stroke specialists in Armenia, Egypt, Malaysia and Pakistan in December 2026 are shown as verified.</p>
     <p id="covw"></p>
   </details>
   <div id="add"></div>
@@ -112,7 +112,7 @@ form.chk .hint{font-size:14px;color:var(--muted)}.err{color:#a3281a;font-size:15
 const $=i=>document.getElementById(i),{esc,STATES,LEVELS,CERT,WORLD,WCERT}=Sites,CERTS={...WCERT,...CERT};
 let byId,live,bounds;
 try{({byId,live,bounds}=await Sites.load())}catch{$('prog').textContent='The hospital list did not load. Refresh the page to try again.';$('addb').disabled=true;return}
-if(!live){$('warn').textContent='Saved verifications could not be loaded, so every hospital shows as not yet verified. Refresh the page to try again.';$('warn').hidden=false}
+if(!live){$('warn').textContent='Saved verifications could not be loaded, so some hospitals may wrongly show as not yet verified. Refresh the page to try again.';$('warn').hidden=false}
 let me='';try{me=localStorage.getItem('us-sites-name')||''}catch{}
 const all=()=>[...byId.values()],done=s=>s.checks.length>0;
 const opts=(o,pick,first)=>`<option value="">${first}</option>`+Object.entries(o).filter(([k])=>k!=='ASK').map(([k,v])=>`<option value="${k}"${k===pick?' selected':''}>${esc(v)}</option>`).join('');
@@ -129,7 +129,7 @@ function counts(){
  $('tomap').href='map/'+(C?`?country=${C}${$('state').value?`&state=${$('state').value}`:''}`:'');
  const us=a.filter(s=>Sites.isUS(s)&&!s.addedBy),w=a.filter(s=>!Sites.isUS(s)&&!s.addedBy),dif=a.filter(s=>Sites.flag(s)).length;
  $('cov').textContent=`${us.filter(s=>s.cert).length} of the ${us.length} starting hospitals have a source. ${us.filter(s=>Sites.flag(s)).length} hospitals are flagged because their sources disagree or give a different level from the one shown here. DNV has no list that can be downloaded, so its hospitals come from state lists, hospital websites and the December 2024 national list, and some of those certifications may have changed since.`;
- $('covw').textContent=`So far ${n(w.length,'hospital')} in ${new Set(w.map(Sites.cc)).size} countries outside the US ${w.length===1?'has':'have'} been added. A country with few or no hospitals here may simply not have been searched yet.`;
+ $('covw').textContent=`So far ${n(w.length,'hospital')} in ${new Set(w.map(Sites.cc)).size} countries outside the US ${w.length===1?'has':'have'} been added. Nearly every country has been searched at least once, but many are incomplete, so a country with few or no hospitals here may still have some.`;
  $('prog').innerHTML=`<b>${a.filter(done).length} of ${a.length.toLocaleString('en-US')}</b> hospitals verified, in ${Object.keys(by).length} ${Object.keys(by).length===1?'country':'countries'}`;
  $('flagb').textContent=$('show').value==='flag'?'Show all hospitals':`See the ${dif} hospitals where sources disagree`;
 }
