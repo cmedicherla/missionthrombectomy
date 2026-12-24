@@ -94,7 +94,7 @@ $('state').insertAdjacentHTML('beforeend',Object.keys(B).sort((a,b)=>STATES[a].l
 let P=[];
 try{
  const{byId,live,bounds:b}=await Sites.load(),all=[...byId.values()].filter(s=>s.level!=='NO');
- if(!live)warn('Saved verifications could not be loaded, so every hospital shows as not yet verified. Refresh the page to try again.');
+ if(!live)warn('Saved verifications could not be loaded, so some hospitals may wrongly show as not yet verified. Refresh the page to try again.');
  P=all.filter(s=>s.lat);bounds=b;
  const num={};P.forEach(s=>num[Sites.cc(s)]=(num[Sites.cc(s)]||0)+1);
  const list=f=>Object.keys(b).filter(c=>b[c]&&f(num[c])).map(c=>[c,Sites.country(c)]).sort((x,y)=>x[1].localeCompare(y[1])).map(([c,x])=>`<option value="${c}">${esc(x)}${num[c]?` (${num[c]})`:''}</option>`).join('');

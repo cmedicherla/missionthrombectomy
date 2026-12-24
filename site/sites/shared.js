@@ -33,13 +33,14 @@ const Sites = {
   async load() {
     const get = f => fetch(`/sites/${f}.json`).then(r => { if (!r.ok) throw 0; return r.json(); });
     const [us, world, bounds] = await Promise.all(['sites', 'world', 'countries'].map(get)), sites = us.concat(world);
+    /* `verified` in world.json is a check that came to us outside the page, such as a list from specialists in that country */
     let rows = [], live = true;
     try {
       const r = await fetch('/api/site-checks/', {signal: AbortSignal.timeout(20000)});
       if (!r.ok) throw 0;
       rows = (await r.json()).rows;
     } catch { live = false; }
-    const byId = new Map(sites.map(s => [s.id, {...s, listed: s.level, checks: []}]));
+    const byId = new Map(sites.map(s => [s.id, {...s, listed: s.level, checks: s.verified ? [{site: s.id, level: s.level, ...s.verified}] : []}]));
     rows.forEach(r => Sites.apply(byId, r));
     return {byId, live, bounds};
   },
