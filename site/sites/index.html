@@ -59,12 +59,17 @@ button,select,input,textarea{font:inherit;color:inherit}
 footer{margin-top:44px;border-top:1px solid var(--rule);padding-block:20px 40px;font-size:14px;color:var(--muted)}footer p{max-width:90ch}footer p+p{margin-top:8px}
 .warn{background:var(--info);border-left:3px solid var(--info-line);padding:10px 14px;margin-bottom:16px;font-size:15px}
 .st{display:flex;align-items:baseline;gap:12px;margin:34px 0 6px;padding-bottom:8px;border-bottom:1px solid var(--ink)}.st h2{margin:0}.st span{color:var(--muted);font-size:14px}
-.site{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(170px,3fr);gap:4px 24px;padding:13px 0;border-bottom:1px solid var(--rule);align-items:start}
+.site{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(268px,3fr);gap:4px 24px;padding:13px 0;border-bottom:1px solid var(--rule);align-items:start}
 .site h3+p,.site small{font-size:14px;color:var(--muted)}.site small{display:block}
 .lv{font-size:15px}.src{margin-top:5px}.src a{color:inherit;text-decoration-color:var(--rule-strong)}.src a:hover{color:var(--accent)}.site .dif{color:#8a5a00;font-weight:500}
 .about{margin:0 0 22px;max-width:86ch}.about summary{cursor:pointer;color:var(--accent);font-weight:500;padding:6px 0}.about h3{margin-top:14px;font-size:15px}.about p,.about ul{margin:8px 0 0;font-size:15px}.about ul{padding-left:20px}.about li{margin-top:5px}
 .act{justify-self:end;text-align:right}
-.ok{color:#1c6b43;font-size:15px;font-weight:500}.link{border:0;background:none;padding:4px 0;color:var(--accent);font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.ok,.no,.unk{font-size:15px;font-weight:500}.ok{color:#1c6b43}.no{color:#a3281a}.unk{color:var(--muted)}
+.ans{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}.ans button{min-height:40px;padding:0 13px;border:1px solid var(--rule-strong);border-radius:4px;background:#fff;font-size:15px;font-weight:500;cursor:pointer}
+.ans button:hover{border-color:var(--ink)}.ans button:disabled{opacity:.55;cursor:default}.ans button[aria-pressed=true]{background:var(--wash);border-color:var(--ink)}
+.links{display:flex;gap:16px;justify-content:flex-end}.extra{grid-column:1/-1;background:var(--wash);border-radius:4px;padding:14px 16px;margin-top:8px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end}
+.extra .field{width:auto;flex:1 1 300px}.extra .hint{flex:1 0 100%;font-size:14px;color:var(--muted)}.site>.err{grid-column:1/-1}
+#who{font-size:15px;color:var(--muted);max-width:86ch;margin:0 0 16px}#who b{color:var(--ink);font-weight:600}#who p+p{margin-top:4px}.link{border:0;background:none;padding:4px 0;color:var(--accent);font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 #flagb{display:block;font-size:16px;margin:-6px 0 14px}
 form.chk{grid-column:1/-1;background:var(--wash);border-radius:4px;padding:16px;margin-top:8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px 18px;align-items:end}
 form.chk .field{width:100%}form.chk .wide,form.chk .row{grid-column:1/-1}form.chk .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
@@ -73,7 +78,7 @@ form.chk .hint{font-size:14px;color:var(--muted)}.err{color:#a3281a;font-size:15
 .empty{color:var(--muted);padding:24px 0}
 #list section{content-visibility:auto;contain-intrinsic-size:auto 600px}
 #add form{margin:0 0 18px}
-@media(max-width:760px){.site{grid-template-columns:1fr}.act{justify-self:start;text-align:left;margin-top:4px}}
+@media(max-width:760px){.site{grid-template-columns:1fr}.act{justify-self:start;text-align:left;margin-top:4px}.ans,.links{justify-content:flex-start}.ans button{min-height:44px;padding:0 16px}}
 .ctry{list-style:none;margin:28px 0 0;padding:0;columns:3 260px;column-gap:44px}
 .ctry li{break-inside:avoid}
 .ctry a{display:flex;justify-content:space-between;gap:12px;align-items:baseline;min-height:44px;padding:10px 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
@@ -94,7 +99,7 @@ form.chk .hint{font-size:14px;color:var(--muted)}.err{color:#a3281a;font-size:15
   <div class="tools">
     <label class="field">Country<select id="country"><option value="">All countries</option></select></label>
     <label class="field" id="statef" hidden>State<select id="state"><option value="">All states</option></select></label>
-    <label class="field">Show<select id="show"><option value="">All hospitals</option><option value="todo">Not yet verified</option><option value="done">Verified</option><option value="flag">Sources disagree</option></select></label>
+    <label class="field">Show<select id="show"><option value="">All hospitals</option><option value="todo">Not yet verified</option><option value="yes">Verified</option><option value="no">Rejected</option><option value="unknown">Marked unknown</option><option value="flag">Sources or people disagree</option></select></label>
     <button class="btn" type="button" id="addb">Add a missing hospital</button>
   </div>
   <details class="about"><summary>Where this information comes from</summary>
@@ -111,6 +116,7 @@ form.chk .hint{font-size:14px;color:var(--muted)}.err{color:#a3281a;font-size:15
     <p>Outside the US, stroke center names and levels differ from country to country, so this list only says whether a hospital does thrombectomy. Each hospital shows the source that says so, such as a health service, a stroke society, a published study or the hospital itself. A stroke unit or a stroke award alone does not count. Hospitals named by stroke specialists in Armenia, Egypt, Iraq, Israel, Malaysia, Oman, Pakistan and Turkey in December 2026 are shown as verified.</p>
     <p id="covw"></p>
   </details>
+  <div id="who"></div>
   <div id="add"></div>
   <div id="list"></div>
 </main>
@@ -123,7 +129,7 @@ let byId,live,bounds;
 try{({byId,live,bounds}=await Sites.load())}catch{$('prog').textContent='The hospital list did not load. Refresh the page to try again.';$('addb').disabled=true;return}
 if(!live){$('warn').textContent='Saved verifications could not be loaded, so some hospitals may wrongly show as not yet verified. Refresh the page to try again.';$('warn').hidden=false}
 let me='';try{me=localStorage.getItem('us-sites-name')||''}catch{}
-const all=()=>[...byId.values()],done=s=>s.checks.length>0;
+const all=()=>[...byId.values()],done=s=>s.status==='yes';
 const opts=(o,pick,first)=>`<option value="">${first}</option>`+Object.entries(o).filter(([k])=>k!=='ASK').map(([k,v])=>`<option value="${k}"${k===pick?' selected':''}>${esc(v)}</option>`).join('');
 const q=new URLSearchParams(location.search),CC=Object.keys(bounds).map(c=>[c,Sites.country(c)]).sort((a,b)=>a[1].localeCompare(b[1])),n=(k,w)=>`${k.toLocaleString('en-US')} ${w}${k===1?'':'s'}`;
 
@@ -136,27 +142,31 @@ function counts(){
  $('state').innerHTML='<option value="">All states</option>'+Object.entries(STATES).map(([k,x])=>st[k]?opt(k,x,st[k]):`<option value="${k}">${x} (none listed)</option>`).join('');
  $('statef').hidden=C!=='US';$('state').value=C==='US'?keep:'';
  $('tomap').href='map/'+(C?`?country=${C}${$('state').value?`&state=${$('state').value}`:''}`:'');
- const us=a.filter(s=>Sites.isUS(s)&&!s.addedBy),w=a.filter(s=>!Sites.isUS(s)&&!s.addedBy),dif=a.filter(s=>Sites.flag(s)).length;
+ const us=a.filter(s=>Sites.isUS(s)&&!s.addedBy),w=a.filter(s=>!Sites.isUS(s)&&!s.addedBy),dif=a.filter(s=>Sites.flag(s)).length,no=a.filter(s=>s.status==='no').length;
  $('cov').textContent=`${us.filter(s=>s.cert).length} of the ${us.length} starting hospitals have a source. ${us.filter(s=>Sites.flag(s)).length} hospitals are flagged because their sources disagree or give a different level from the one shown here. DNV has no list that can be downloaded, so its hospitals come from state lists, hospital websites and the December 2024 national list, and some of those certifications may have changed since.`;
  $('covw').textContent=`So far ${n(w.length,'hospital')} in ${new Set(w.map(Sites.cc)).size} countries outside the US ${w.length===1?'has':'have'} been added. Nearly every country has been searched at least once, but many are incomplete, so a country with few or no hospitals here may still have some.`;
- $('prog').innerHTML=`<b>${a.filter(done).length} of ${a.length.toLocaleString('en-US')}</b> hospitals verified, in ${Object.keys(by).length} ${Object.keys(by).length===1?'country':'countries'}`;
- $('flagb').textContent=$('show').value==='flag'?'Show all hospitals':`See the ${dif} hospitals where sources disagree`;
+ $('prog').innerHTML=`<b>${a.filter(done).length} of ${a.length.toLocaleString('en-US')}</b> hospitals verified${no?`, ${no.toLocaleString('en-US')} rejected`:''}, in ${Object.keys(by).length} ${Object.keys(by).length===1?'country':'countries'}`;
+ $('who').innerHTML=(C?'<p>Know these hospitals? Choose Verify if it does thrombectomy, Reject if it does not, or Unknown if you are not sure. Your name and notes will show on this page.</p>':'')+(me?`<p>Answering as <b>${esc(me)}</b> <button class="link" type="button" id="rename">Change name</button></p>`:'');
+ $('flagb').textContent=$('show').value==='flag'?'Show all hospitals':`See the ${n(dif,'hospital')} where sources or people disagree`;
 }
 function src(s){
  const said=s.checks.filter(c=>CERTS[c.cert]).at(-1),a=Sites.sources(s);
  return`<div class="src">${a.map(([t,u])=>`<small>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`:esc(t)}</small>`).join('')}${said?`<small>Certification reported by ${esc(said.by)}: ${esc(CERTS[said.cert][0])}</small>`:''}${!a.length&&!said?`<small>No ${Sites.isUS(s)?'certification record':'source'} found yet</small>`:''}${Sites.flag(s)?`<small class="dif">${esc(Sites.flag(s))}</small>`:''}</div>`;
 }
 function row(s){
- const last=s.checks.at(-1),notes=s.checks.filter(c=>c.note);
+ const c=s.check,notes=s.checks.filter(c=>c.note);
  return`<div class="site" data-id="${esc(s.id)}"><div><h3>${esc(s.name)}</h3>${s.local?`<p lang="${{CN:'zh',TW:'zh-TW',HK:'zh-HK',MO:'zh-HK',JP:'ja',KR:'ko'}[s.country]||''}">${esc(s.local)}</p>`:''}<p>${esc(Sites.place(s))}</p></div>
- <div class="lv">${esc(Sites.level(s))}${s.hours?`<small>Thrombectomy hours: ${esc(s.hours)}</small>`:''}${last&&s.level!==s.listed?`<small>First listed as: ${esc(Sites.level(s,s.listed))}</small>`:''}${notes.map(c=>`<small>Note from ${esc(c.by)}: ${esc(c.note)}</small>`).join('')}${src(s)}</div>
- <div class="act">${last?`<div class="ok">Verified by ${esc(last.by)}</div><small>${Sites.day(last.at)}${s.checks.length>1?`, ${s.checks.length} checks`:''}</small><button class="link" type="button" data-open>Correct this</button>`:'<button class="btn" type="button" data-open>Verify</button>'}</div></div>`;
+ <div class="lv">${esc(Sites.level(s))}${s.hours?`<small>Thrombectomy hours: ${esc(s.hours)}</small>`:''}${c&&s.level!==s.listed?`<small>First listed as: ${esc(Sites.level(s,s.listed))}</small>`:''}${notes.map(c=>`<small>Note from ${esc(c.by)}: ${esc(c.note)}</small>`).join('')}${src(s)}</div>
+ <div class="act">${c?said(s,c):answers(s)}</div></div>`;
 }
+const ANS={yes:'Verify',no:'Reject',unknown:'Unknown'},mine=s=>s.checks.filter(c=>c.by.trim().toLowerCase()===me.trim().toLowerCase()).at(-1),ansOf=c=>c&&(c.answer||(c.level==='NO'?'no':'yes'));
+const answers=s=>`<div class="ans" role="group" aria-label="${esc(s.name)}">${Object.entries(ANS).map(([k,v])=>`<button type="button" data-a="${k}"${me&&ansOf(mine(s))===k?' aria-pressed="true"':''}>${v}</button>`).join('')}</div><div class="links"><button class="link" type="button" data-note>Add a note</button></div>`;
+const said=(s,c)=>`<div class="${{yes:'ok',no:'no',unknown:'unk'}[s.status]}">${{yes:'Verified',no:'Rejected',unknown:'Marked unknown'}[s.status]} by ${esc(c.by)}</div><small>${Sites.day(c.at)}${s.people>1?`, ${s.people} people answered`:''}</small><div class="links"><button class="link" type="button" data-open>${me&&mine(s)?'Change answer':'Answer'}</button><button class="link" type="button" data-note>Add a note</button></div>`;
 function draw(){
  const C=$('country').value,st=$('state').value,sh=$('show').value,g=new Map();
- const list=all().filter(s=>(!C||Sites.cc(s)===C)&&(!st||s.state===st)&&(!sh||(sh==='flag'?!!Sites.flag(s):done(s)===(sh==='done'))));
+ const list=all().filter(s=>(!C||Sites.cc(s)===C)&&(!st||s.state===st)&&(!sh||(sh==='flag'?!!Sites.flag(s):sh==='todo'?s.status==='todo'||s.status==='unknown':s.status===sh)));
  /* thousands of hospitals: with no country chosen, show the countries and let people open one */
- if(!C&&sh!=='flag'&&sh!=='done'){
+ if(!C&&(!sh||sh==='todo')){
   const by={};list.forEach(s=>{const k=Sites.cc(s);by[k]=(by[k]||0)+1});
   $('list').innerHTML=`<ul class="ctry">${CC.filter(([k])=>by[k]).map(([k,x])=>`<li><a href="?country=${k}" data-c="${k}"><b>${esc(x)}</b><span>${n(by[k],'hospital')}</span></a></li>`).join('')}</ul>`;
   return;
@@ -167,25 +177,31 @@ function draw(){
  $('list').innerHTML=[...g.keys()].sort((a,b)=>ord(a).localeCompare(ord(b))).map(k=>`<section><div class="st"><h2>${esc(head(k))}</h2><span>${n(g.get(k).length,'hospital')}</span></div>${g.get(k).sort((a,b)=>(a.region||'').localeCompare(b.region||'')||a.city.localeCompare(b.city)||a.name.localeCompare(b.name)).map(row).join('')}</section>`).join('')
   ||`<p class="empty">${C&&!sh?`No hospitals are listed for ${esc(st?STATES[st]:Sites.country(C))} yet. Add any you know of.`:'No hospitals match.'}</p>`;
 }
-const levels=(us,s)=>{const{NO,...can}=us?LEVELS:WORLD;return opts(s?{...can,NO}:can,'','Select one')};
+const levels=us=>{const{NO,...can}=us?LEVELS:WORLD;return opts(can,'','Select one')};
 const certs=us=>`<option value="">Not sure</option>${Object.entries(us?CERT:WCERT).map(([k,v])=>`<option value="${k}">${esc(v[0])}</option>`).join('')}`;
-const form=(s)=>{const C=s?Sites.cc(s):$('country').value,us=C==='US'||!C;return`<form class="chk" novalidate>
- ${s?'':`<label class="field">Country<select name="country" required><option value="">Select a country</option>${CC.map(([k,x])=>`<option value="${k}"${k===C?' selected':''}>${esc(x)}</option>`).join('')}</select></label><label class="field">Hospital name<input name="hname" maxlength="120" required></label><label class="field">Street address (optional)<input name="address" maxlength="160"></label><label class="field">City<input name="city" maxlength="80" required></label><label class="field" data-us>State<select name="state" required>${opts(STATES,$('state').value,'Select a state')}</select></label><label class="field" data-world>State, province or region (optional)<input name="region" maxlength="80"></label>`}
- <label class="field">What is this hospital today?<select name="level" required>${levels(us,s)}</select></label>
+const form=()=>{const C=$('country').value,us=C==='US'||!C;return`<form class="chk" novalidate>
+ <label class="field">Country<select name="country" required><option value="">Select a country</option>${CC.map(([k,x])=>`<option value="${k}"${k===C?' selected':''}>${esc(x)}</option>`).join('')}</select></label><label class="field">Hospital name<input name="hname" maxlength="120" required></label><label class="field">Street address (optional)<input name="address" maxlength="160"></label><label class="field">City<input name="city" maxlength="80" required></label><label class="field" data-us>State<select name="state" required>${opts(STATES,$('state').value,'Select a state')}</select></label><label class="field" data-world>State, province or region (optional)<input name="region" maxlength="80"></label>
+ <label class="field">What is this hospital today?<select name="level" required>${levels(us)}</select></label>
  <label class="field">Who certified it? (optional)<select name="cert">${certs(us)}</select></label>
- <label class="field">Your name<input name="by" maxlength="80" autocomplete="name" value="${esc(me)}" required></label>
- <label class="field wide">${s?'Is the name or address wrong, or anything else we should know? (optional)':'Notes (optional)'}<input name="note" maxlength="400"></label>
+ <label class="field">Your name and role<input name="by" maxlength="80" autocomplete="name" value="${esc(me)}" required></label>
+ <label class="field wide">Notes (optional)<input name="note" maxlength="400"></label>
  <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
- <div class="row"><button class="btn primary" type="submit">${s?'Submit verification':'Add hospital'}</button><button class="btn" type="button" data-cancel>Cancel</button><span class="hint">Your name and notes will show on this page.</span></div>
+ <div class="row"><button class="btn primary" type="submit">Add hospital</button><button class="btn" type="button" data-cancel>Cancel</button><span class="hint">Your name and notes will show on this page.</span></div>
  <div class="row err" role="alert" hidden></div></form>`};
-function close(){document.querySelectorAll('form.chk').forEach(f=>f.remove())}
-function open(at,s){
- close();at.insertAdjacentHTML('beforeend',form(s));
- const f=at.querySelector('form'),err=f.querySelector('.err'),btn=f.querySelector('[type=submit]'),say=t=>{err.textContent=t;err.hidden=!t};
+async function send(body){
+ const r=await fetch('/api/site-checks/',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(20000)});
+ if(!r.ok)throw 0;
+ const{row:saved}=await r.json();if(!saved)throw 0;
+ return saved;
+}
+function setMe(v){me=v.trim();try{localStorage.setItem('us-sites-name',me)}catch{}}
+function openAdd(){
+ $('add').innerHTML=form();
+ const f=$('add').querySelector('form'),err=f.querySelector('.err'),btn=f.querySelector('[type=submit]'),say=t=>{err.textContent=t;err.hidden=!t};
  const id=crypto.randomUUID(),pick=f.elements.country;
- if(pick){const fit=()=>{const us=pick.value==='US'||!pick.value;f.querySelector('[data-us]').hidden=!us;f.elements.state.required=us;f.querySelector('[data-world]').hidden=us;const v=f.elements.level.value;f.elements.level.innerHTML=levels(us);f.elements.level.value=v;if(f.elements.level.selectedIndex<0)f.elements.level.value='';f.elements.cert.innerHTML=certs(us)};pick.onchange=fit;fit()}
- f.querySelector('input:not([value]),select').focus();
- f.querySelector('[data-cancel]').onclick=()=>{close();(s?at.querySelector('[data-open]'):$('addb')).focus()};
+ const fit=()=>{const us=pick.value==='US'||!pick.value;f.querySelector('[data-us]').hidden=!us;f.elements.state.required=us;f.querySelector('[data-world]').hidden=us;const v=f.elements.level.value;f.elements.level.innerHTML=levels(us);f.elements.level.value=v;if(f.elements.level.selectedIndex<0)f.elements.level.value='';f.elements.cert.innerHTML=certs(us)};pick.onchange=fit;fit();
+ pick.focus();
+ f.querySelector('[data-cancel]').onclick=()=>{f.remove();$('addb').focus()};
  f.addEventListener('submit',async e=>{
   e.preventDefault();
   const v=Object.fromEntries([...new FormData(f)].map(([k,x])=>[k,x.trim()]));
@@ -193,24 +209,55 @@ function open(at,s){
   if(bad){say(`Fill in "${bad.closest('label').firstChild.textContent}".`);bad.focus();return}
   say('');btn.disabled=true;btn.textContent='Saving…';
   try{
-   const body={id,by:v.by,level:v.level,cert:v.cert,note:v.note,website:v.website,...(s?{site:s.id}:{added:{name:v.hname,address:v.address,city:v.city,...(v.country==='US'?{state:v.state}:{country:v.country,region:v.region})}})};
-   const r=await fetch('/api/site-checks/',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(20000)});
-   if(!r.ok)throw 0;
-   const{row:saved}=await r.json();if(!saved)throw 0;
-   me=v.by;try{localStorage.setItem('us-sites-name',me)}catch{}
-   Sites.apply(byId,saved);close();counts();
-   const now=byId.get(saved.site);
-   if(s)at.outerHTML=row(now);
-   else{show(Sites.cc(now),now.state);$('show').value='';counts();draw()}
-   const el=document.querySelector(`[data-id="${CSS.escape(saved.site)}"]`);if(!s)el.scrollIntoView({block:'center'});
-   el.querySelector('[data-open]').focus({preventScroll:true});
-  }catch{say('This was not confirmed as saved. Check your connection and try again.');btn.disabled=false;btn.textContent=s?'Submit verification':'Add hospital'}
+   const saved=await send({id,by:v.by,level:v.level,cert:v.cert,note:v.note,website:v.website,added:{name:v.hname,address:v.address,city:v.city,...(v.country==='US'?{state:v.state}:{country:v.country,region:v.region})}});
+   setMe(v.by);Sites.apply(byId,saved);f.remove();
+   const now=byId.get(saved.site);show(Sites.cc(now),now.state);$('show').value='';counts();draw();
+   const el=rowOf(saved.site);el.scrollIntoView({block:'center'});el.querySelector('[data-open]').focus({preventScroll:true});
+  }catch{say('This was not confirmed as saved. Check your connection and try again.');btn.disabled=false;btn.textContent='Add hospital'}
  });
 }
-$('list').addEventListener('click',e=>{if(e.target.closest('[data-open]')){const at=e.target.closest('.site');open(at,byId.get(at.dataset.id))}});
+const rowOf=id=>document.querySelector(`[data-id="${CSS.escape(id)}"]`);
+/* what a person typed in a row but has not saved yet, and the id of an unfinished save, so a retry is not counted twice */
+const draft=new Map();
+function fail(at,t){at.querySelector(':scope>.err')?.remove();if(t)at.insertAdjacentHTML('beforeend',`<p class="err" role="alert">${esc(t)}</p>`)}
+function noteBox(at,s){
+ const old=at.querySelector('.extra');if(old?.dataset.k==='note'){old.querySelector('input').focus();return}
+ old?.remove();const a=me?ansOf(mine(s)):'';
+ at.insertAdjacentHTML('beforeend',`<div class="extra" data-k="note"><label class="field">Note<input maxlength="400" value="${esc(draft.get(s.id)?.note||'')}"></label>${a?'<button class="btn primary" type="button" data-savenote>Save note</button>':''}<button class="btn" type="button" data-x>Cancel</button><span class="hint">${a?'It is saved with your answer.':'Then choose Verify, Reject or Unknown to save it.'}</span></div>`);
+ if(!a&&!at.querySelector('.ans'))at.querySelector('.act').innerHTML=answers(s);
+ const i=at.querySelector('.extra input');i.oninput=()=>draft.set(s.id,{...draft.get(s.id),note:i.value});i.focus();
+}
+function nameBox(at,then){
+ at.querySelector('.extra')?.remove();
+ at.insertAdjacentHTML('beforeend',`<form class="extra" data-k="name"><label class="field">Your name and role<input maxlength="80" autocomplete="name" value="${esc(me)}" required></label><button class="btn primary" type="submit">Save</button><button class="btn" type="button" data-x>Cancel</button><span class="hint">For example: Jane Smith, regional chair for Egypt. It shows next to your answers, and you only enter it once.</span></form>`);
+ const f=at.querySelector('.extra'),i=f.querySelector('input');i.focus();
+ f.onsubmit=e=>{e.preventDefault();if(!i.value.trim()){i.focus();return}setMe(i.value);f.remove();then()};
+}
+async function answer(at,s,a){
+ fail(at,'');
+ if(!me)return nameBox(at,()=>answer(at,s,a));
+ const d=draft.get(s.id)||{},note=(d.note||'').trim(),same=d.sent===a+'|'+note,id=same?d.id:crypto.randomUUID();
+ draft.set(s.id,{...d,id,sent:a+'|'+note});
+ at.querySelectorAll('button').forEach(b=>b.disabled=true);
+ try{
+  const saved=await send({id,by:me,answer:a,...(a==='yes'?{level:Sites.verifyLevel(s)}:{}),note,site:s.id});
+  draft.delete(s.id);Sites.apply(byId,saved);counts();
+  at.outerHTML=row(s);rowOf(s.id).querySelector('[data-open]').focus({preventScroll:true});
+ }catch{at.querySelectorAll('button').forEach(b=>b.disabled=false);fail(at,'This was not confirmed as saved. Check your connection and try again.')}
+}
+$('list').addEventListener('click',e=>{
+ const b=e.target.closest('button'),at=b?.closest('.site');if(!at)return;
+ const s=byId.get(at.dataset.id),k=b.dataset;
+ if('a'in k)answer(at,s,k.a);
+ else if('open'in k){at.querySelector('.act').innerHTML=answers(s);at.querySelector('.ans button').focus()}
+ else if('note'in k)noteBox(at,s);
+ else if('savenote'in k){if((draft.get(s.id)?.note||'').trim())answer(at,s,ansOf(mine(s)));else at.querySelector('.extra input').focus()}
+ else if('x'in k){draft.delete(s.id);at.outerHTML=row(s);rowOf(s.id).querySelector('[data-note]').focus({preventScroll:true})}
+});
+$('who').addEventListener('click',e=>{if(e.target.id==='rename')nameBox($('who'),()=>{counts();draw()});else if('x'in e.target.dataset)counts()});
 $('list').addEventListener('click',e=>{const a=e.target.closest('[data-c]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();const u=`?country=${a.dataset.c}`;history.pushState(null,'',u);show(a.dataset.c);counts();draw();$('country').focus({preventScroll:true});$('prog').scrollIntoView({block:'start'})});
 addEventListener('popstate',()=>{const c=new URLSearchParams(location.search).get('country');show(c in bounds?c:'');counts();draw()});
-$('addb').onclick=()=>open($('add'),null);
+$('addb').onclick=openAdd;
 function show(c,st){$('country').value=c||'';$('statef').hidden=c!=='US';$('state').value=c==='US'?st||'':''}
 $('country').onchange=$('state').onchange=$('show').onchange=()=>{counts();draw()};
 $('flagb').onclick=()=>{const on=$('show').value==='flag';$('show').value=on?'':'flag';show('');counts();draw()};

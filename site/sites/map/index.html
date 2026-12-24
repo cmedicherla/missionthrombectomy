@@ -144,7 +144,7 @@ map?.on('mousedown',()=>spin(false));map?.on('click',()=>spin(false));
 map?.on('dragstart',()=>spin(false));map?.on('zoomstart',e=>{if(e.originalEvent)spin(false)});
 $('gl').addEventListener('keydown',()=>spin(false));$('gl').addEventListener('click',e=>{if(e.target.closest('.maplibregl-ctrl'))spin(false)});
 
-const html=(i,pinned)=>{const s=P[i],c=s.checks.at(-1);return`<b>${esc(s.name)}</b><span>${esc(s.city)}, ${esc(Sites.isUS(s)?s.state:Sites.country(s.country))}</span>${esc(Sites.level(s))}${s.hours?`<span>Thrombectomy hours: ${esc(s.hours)}</span>`:''}${Sites.sources(s).map(([t,u])=>pinned&&u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`:`<span>${esc(t)}</span>`).join('')}${Sites.flag(s)?`<span class="dif">${esc(Sites.flag(s))}</span>`:''}<span>${c?`Verified by ${esc(c.by)}, ${Sites.day(c.at)}`:'Not yet verified'}</span>${s.approx?'<span>Map position is approximate</span>':''}`};
+const html=(i,pinned)=>{const s=P[i],c=s.check;return`<b>${esc(s.name)}</b><span>${esc(s.city)}, ${esc(Sites.isUS(s)?s.state:Sites.country(s.country))}</span>${esc(Sites.level(s))}${s.hours?`<span>Thrombectomy hours: ${esc(s.hours)}</span>`:''}${Sites.sources(s).map(([t,u])=>pinned&&u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`:`<span>${esc(t)}</span>`).join('')}${Sites.flag(s)?`<span class="dif">${esc(Sites.flag(s))}</span>`:''}<span>${s.status==='yes'?`Verified by ${esc(c.by)}, ${Sites.day(c.at)}`:'Not yet verified'}</span>${s.approx?'<span>Map position is approximate</span>':''}`};
 const hov=new Popup({locationOccludedOpacity:0,closeButton:false,closeOnClick:false,className:'hov',offset:10,maxWidth:'290px'}),pin=new Popup({locationOccludedOpacity:0,offset:10,maxWidth:'290px'});
 const go=(c,st='',slow=true)=>{
  hov.remove();pin.remove();$('find').value=c in bounds?c:'';$('statef').hidden=c!=='US';$('state').value=st;
@@ -158,7 +158,7 @@ document.querySelectorAll('.jump button').forEach(b=>b.onclick=()=>go(b.dataset.
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){hov.remove();pin.remove()}});
 
 map?.once('style.load',()=>{
- map.addSource('sites',{type:'geojson',data:{type:'FeatureCollection',features:P.map((s,i)=>({type:'Feature',properties:{i,ok:s.checks.length?1:0,k:Sites.isUS(s)||s.level==='ASK'?s.level:'W'},geometry:{type:'Point',coordinates:[s.lon,s.lat]}}))}});
+ map.addSource('sites',{type:'geojson',data:{type:'FeatureCollection',features:P.map((s,i)=>({type:'Feature',properties:{i,ok:s.status==='yes'?1:0,k:Sites.isUS(s)||s.level==='ASK'?s.level:'W'},geometry:{type:'Point',coordinates:[s.lon,s.lat]}}))}});
  const k=['match',['get','k'],'CSC','#ffffff','TSC','#ff8a70','W','#5cc0f2','#93a5ba'],ok=['==',['get','ok'],1];
  map.addLayer({id:'sites',type:'circle',source:'sites',layout:{'circle-sort-key':['get','ok']},paint:{
   'circle-radius':['interpolate',['linear'],['zoom'],1,2,3,3.2,5,5,8,7,12,9],'circle-color':['case',ok,k,'#06264d'],
