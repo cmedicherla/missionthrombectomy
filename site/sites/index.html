@@ -65,6 +65,11 @@ form.chk .hint{font-size:14px;color:var(--muted)}.err{color:#a3281a;font-size:15
 #list section{content-visibility:auto;contain-intrinsic-size:auto 600px}
 #add form{margin:0 0 18px}
 @media(max-width:760px){.site{grid-template-columns:1fr}.act{justify-self:start;text-align:left;margin-top:4px}}
+.ctry{list-style:none;margin:28px 0 0;padding:0;columns:3 260px;column-gap:44px}
+.ctry li{break-inside:avoid}
+.ctry a{display:flex;justify-content:space-between;gap:12px;align-items:baseline;min-height:44px;padding:10px 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
+.ctry b{font-weight:500}.ctry span{color:var(--muted);font-size:14px;white-space:nowrap}
+.ctry a:hover b{text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -134,14 +139,22 @@ function src(s){
 }
 function row(s){
  const last=s.checks.at(-1),notes=s.checks.filter(c=>c.note);
- return`<div class="site" data-id="${esc(s.id)}"><div><h3>${esc(s.name)}</h3><p>${esc(Sites.place(s))}</p></div>
+ return`<div class="site" data-id="${esc(s.id)}"><div><h3>${esc(s.name)}</h3>${s.local?`<p lang="${{CN:'zh',TW:'zh-TW',HK:'zh-HK',MO:'zh-HK',JP:'ja',KR:'ko'}[s.country]||''}">${esc(s.local)}</p>`:''}<p>${esc(Sites.place(s))}</p></div>
  <div class="lv">${esc(Sites.level(s))}${s.hours?`<small>Thrombectomy hours: ${esc(s.hours)}</small>`:''}${last&&s.level!==s.listed?`<small>First listed as: ${esc(Sites.level(s,s.listed))}</small>`:''}${notes.map(c=>`<small>Note from ${esc(c.by)}: ${esc(c.note)}</small>`).join('')}${src(s)}</div>
  <div class="act">${last?`<div class="ok">Verified by ${esc(last.by)}</div><small>${Sites.day(last.at)}${s.checks.length>1?`, ${s.checks.length} checks`:''}</small><button class="link" type="button" data-open>Correct this</button>`:'<button class="btn" type="button" data-open>Verify</button>'}</div></div>`;
 }
 function draw(){
  const C=$('country').value,st=$('state').value,sh=$('show').value,g=new Map();
- const key=s=>Sites.isUS(s)?`US ${s.state}`:Sites.cc(s),head=k=>k[2]?STATES[k.slice(3)]+(C?'':', United States'):Sites.country(k),ord=k=>k[2]?'United States '+STATES[k.slice(3)]:Sites.country(k);
- all().filter(s=>(!C||Sites.cc(s)===C)&&(!st||s.state===st)&&(!sh||(sh==='flag'?!!Sites.flag(s):done(s)===(sh==='done')))).forEach(s=>{const k=key(s);g.has(k)?g.get(k).push(s):g.set(k,[s])});
+ const list=all().filter(s=>(!C||Sites.cc(s)===C)&&(!st||s.state===st)&&(!sh||(sh==='flag'?!!Sites.flag(s):done(s)===(sh==='done'))));
+ /* thousands of hospitals: with no country chosen, show the countries and let people open one */
+ if(!C&&sh!=='flag'&&sh!=='done'){
+  const by={};list.forEach(s=>{const k=Sites.cc(s);by[k]=(by[k]||0)+1});
+  $('list').innerHTML=`<ul class="ctry">${CC.filter(([k])=>by[k]).map(([k,x])=>`<li><a href="?country=${k}" data-c="${k}"><b>${esc(x)}</b><span>${n(by[k],'hospital')}</span></a></li>`).join('')}</ul>`;
+  return;
+ }
+ const big=C&&C!=='US'&&list.length>40;
+ const key=s=>Sites.isUS(s)?`US ${s.state}`:big?`R ${s.region||'Region not given'}`:Sites.cc(s),head=k=>k[0]==='R'&&k[1]===' '?k.slice(2):k[2]?STATES[k.slice(3)]+(C?'':', United States'):Sites.country(k),ord=k=>k[2]&&k[1]==='S'?'United States '+STATES[k.slice(3)]:head(k);
+ list.forEach(s=>{const k=key(s);g.has(k)?g.get(k).push(s):g.set(k,[s])});
  $('list').innerHTML=[...g.keys()].sort((a,b)=>ord(a).localeCompare(ord(b))).map(k=>`<section><div class="st"><h2>${esc(head(k))}</h2><span>${n(g.get(k).length,'hospital')}</span></div>${g.get(k).sort((a,b)=>(a.region||'').localeCompare(b.region||'')||a.city.localeCompare(b.city)||a.name.localeCompare(b.name)).map(row).join('')}</section>`).join('')
   ||`<p class="empty">${C&&!sh?`No hospitals are listed for ${esc(st?STATES[st]:Sites.country(C))} yet. Add any you know of.`:'No hospitals match.'}</p>`;
 }
@@ -186,6 +199,8 @@ function open(at,s){
  });
 }
 $('list').addEventListener('click',e=>{if(e.target.closest('[data-open]')){const at=e.target.closest('.site');open(at,byId.get(at.dataset.id))}});
+$('list').addEventListener('click',e=>{const a=e.target.closest('[data-c]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();const u=`?country=${a.dataset.c}`;history.pushState(null,'',u);show(a.dataset.c);counts();draw();$('country').focus({preventScroll:true});$('prog').scrollIntoView({block:'start'})});
+addEventListener('popstate',()=>{const c=new URLSearchParams(location.search).get('country');show(c in bounds?c:'');counts();draw()});
 $('addb').onclick=()=>open($('add'),null);
 function show(c,st){$('country').value=c||'';$('statef').hidden=c!=='US';$('state').value=c==='US'?st||'':''}
 $('country').onchange=$('state').onchange=$('show').onchange=()=>{counts();draw()};

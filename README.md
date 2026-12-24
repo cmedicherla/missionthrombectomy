@@ -47,7 +47,7 @@ To see them, open `/results/` and enter the password. The password is the `RESUL
 
 ## Thrombectomy sites
 
-US hospitals are in `sites.json`. Every other country is in `world.json`, one hospital per line: `id, name, address, city, region, country, level, lat, lon`, optional `approx`, `hours` and `conflict`, and `cert`, a list of `{who, as, url}` naming each source. `country` is the ISO two-letter code. Outside the US `level` is only `MT` (does thrombectomy) or `ASK` (not confirmed), because CSC and TSC are US certifications. Never change an `id`: saved checks refer to it. `countries.json` lists every country with the area its map view zooms to (west, south, east, north).
+US hospitals are in `sites.json`. Every other country is in `world.json`, one hospital per line: `id, name, address, city, region, country, level, lat, lon`, optional `local` (the name in the local script), `approx`, `hours` and `conflict`, and `cert`, a list of `{who, as, url}` naming each source. `country` is the ISO two-letter code. Outside the US `level` is only `MT` (does thrombectomy) or `ASK` (not confirmed), because CSC and TSC are US certifications. Never change an `id`: saved checks refer to it. `countries.json` lists every country with the area its map view zooms to (west, south, east, north).
 
 Add a hospital abroad only with a source that says it does thrombectomy. A stroke unit, a stroke-ready status or an award is not enough.
 
