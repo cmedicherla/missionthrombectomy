@@ -129,7 +129,7 @@ function counts(){
  $('tomap').href='map/'+(C?`?country=${C}${$('state').value?`&state=${$('state').value}`:''}`:'');
  const us=a.filter(s=>Sites.isUS(s)&&!s.addedBy),w=a.filter(s=>!Sites.isUS(s)&&!s.addedBy),dif=a.filter(s=>Sites.flag(s)).length;
  $('cov').textContent=`${us.filter(s=>s.cert).length} of the ${us.length} starting hospitals have a source. ${us.filter(s=>Sites.flag(s)).length} hospitals are flagged because their sources disagree or give a different level from the one shown here. DNV has no list that can be downloaded, so its hospitals come from state lists, hospital websites and the December 2024 national list, and some of those certifications may have changed since.`;
- $('covw').textContent=`So far ${n(w.length,'hospital')} in ${new Set(w.map(Sites.cc)).size} countries outside the US ${w.length===1?'has':'have'} been added. A country with few or no hospitals here may simply not have been searched yet.`;
+ $('covw').textContent=`So far ${n(w.length,'hospital')} in ${new Set(w.map(Sites.cc)).size} countries outside the US ${w.length===1?'has':'have'} been added. Nearly every country has been searched at least once, but many are incomplete, so a country with few or no hospitals here may still have some.`;
  $('prog').innerHTML=`<b>${a.filter(done).length} of ${a.length.toLocaleString('en-US')}</b> hospitals verified, in ${Object.keys(by).length} ${Object.keys(by).length===1?'country':'countries'}`;
  $('flagb').textContent=$('show').value==='flag'?'Show all hospitals':`See the ${dif} hospitals where sources disagree`;
 }
