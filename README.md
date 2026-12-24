@@ -16,7 +16,7 @@ Plain HTML, CSS and JavaScript, plus one server function for submissions. There 
 - `api/submit.js`: checks a submission and saves it to private storage
 - `site/results/index.html`: private page listing submissions, at `/results/`
 - `api/results.js`: checks the results password and returns the submissions
-- `site/us-sites/`: US thrombectomy sites, listed by state for people to verify, with a map at `/us-sites/map/`
+- `site/sites/`: hospitals that do thrombectomy, listed by country for people to verify, with a map at `/sites/map/`. The old `/us-sites/` addresses redirect here
 - `site/us-sites/sites.json`: the starting list of hospitals. Never change an `id`: saved checks refer to it
 - `api/site-checks.js`: saves a check and returns all checks
 - `scripts/build-us-map.mjs`: writes the US map outlines and each hospital's map position
@@ -45,7 +45,11 @@ Submissions contain names and emails. They are saved in a private Vercel Blob st
 
 To see them, open `/results/` and enter the password. The password is the `RESULTS_PASSWORD` environment variable in the Vercel project, at least 12 characters, set separately for Preview and Production; a change takes effect on the next deployment. Never put it in this repository. A Vercel firewall rule limits repeated guesses.
 
-## US thrombectomy sites
+## Thrombectomy sites
+
+US hospitals are in `sites.json`. Every other country is in `world.json`, one hospital per line: `id, name, address, city, region, country, level, lat, lon`, optional `approx`, `hours` and `conflict`, and `cert`, a list of `{who, as, url}` naming each source. `country` is the ISO two-letter code. Outside the US `level` is only `MT` (does thrombectomy) or `ASK` (not confirmed), because CSC and TSC are US certifications. Never change an `id`: saved checks refer to it. `countries.json` lists every country with the area its map view zooms to (west, south, east, north).
+
+Add a hospital abroad only with a source that says it does thrombectomy. A stroke unit, a stroke-ready status or an award is not enough.
 
 Anyone with the link can verify, correct or add a hospital. The name and note they enter show publicly on the page, unlike calculator submissions. Each check is saved as its own file under `site-checks/` in the same Blob store and is never overwritten. The latest check for a hospital is the one shown; to undo a check, delete its file. Never return anything from `submissions/` in `api/site-checks.js`.
 

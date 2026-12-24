@@ -6,7 +6,7 @@
   "trailingSlash": true,
   "functions": {
     "api/site-checks.js": {
-      "includeFiles": "site/us-sites/sites.json"
+      "includeFiles": "site/sites/*.json"
     }
   },
   "headers": [
@@ -50,6 +50,16 @@
     {
       "source": "/assessment/",
       "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/us-sites/",
+      "destination": "/sites/",
+      "permanent": false
+    },
+    {
+      "source": "/us-sites/map/",
+      "destination": "/sites/map/",
       "permanent": false
     }
   ]
