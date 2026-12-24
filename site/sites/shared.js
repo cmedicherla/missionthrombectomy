@@ -29,7 +29,7 @@ const Sites = {
     return [`${who}: ${c.as}${via ? ` (from the ${via} state list)` : c.from ? ` (from ${c.from})` : ''}`, c.url || Sites.LISTS[c.via || c.by] || Sites.CERT[c.by]?.[1]];
   }),
   /* why a hospital is flagged, or '' */
-  flag: s => s.conflict ? `Sources disagree${s.conflict === true ? ' on the level' : `: ${s.conflict}`}` : s.cert_level && s.level === s.listed ? 'The source lists a different level' : '',
+  flag: s => s.split ? `People disagree: ${s.split}` : s.conflict ? `Sources disagree${s.conflict === true ? ' on the level' : `: ${s.conflict}`}` : s.cert_level && s.level === s.listed ? 'The source lists a different level' : '',
   async load() {
     const get = f => fetch(`/sites/${f}.json`).then(r => { if (!r.ok) throw 0; return r.json(); });
     const [us, world, bounds] = await Promise.all(['sites', 'world', 'countries'].map(get)), sites = us.concat(world);
@@ -41,14 +41,32 @@ const Sites = {
       rows = (await r.json()).rows;
     } catch { live = false; }
     const byId = new Map(sites.map(s => [s.id, {...s, listed: s.level, checks: s.verified ? [{site: s.id, level: s.level, ...s.verified}] : []}]));
+    byId.forEach(Sites.settle);
     rows.forEach(r => Sites.apply(byId, r));
     return {byId, live, bounds};
   },
-  /* the latest check wins; earlier ones stay in the history */
   apply(byId, r) {
     if (r.added && !byId.has(r.site)) byId.set(r.site, {id: r.site, ...r.added, addedBy: r.by, listed: r.level, checks: []});
     const s = byId.get(r.site);
-    if (!s) return;
-    s.checks.push(r); s.level = r.level;
+    if (s) { s.checks.push(r); Sites.settle(s); }
+  },
+  /* Each person's latest answer counts, and of those the newest Verify or Reject decides.
+     Unknown is recorded but never replaces what someone else said. Earlier answers stay in the history.
+     status is 'yes', 'no', 'unknown' or 'todo'; `check` is the answer that decided it */
+  settle(s) {
+    const people = new Map();
+    s.checks.forEach(c => { const k = c.by.trim().toLowerCase(); people.delete(k); people.set(k, c); });
+    const latest = [...people.values()], said = latest.filter(c => c.answer !== 'unknown'), last = said.at(-1);
+    const no = said.filter(c => c.level === 'NO'), yes = said.filter(c => c.level !== 'NO'), names = a => a.map(c => c.by).join(', ');
+    s.people = latest.length;
+    s.check = last || latest.at(-1);
+    s.status = last ? (last.level === 'NO' ? 'no' : 'yes') : latest.length ? 'unknown' : 'todo';
+    s.level = last ? last.level : s.listed;
+    s.split = no.length && yes.length ? `verified by ${names(yes)}; rejected by ${names(no)}` : '';
+  },
+  /* the level a Verify stands for: the one shown, or plain "does thrombectomy" where it was not confirmed */
+  verifyLevel(s) {
+    const l = [s.level, ...s.checks.map(c => c.level).reverse(), s.listed].find(l => l && l !== 'NO' && l !== 'ASK');
+    return l || (Sites.isUS(s) ? 'PSC' : 'MT');
   },
 };

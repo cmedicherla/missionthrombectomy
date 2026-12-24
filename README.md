@@ -51,7 +51,7 @@ US hospitals are in `sites.json`. Every other country is in `world.json`, one ho
 
 Add a hospital abroad only with a source that says it does thrombectomy. A stroke unit, a stroke-ready status or an award is not enough.
 
-Anyone with the link can verify, correct or add a hospital. The name and note they enter show publicly on the page, unlike calculator submissions. Each check is saved as its own file under `site-checks/` in the same Blob store and is never overwritten. The latest check for a hospital is the one shown; to undo a check, delete its file. Never return anything from `submissions/` in `api/site-checks.js`.
+Anyone with the link can answer Verify, Reject or Unknown for a hospital, leave a note, or add a missing hospital. The name and note they enter show publicly on the page, unlike calculator submissions. Each check is saved as its own file under `site-checks/` in the same Blob store and is never overwritten. Each person's latest answer counts, and the newest Verify or Reject among them is the one shown. Unknown (`answer: 'unknown'`, no `level`) is recorded but never replaces someone else's answer. If one person verifies and another rejects, the hospital is flagged. A rejected hospital stays on the list, marked, and leaves the map. To undo a check, delete its file. Never return anything from `submissions/` in `api/site-checks.js`.
 
 The starting list is mostly unverified and not complete. A `verified` field (`by`, `at`) in `world.json` marks a hospital confirmed outside the page, such as on a list from specialists in that country. Hospitals added on the page have no map position until they are added to `sites.json` with `lat` and `lon`. Keep the `added-...` id when doing this.
 
