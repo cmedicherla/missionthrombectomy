@@ -1,27 +1,37 @@
-// US thrombectomy sites: GET returns every check, POST saves one. Checks are public and shown on the page.
+// Thrombectomy sites: GET returns every check, POST saves one. Checks are public and shown on the page.
 // Each check is its own file and is never overwritten, so a wrong one can always be traced and removed.
 import { put, head, list, get } from '@vercel/blob';
 import { readFileSync } from 'node:fs';
 
 const PREFIX = 'site-checks/';
 const LEVELS = ['CSC', 'TSC', 'PSC', 'MT', 'NO'];
+const WORLD = ['MT', 'NO']; // outside the US
 const CERT = ['TJC', 'DNV', 'ACHC', 'CIHQ', 'STATE', 'NONE'];
+const WCERT = ['GOV', 'SOC', 'WSO', 'ESO', 'NONE'];
 const STATES = 'AL AK AZ AR CA CO CT DE DC FL GA GU HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA PR RI SC SD TN TX UT VT VA WA WV WI WY'.split(' ');
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
-const known = new Set(JSON.parse(readFileSync(new URL('../site/us-sites/sites.json', import.meta.url), 'utf8')).map((s) => s.id));
+const data = (f) => JSON.parse(readFileSync(new URL(`../site/sites/${f}.json`, import.meta.url), 'utf8'));
+// each hospital's country, so a check can only use the levels that apply there
+const known = new Map([...data('sites'), ...data('world')].map((s) => [s.id, s.country || 'US']));
+const COUNTRIES = data('countries');
 
 const reply = (status, body) => Response.json(body, { status, headers: { 'cache-control': 'no-store' } });
 const text = (v, max) => (typeof v === 'string' ? v.replace(/[\u0000-\u001f\u007f]/g, ' ').trim() : '').slice(0, max);
 
 export function check(b) {
   if (!b || typeof b !== 'object' || Array.isArray(b)) return null;
-  const r = { id: b.id, by: text(b.by, 80), level: b.level, note: text(b.note, 400), ...(CERT.includes(b.cert) && { cert: b.cert }) };
+  const r = { id: b.id, by: text(b.by, 80), level: b.level, note: text(b.note, 400), ...((CERT.includes(b.cert) || WCERT.includes(b.cert)) && { cert: b.cert }) };
   if (typeof r.id !== 'string' || !UUID.test(r.id) || !r.by || !LEVELS.includes(r.level)) return null;
   if (b.added) {
-    const a = { name: text(b.added.name, 120), address: text(b.added.address, 160), city: text(b.added.city, 80), state: b.added.state };
-    return a.name && a.city && STATES.includes(a.state) && r.level !== 'NO' ? { ...r, site: `added-${r.id}`, added: a } : null;
+    const a = { name: text(b.added.name, 120), address: text(b.added.address, 160), city: text(b.added.city, 80) };
+    const cc = b.added.country ?? 'US';
+    if (cc === 'US') a.state = b.added.state;
+    else Object.assign(a, { country: cc, region: text(b.added.region, 80) });
+    const ok = cc === 'US' ? STATES.includes(a.state) : typeof cc === 'string' && Object.hasOwn(COUNTRIES, cc) && r.level === 'MT';
+    return a.name && a.city && ok && r.level !== 'NO' ? { ...r, site: `added-${r.id}`, added: a } : null;
   }
   const added = typeof b.site === 'string' && b.site.startsWith('added-') && UUID.test(b.site.slice(6));
+  if (known.has(b.site) && known.get(b.site) !== 'US' && !WORLD.includes(r.level)) return null;
   return known.has(b.site) || added ? { ...r, site: b.site } : null;
 }
 
