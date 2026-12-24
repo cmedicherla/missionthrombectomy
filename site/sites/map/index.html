@@ -50,7 +50,7 @@ button,select,input,textarea{font:inherit;color:inherit}
 .tools{display:flex;flex-wrap:wrap;align-items:end;gap:14px 20px;margin-bottom:14px}
 .field{display:grid;gap:4px;font-size:14px;color:var(--muted);width:min(100%,300px)}
 .field select{width:100%;min-height:42px;padding:6px 10px;border:1px solid var(--rule-strong);border-radius:4px;background:#fff;color:var(--ink);font-size:16px}
-.map{position:relative;overflow:hidden;background:radial-gradient(1px 1px at 12% 22%,#fff9,#0000),radial-gradient(1px 1px at 27% 71%,#fff7,#0000),radial-gradient(1.4px 1.4px at 8% 54%,#fffa,#0000),radial-gradient(1px 1px at 78% 18%,#fff9,#0000),radial-gradient(1.4px 1.4px at 88% 62%,#fffa,#0000),radial-gradient(1px 1px at 69% 88%,#fff7,#0000),radial-gradient(1px 1px at 94% 34%,#fff8,#0000),radial-gradient(1px 1px at 19% 90%,#fff8,#0000),radial-gradient(circle at 50% 50%,#1b6aa855 0,#0b447833 45%,#0000 70%);height:min(74vh,720px);min-height:440px}
+.map{position:relative;overflow:hidden;background:radial-gradient(1px 1px at 12% 22%,#fff9,#0000),radial-gradient(1px 1px at 27% 71%,#fff7,#0000),radial-gradient(1.4px 1.4px at 8% 54%,#fffa,#0000),radial-gradient(1px 1px at 78% 18%,#fff9,#0000),radial-gradient(1.4px 1.4px at 88% 62%,#fffa,#0000),radial-gradient(1px 1px at 69% 88%,#fff7,#0000),radial-gradient(1px 1px at 94% 34%,#fff8,#0000),radial-gradient(1px 1px at 19% 90%,#fff8,#0000),radial-gradient(circle at 50% 50%,#0b4478 0,#06264d 62%,#041c3a 100%);height:min(74vh,720px);min-height:440px}
 #gl{position:absolute;inset:0;font:inherit}
 .jump{position:absolute;left:10px;top:10px;display:flex;flex-wrap:wrap;gap:4px;margin-right:56px}
 .jump button{color:var(--ink);min-height:36px;padding:0 11px;border:1px solid var(--rule-strong);border-radius:4px;background:#fff;font-size:14px;cursor:pointer}
@@ -61,16 +61,10 @@ button,select,input,textarea{font:inherit;color:inherit}
 .maplibregl-popup-close-button{width:32px;height:32px;font-size:18px;color:var(--muted)}
 .hov{pointer-events:none}
 .maplibregl-ctrl-attrib{font:400 11px/1.6 var(--sans)}
-.legend{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;color:#e3f0fc;align-items:center;padding:14px 2px 0;border-top:1px solid #ffffff2b}
+.legend{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;color:#e3f0fc;align-items:center;background:var(--navy);padding:12px 16px;border-top:1px solid #1d4a78}
 .legend span{display:inline-flex;align-items:center;gap:8px}.legend i{width:11px;height:11px;flex:none;border-radius:50%;background:var(--k);border:2px solid var(--k)}.legend .o{--k:#5cc0f2;background:none}
 .note{font-size:14px;color:var(--muted);max-width:90ch;margin-top:14px}
-footer{background:var(--navy);color:#e3f0fc;font-size:14px}footer a{color:#fff}footer{margin-top:44px;padding-block:22px 34px}
-/* Mission Thrombectomy's template: dark navy opening, white and light gray sections, navy footer, red for the main action */
-.menu.wrap .in{border-bottom:0}
-.band{background:radial-gradient(120% 170% at 82% 0,#0b4478 0,#06264d 52%,#041a35 100%);color:#fff}
-.band h1::after{content:"";display:block;width:72px;height:3px;background:#cc0001;margin-top:.42em}
-.band .toplink{border-color:#cc0001;background:#cc0001;color:#fff;font-weight:600;padding:0 18px;min-height:42px}.band .toplink:hover{background:#a80001;border-color:#a80001}.band :focus-visible{outline-color:#fff}
-.band .field{color:#e3f0fc}.stage{padding-bottom:clamp(20px,3vw,36px)}
+footer{margin-top:44px;border-top:1px solid var(--rule);padding-block:20px 40px;font-size:14px;color:var(--muted)}footer p{max-width:90ch}footer p+p{margin-top:8px}
 .warn{background:var(--info);border-left:3px solid var(--info-line);padding:10px 14px;margin-bottom:16px;font-size:15px}
 @media(max-width:620px){.toplink{margin-left:0}.jump button{padding:0 8px;font-size:13px}.map{height:66vh;min-height:380px}}
 </style>
@@ -78,11 +72,11 @@ footer{background:var(--navy);color:#e3f0fc;font-size:14px}footer a{color:#fff}f
 </head>
 <body>
 <script src="/menu.js"></script>
-<div class="band stage"><header class="wrap">
+<header class="mast wrap">
   <div class="head"><h1>Map of thrombectomy sites</h1>
   <p>Each dot is one hospital on the list. A filled dot has been verified and an open dot has not. Click or tap a dot for details.</p></div>
 </header>
-<div class="wrap">
+<main class="wrap">
   <div class="warn" id="warn" hidden></div>
   <div class="tools">
     <label class="field">Country<select id="find"><option value="">Whole world</option></select></label>
@@ -94,12 +88,10 @@ footer{background:var(--navy);color:#e3f0fc;font-size:14px}footer a{color:#fff}f
     <div class="jump"><button type="button" data-k="">World</button><button type="button" data-k="Americas">Americas</button><button type="button" data-k="Europe">Europe</button><button type="button" data-k="Africa">Africa</button><button type="button" data-k="Asia">Asia</button><button type="button" data-k="Oceania">Oceania</button></div>
   </div>
   <div class="legend"><span><i style="--k:#5cc0f2"></i>Does thrombectomy, outside the US</span><span><i style="--k:#fff"></i>US comprehensive (CSC)</span><span><i style="--k:#ff8a70"></i>US thrombectomy-capable (TSC)</span><span><i style="--k:#93a5ba"></i>US primary or other, or not confirmed</span><span><i class="o"></i>Not yet verified</span></div>
-</div></div>
-<main class="wrap">
   <p class="note" id="note"></p>
   <p class="note"><b>Disclaimer:</b> This map is for informational, research, and advocacy purposes only, not clinical decision-making or emergency routing. SVIN-MT does not guarantee its accuracy or completeness, endorse listed facilities, or assume liability arising from its use, to the extent permitted by law.</p>
 </main>
-<footer><p class="wrap">Country zoom: Natural Earth. Hospital positions: US Census Bureau and &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. This map is not for finding emergency care. In an emergency, call your local emergency number (911 in the US).</p></footer>
+<footer class="wrap"><p>Country zoom: Natural Earth. Hospital positions: US Census Bureau and &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. This map is not for finding emergency care. In an emergency, call your local emergency number (911 in the US).</p></footer>
 <script src="../shared.js"></script>
 <script type="module">
 import{Map as GL,Popup,NavigationControl}from'/vendor/maplibre-gl-6.23.1/maplibre-gl.mjs';
