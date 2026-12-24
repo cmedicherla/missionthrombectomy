@@ -15,6 +15,6 @@ const p = geoEqualEarth().rotate([-11, 0]).fitWidth(980, land);
 const path = geoPath(p).digits(0);
 const [[x0, y0], [x1, y1]] = path.bounds(land);
 const dots = new Set([...read('sites'), ...read('world')].filter((s) => s.lat).map((s) => p([s.lon, s.lat]).map((n) => Math.round(n / 2) * 2).join()));
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${Math.floor(x0) - 8} ${Math.floor(y0) - 8} ${Math.ceil(x1 - x0) + 16} ${Math.ceil(y1 - y0) + 16}"><path fill="#cddfee" d="${path(land)}"/><g fill="#1d4f87">${[...dots].map((d) => { const [x, y] = d.split(','); return `<circle cx="${x}" cy="${y}" r="3.4"/>`; }).join('')}</g></svg>\n`;
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${Math.floor(x0) - 8} ${Math.floor(y0) - 8} ${Math.ceil(x1 - x0) + 16} ${Math.ceil(y1 - y0) + 16}"><path fill="#bfdaf0" d="${path(land)}"/><g fill="#065087">${[...dots].map((d) => { const [x, y] = d.split(','); return `<circle cx="${x}" cy="${y}" r="3.4"/>`; }).join('')}</g></svg>\n`;
 fs.writeFileSync(new URL('world.svg', root), svg);
 console.log(dots.size, 'dots', Math.ceil(x1 - x0) + 16, 'x', Math.ceil(y1 - y0) + 16, svg.length, 'bytes');

@@ -23,8 +23,8 @@
 /* tokens and type match the calculator */
 :root{
   color-scheme:light;
-  --page:#fefefd; --ink:#16211f; --muted:#5a6664; --rule:#dde2e0; --rule-strong:#a9b1af; --wash:#f4f6f5;
-  --navy:#06264d; --accent:#1d4f87; --bar:#5aa9dc;
+  --page:#ffffff; --ink:#0a2540; --muted:#4d6078; --rule:#cdd4db; --rule-strong:#9ba8b8; --wash:#f3f8fd;
+  --navy:#06264d; --accent:#065087; --bar:#4fb0e0;
   --l0:#f47b69; --l1:#fdb04e; --l2:#aed873; --l3:#55c487;
   --info:#fff0c2; --info-line:#b98700;
   --phys:#b4c6e7; --phys-line:#3f68b5;
@@ -44,13 +44,13 @@ button,select,input,textarea{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 [hidden]{display:none!important}
 .wrap{max-width:1360px;margin-inline:auto;padding-inline:clamp(16px,3.2vw,44px)}
-.toplink{display:inline-flex;align-items:center;min-height:34px;padding:0 13px;border:1px solid var(--accent);border-radius:4px;color:var(--accent);font-size:14px;font-weight:500;text-decoration:none;margin-top:16px}
+.toplink{display:inline-flex;align-items:center;min-height:34px;padding:0 13px;border:1px solid var(--accent);border-radius:4px;color:var(--accent);font-size:14px;font-weight:500;text-decoration:none;min-height:42px;margin-left:auto}
 .toplink:hover{background:var(--accent);color:#fff}
 .head{padding-block:clamp(22px,2.6vw,36px) 20px}.head p{max-width:78ch;margin-top:14px}
-.tools{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px 28px;margin-bottom:14px}
+.tools{display:flex;flex-wrap:wrap;align-items:end;gap:14px 20px;margin-bottom:14px}
 .field{display:grid;gap:4px;font-size:14px;color:var(--muted);width:min(100%,300px)}
 .field select{width:100%;min-height:42px;padding:6px 10px;border:1px solid var(--rule-strong);border-radius:4px;background:#fff;color:var(--ink);font-size:16px}
-.map{position:relative;border:1px solid var(--rule);background:#cfe1ee;height:min(74vh,720px);min-height:440px}
+.map{position:relative;overflow:hidden;background:radial-gradient(1px 1px at 12% 22%,#fff9,#0000),radial-gradient(1px 1px at 27% 71%,#fff7,#0000),radial-gradient(1.4px 1.4px at 8% 54%,#fffa,#0000),radial-gradient(1px 1px at 78% 18%,#fff9,#0000),radial-gradient(1.4px 1.4px at 88% 62%,#fffa,#0000),radial-gradient(1px 1px at 69% 88%,#fff7,#0000),radial-gradient(1px 1px at 94% 34%,#fff8,#0000),radial-gradient(1px 1px at 19% 90%,#fff8,#0000),radial-gradient(circle at 50% 50%,#0b4478 0,#06264d 62%,#041c3a 100%);height:min(74vh,720px);min-height:440px}
 #gl{position:absolute;inset:0;font:inherit}
 .jump{position:absolute;left:10px;top:10px;display:flex;flex-wrap:wrap;gap:4px;margin-right:56px}
 .jump button{min-height:36px;padding:0 11px;border:1px solid var(--rule-strong);border-radius:4px;background:#fff;font-size:14px;cursor:pointer}
@@ -61,12 +61,13 @@ button,select,input,textarea{font:inherit;color:inherit}
 .maplibregl-popup-close-button{width:32px;height:32px;font-size:18px;color:var(--muted)}
 .hov{pointer-events:none}
 .maplibregl-ctrl-attrib{font:400 11px/1.6 var(--sans)}
-.legend{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--muted);align-items:center}
-.legend span{display:inline-flex;align-items:center;gap:7px}.legend i{width:12px;height:12px;border-radius:50%;background:var(--k);border:2px solid var(--k)}.legend .o{--k:#5f6d6a;background:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;color:#e3f0fc;align-items:center;background:var(--navy);padding:12px 16px;border-top:1px solid #1d4a78}
+.legend span{display:inline-flex;align-items:center;gap:8px}.legend i{width:11px;height:11px;flex:none;border-radius:50%;background:var(--k);border:2px solid var(--k)}.legend .o{--k:#5cc0f2;background:none}
+.spin{position:absolute;left:10px;bottom:10px;min-height:36px;padding:0 13px;border:1px solid #6fa9d2;border-radius:4px;background:#06264d;color:#fff;font-size:14px;cursor:pointer}.spin:hover{background:var(--accent)}
 .note{font-size:14px;color:var(--muted);max-width:90ch;margin-top:14px}
 footer{margin-top:44px;border-top:1px solid var(--rule);padding-block:20px 40px;font-size:14px;color:var(--muted)}footer p{max-width:90ch}footer p+p{margin-top:8px}
 .warn{background:var(--info);border-left:3px solid var(--info-line);padding:10px 14px;margin-bottom:16px;font-size:15px}
-@media(max-width:620px){.jump button{padding:0 8px;font-size:13px}.map{height:66vh;min-height:380px}}
+@media(max-width:620px){.toplink{margin-left:0}.jump button{padding:0 8px;font-size:13px}.map{height:66vh;min-height:380px}}
 </style>
 <link rel="stylesheet" href="/vendor/maplibre-gl-6.23.1/maplibre-gl.css">
 </head>
@@ -74,19 +75,21 @@ footer{margin-top:44px;border-top:1px solid var(--rule);padding-block:20px 40px;
 <script src="/menu.js"></script>
 <header class="mast wrap">
   <div class="head"><h1>Map of thrombectomy sites</h1>
-  <p>Each dot is one hospital on the list. A filled dot has been verified and an open dot has not. Click or tap a dot for details.</p><a class="toplink" id="back" href="../">Verify hospitals</a></div>
+  <p>Each dot is one hospital on the list. A filled dot has been verified and an open dot has not. Click or tap a dot for details.</p></div>
 </header>
 <main class="wrap">
   <div class="warn" id="warn" hidden></div>
   <div class="tools">
     <label class="field">Country<select id="find"><option value="">Whole world</option></select></label>
     <label class="field" id="statef" hidden>State<select id="state"><option value="">All states</option></select></label>
-    <div class="legend"><span><i style="--k:#1d4f87"></i>US comprehensive (CSC)</span><span><i style="--k:#d2600a"></i>US thrombectomy-capable (TSC)</span><span><i style="--k:#0f7a63"></i>Does thrombectomy, outside the US</span><span><i style="--k:#5f6d6a"></i>US primary or other, or not confirmed</span><span><i class="o"></i>Not yet verified</span></div>
+    <a class="toplink" id="back" href="../">Verify hospitals</a>
   </div>
   <div class="map" id="map">
     <div id="gl" role="region" aria-label="World map of hospitals. The same hospitals are listed on the verification page."></div>
     <div class="jump"><button type="button" data-k="">World</button><button type="button" data-k="Americas">Americas</button><button type="button" data-k="Europe">Europe</button><button type="button" data-k="Africa">Africa</button><button type="button" data-k="Asia">Asia</button><button type="button" data-k="Oceania">Oceania</button></div>
+    <button type="button" class="spin" id="spin">Turn the globe</button>
   </div>
+  <div class="legend"><span><i style="--k:#5cc0f2"></i>Does thrombectomy, outside the US</span><span><i style="--k:#fff"></i>US comprehensive (CSC)</span><span><i style="--k:#ff8a70"></i>US thrombectomy-capable (TSC)</span><span><i style="--k:#93a5ba"></i>US primary or other, or not confirmed</span><span><i class="o"></i>Not yet verified</span></div>
   <p class="note" id="note"></p>
   <p class="note"><b>Disclaimer:</b> This map is for informational, research, and advocacy purposes only, not clinical decision-making or emergency routing. SVIN-MT does not guarantee its accuracy or completeness, endorse listed facilities, or assume liability arising from its use, to the extent permitted by law.</p>
 </main>
@@ -112,42 +115,55 @@ try{
  $('note').textContent=`${P.length.toLocaleString('en-US')} hospitals in ${Object.keys(num).length} ${Object.keys(num).length===1?'country':'countries'} are on the map. An empty country may simply not have been searched yet.`+(off?` ${off} added by users ${off>1?'are':'is'} on the list but not mapped yet.`:'');
 }catch{warn('The hospitals did not load. Refresh the page to try again.')}
 
-/* OpenFreeMap's Liberty style, with the site's colors and without the detail that competes with the dots */
-const PAINT={background:['background-color','#f3f1e8'],water:['fill-color','#b5d3e6'],waterway_river:['line-color','#b5d3e6'],park:['fill-color','#d5e5c9'],landcover_wood:['fill-color','#b9d6a6'],natural_earth:['raster-opacity',['interpolate',['linear'],['zoom'],3,.75,7,.25]],boundary_2:['line-color','#6f827d'],boundary_3:['line-color','#8fa09b']};
-const DROP=/^(poi_|highway-shield|road_shield|road_one_way|building-3d|airport|.*rail)/,ROAD=/^(road|bridge|tunnel)_.*(motorway|trunk|secondary|link)/;
-const tint=(_,style)=>({...style,layers:style.layers.filter(l=>!DROP.test(l.id)).map(l=>{
- if(ROAD.test(l.id))return{...l,paint:{...l.paint,'line-color':l.id.endsWith('casing')?'#d9d2c0':'#fbf8ef'}};
- const p=PAINT[l.id];if(p)l={...l,paint:{...l.paint,[p[0]]:p[1]}};
- return l.id==='boundary_3'?{...l,minzoom:2,paint:{...l.paint,'line-dasharray':[1,0],'line-width':['interpolate',['linear'],['zoom'],3,.7,7,1.3]}}:l;
+/* OpenFreeMap's Liberty tiles, drawn as a plain globe in Mission Thrombectomy's colors: land, water, borders, names, and main roads once zoomed in */
+const LAND='#0c4373',SEA='#04203f',ROAD=/^(road|bridge|tunnel)_(motorway|trunk_primary|secondary_tertiary|minor|street)$/;
+const tint=(_,style)=>({...style,projection:{type:'globe'},light:{anchor:'viewport',position:[1.5,0,0]},sky:{'atmosphere-blend':['interpolate',['linear'],['zoom'],0,.9,4,.6,7,0]},layers:style.layers.flatMap(l=>{
+ if(l.id==='background')return{...l,paint:{'background-color':LAND}};
+ if(l.id==='water')return{...l,paint:{'fill-color':SEA}};
+ if(/^boundary_/.test(l.id)){const b=l.id==='boundary_3';return{...l,...(b?{minzoom:3}:{}),paint:{'line-color':b?'#2a6699':'#5f9cc9','line-width':b?.6:['interpolate',['linear'],['zoom'],1,.5,6,1.2],...(l.id==='boundary_disputed'?{'line-dasharray':[3,2]}:{})}}}
+ if(ROAD.test(l.id))return{...l,minzoom:Math.max(l.minzoom||0,/minor|street/.test(l.id)?12:6),paint:{'line-color':'#2f6d9f','line-width':['interpolate',['exponential',1.5],['zoom'],6,.4,12,1.6,16,7]}};
+ if(/^(label_|water_name_|highway-name-)/.test(l.id)){const{'icon-image':_i,...layout}=l.layout||{};return{...l,minzoom:Math.max(l.minzoom||0,l.id==='label_country_3'?3.2:2.3),layout:{...layout,...(/^highway/.test(l.id)?{}:{'text-field':['coalesce',['get','name_en'],['get','name:latin'],['get','name']]})},paint:{'text-color':/^water/.test(l.id)?'#6fa9d2':'#dcebf8','text-halo-color':'#06264d','text-halo-width':1.2}}}
+ return[];
 })});
 
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* the whole globe, sized to fit the box */
+const whole=()=>{const m=$('gl'),d=Math.min(m.clientWidth-28,m.clientHeight-(m.clientWidth<620?120:64)),lat=18;return{center:[map?map.getCenter().lng:20,lat],zoom:Math.log2(d*Math.PI/512*Math.cos(lat*Math.PI/180))}};
 let map;
 try{
- map=new GL({container:'gl',bounds:HOME,fitBoundsOptions:{padding:14},minZoom:.4,maxZoom:17,cooperativeGestures:true,dragRotate:false,pitchWithRotate:false,touchPitch:false,attributionControl:{compact:matchMedia('(max-width:620px)').matches}});
+ map=new GL({container:'gl',...whole(),minZoom:-1,maxZoom:17,cooperativeGestures:true,dragRotate:false,pitchWithRotate:false,touchPitch:false,attributionControl:{compact:matchMedia('(max-width:620px)').matches}});
  map.touchZoomRotate.disableRotation();
  map.addControl(new NavigationControl({showCompass:false}),'top-right');
  map.setStyle('https://tiles.openfreemap.org/styles/liberty',{transformStyle:tint});
 }catch{warn('This browser cannot draw the map. All the hospitals are on the list page.')}
 
+/* slow turn, until someone uses the map or presses Stop */
+let turning=false,last=0,seen=true;
+const spin=on=>{if(!map)return;turning=on;$('spin').textContent=on?'Stop turning':'Turn the globe';if(on){last=0;requestAnimationFrame(step)}};
+const step=t=>{if(!turning)return;const dt=last?Math.min(t-last,60):0;last=t;if(seen&&!hov.isOpen()){const c=map.getCenter();map.jumpTo({center:[c.lng-dt*.005,c.lat]})}requestAnimationFrame(step)};
+new IntersectionObserver(e=>seen=e.at(-1).isIntersecting).observe($('map'));
+$('spin').onclick=()=>{if(turning)return spin(false);if(map.getZoom()>3)go('');spin(true)};
+for(const n of['mousedown','touchstart','wheel','keydown'])$('gl').addEventListener(n,()=>spin(false),{passive:true});
+
 const html=(i,pinned)=>{const s=P[i],c=s.checks.at(-1);return`<b>${esc(s.name)}</b><span>${esc(s.city)}, ${esc(Sites.isUS(s)?s.state:Sites.country(s.country))}</span>${esc(Sites.level(s))}${s.hours?`<span>Thrombectomy hours: ${esc(s.hours)}</span>`:''}${Sites.sources(s).map(([t,u])=>pinned&&u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`:`<span>${esc(t)}</span>`).join('')}${Sites.flag(s)?`<span class="dif">${esc(Sites.flag(s))}</span>`:''}<span>${c?`Verified by ${esc(c.by)}, ${Sites.day(c.at)}`:'Not yet verified'}</span>${s.approx?'<span>Map position is approximate</span>':''}`};
-const hov=new Popup({closeButton:false,closeOnClick:false,className:'hov',offset:10,maxWidth:'290px'}),pin=new Popup({offset:10,maxWidth:'290px'});
+const hov=new Popup({locationOccludedOpacity:0,closeButton:false,closeOnClick:false,className:'hov',offset:10,maxWidth:'290px'}),pin=new Popup({locationOccludedOpacity:0,offset:10,maxWidth:'290px'});
 const go=(c,st='',slow=true)=>{
  hov.remove();pin.remove();$('find').value=c in bounds?c:'';$('statef').hidden=c!=='US';$('state').value=st;
  $('back').href=c in bounds?`../?country=${c}${st?`&state=${st}`:''}`:'../';
- const[w,s,e,n]=B[st]||bounds[c]||AREA[c]||HOME;map?.fitBounds([w,s,e,n],{padding:c?30:4,maxZoom:11,duration:!slow||matchMedia('(prefers-reduced-motion:reduce)').matches?0:1100});
+ spin(false);const at=B[st]||bounds[c]||AREA[c],duration=!slow||calm?0:1400;at?map?.fitBounds(at,{padding:30,maxZoom:11,duration}):map?.easeTo({...whole(),duration});
 };
 $('find').onchange=()=>go($('find').value);
 $('state').onchange=()=>go('US',$('state').value);
 document.querySelectorAll('.jump button').forEach(b=>b.onclick=()=>go(b.dataset.k));
-{const q=new URLSearchParams(location.search),st=B[q.get('state')]?q.get('state'):'',c=st?'US':q.get('country');if(c in bounds)go(c,st,false)}
+{const q=new URLSearchParams(location.search),st=B[q.get('state')]?q.get('state'):'',c=st?'US':q.get('country');if(c in bounds)go(c,st,false);else if(!calm)spin(true)}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){hov.remove();pin.remove()}});
 
 map?.once('style.load',()=>{
  map.addSource('sites',{type:'geojson',data:{type:'FeatureCollection',features:P.map((s,i)=>({type:'Feature',properties:{i,ok:s.checks.length?1:0,k:Sites.isUS(s)||s.level==='ASK'?s.level:'W'},geometry:{type:'Point',coordinates:[s.lon,s.lat]}}))}});
- const k=['match',['get','k'],'CSC','#1d4f87','TSC','#d2600a','W','#0f7a63','#5f6d6a'],ok=['==',['get','ok'],1];
+ const k=['match',['get','k'],'CSC','#ffffff','TSC','#ff8a70','W','#5cc0f2','#93a5ba'],ok=['==',['get','ok'],1];
  map.addLayer({id:'sites',type:'circle',source:'sites',layout:{'circle-sort-key':['get','ok']},paint:{
-  'circle-radius':['interpolate',['linear'],['zoom'],1,2,3,3.2,5,5,8,7,12,9],'circle-color':['case',ok,k,'#fff'],
-  'circle-stroke-color':['case',ok,'#fff',k],'circle-stroke-width':['interpolate',['linear'],['zoom'],1,1.1,3,1.7,7,2.6]}});
+  'circle-radius':['interpolate',['linear'],['zoom'],1,2,3,3.2,5,5,8,7,12,9],'circle-color':['case',ok,k,'#06264d'],
+  'circle-stroke-color':k,'circle-stroke-width':['interpolate',['linear'],['zoom'],1,1.1,3,1.7,7,2.6]}});
  const at=(p,r)=>{const f=map.queryRenderedFeatures([[p.x-r,p.y-r],[p.x+r,p.y+r]],{layers:['sites']});return f.sort((a,b)=>{const d=q=>{const c=map.project(q.geometry.coordinates);return Math.hypot(c.x-p.x,c.y-p.y)};return d(a)-d(b)})[0]};
  map.on('mousemove',e=>{const f=at(e.point,3);map.getCanvas().style.cursor=f?'pointer':'';if(!f||pin.isOpen())return hov.remove();hov.setLngLat(f.geometry.coordinates).setHTML(html(f.properties.i)).addTo(map)});
  map.on('mouseout',()=>hov.remove());
