@@ -3,7 +3,7 @@
 (() => {
   const PAGES = [
     ['/calculator/', 'Calculator', ['/global/']],
-    ['/sites/', 'Thrombectomy sites', []],
+    ['/sites/', 'Thrombectomy sites', ['/sign-in/']],
   ];
   const here = location.pathname;
   const links = PAGES.map(([url, label, more]) => {

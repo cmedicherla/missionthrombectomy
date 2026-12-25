@@ -188,9 +188,10 @@ const form=()=>{const C=$('country').value,us=C==='US'||!C;return`<form class="c
  <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
  <div class="row"><button class="btn primary" type="submit">Add hospital</button><button class="btn" type="button" data-cancel>Cancel</button><span class="hint">Your name and notes will show on this page.</span></div>
  <div class="row err" role="alert" hidden></div></form>`};
+const FAIL=e=>e===401?'Not saved, because your sign-in has ended. Open this page in a new tab, enter the password, then try again here.':'This was not confirmed as saved. Check your connection and try again.';
 async function send(body){
  const r=await fetch('/api/site-checks/',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(20000)});
- if(!r.ok)throw 0;
+ if(!r.ok)throw r.status;
  const{row:saved}=await r.json();if(!saved)throw 0;
  return saved;
 }
@@ -213,7 +214,7 @@ function openAdd(){
    setMe(v.by);Sites.apply(byId,saved);f.remove();
    const now=byId.get(saved.site);show(Sites.cc(now),now.state);$('show').value='';counts();draw();
    const el=rowOf(saved.site);el.scrollIntoView({block:'center'});el.querySelector('[data-open]').focus({preventScroll:true});
-  }catch{say('This was not confirmed as saved. Check your connection and try again.');btn.disabled=false;btn.textContent='Add hospital'}
+  }catch(e){say(FAIL(e));btn.disabled=false;btn.textContent='Add hospital'}
  });
 }
 const rowOf=id=>document.querySelector(`[data-id="${CSS.escape(id)}"]`);
@@ -243,7 +244,7 @@ async function answer(at,s,a){
   const saved=await send({id,by:me,answer:a,...(a==='yes'?{level:Sites.verifyLevel(s)}:{}),note,site:s.id});
   draft.delete(s.id);Sites.apply(byId,saved);counts();
   at.outerHTML=row(s);rowOf(s.id).querySelector('[data-open]').focus({preventScroll:true});
- }catch{at.querySelectorAll('button').forEach(b=>b.disabled=false);fail(at,'This was not confirmed as saved. Check your connection and try again.')}
+ }catch(e){at.querySelectorAll('button').forEach(b=>b.disabled=false);fail(at,FAIL(e))}
 }
 $('list').addEventListener('click',e=>{
  const b=e.target.closest('button'),at=b?.closest('.site');if(!at)return;
