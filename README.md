@@ -47,7 +47,11 @@ To see them, open `/results/` and enter the password. The password is the `RESUL
 
 ## Thrombectomy sites
 
-The hospital list is not in this repository, which is public. It is two files in the same private Blob store as the submissions, under `hospital-list/`, with a dated copy of every version under `hospital-list/history/`. To change it, put both files in `data/` (ignored by git), edit them, and run `scripts/upload-list.mjs`; the page shows the change within a minute, with no deployment. Preview and production have separate copies. `api/site-data.js` sends the list to people who have entered the password.
+The hospital list is not in this repository, which is public. It is three files in the same private Blob store as the submissions, under `hospital-list/`, with a dated copy of every version under `hospital-list/history/`. To change it, put the files in `data/` (ignored by git), edit them, and run `scripts/upload-list.mjs`; the page shows the change within a minute, with no deployment. Preview and production have separate copies. `api/site-data.js` sends the list to people who have entered the password.
+
+`leads.json` holds hospitals nobody has proved do thrombectomy (`id, name, city, region, country, why, url`). They show under "Do you know these?" for their country and are not counted or mapped until someone verifies them. When one is confirmed, move it to `world.json` with a position and a source, and keep its `lead-...` id.
+
+`/sites/progress/` shows every answer so far, by country, with a spreadsheet download.
 
 US hospitals are in `sites.json`. Every other country is in `world.json`, one hospital per line: `id, name, address, city, region, country, level, lat, lon`, optional `local` (the name in the local script), `approx`, `hours` and `conflict`, and `cert`, a list of `{who, as, url}` naming each source. `country` is the ISO two-letter code. Outside the US `level` is only `MT` (does thrombectomy) or `ASK` (not confirmed), because CSC and TSC are US certifications. Never change an `id`: saved checks refer to it. `countries.json` lists every country with the area its map view zooms to (west, south, east, north).
 

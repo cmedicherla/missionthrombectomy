@@ -70,7 +70,7 @@ footer{margin-top:44px;border-top:1px solid var(--rule);padding-block:20px 40px;
 .links{display:flex;gap:16px;justify-content:flex-end}.extra{grid-column:1/-1;background:var(--wash);border-radius:4px;padding:14px 16px;margin-top:8px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end}
 .extra .field{width:auto;flex:1 1 300px}.extra .hint{flex:1 0 100%;font-size:14px;color:var(--muted)}.site>.err{grid-column:1/-1}
 #who{font-size:15px;color:var(--muted);max-width:86ch;margin:0 0 16px}#who b{color:var(--ink);font-weight:600}#who p+p{margin-top:4px}.link{border:0;background:none;padding:4px 0;color:var(--accent);font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-#flagb{font-size:15px;padding:6px 0;text-align:left}
+#flagb{font-size:15px;padding:6px 0;text-align:left}.mlink{padding:6px 0}
 dialog{width:min(720px,calc(100vw - 24px));max-height:min(88vh,900px);padding:0;border:0;border-radius:6px;color:var(--ink);overflow:auto;overscroll-behavior:contain}
 dialog::backdrop{background:rgba(6,38,77,.45)}
 html:has(dialog[open]){overflow:hidden}
@@ -92,6 +92,7 @@ form.chk .hint{font-size:14px;color:var(--muted)}.err{color:#a3281a;font-size:15
 .ctry{list-style:none;margin:28px 0 0;padding:0;columns:3 260px;column-gap:44px}
 .ctry li{break-inside:avoid}
 .ctry a{display:flex;justify-content:space-between;gap:12px;align-items:baseline;min-height:44px;padding:10px 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
+.know{margin-top:52px}.know .st{margin-bottom:0}.know>p{max-width:78ch;padding:12px 0;font-size:15px;color:var(--muted)}
 .ctry b{font-weight:500}.ctry span{color:var(--muted);font-size:14px;white-space:nowrap}
 .ctry a:hover b{text-decoration:underline;text-underline-offset:3px}
 </style>
@@ -111,7 +112,7 @@ form.chk .hint{font-size:14px;color:var(--muted)}.err{color:#a3281a;font-size:15
     <label class="field">Show<select id="show"><option value="">All hospitals</option><option value="todo">Not yet verified</option><option value="yes">Verified</option><option value="no">Rejected</option><option value="unknown">Marked unknown</option><option value="flag">Sources or people disagree</option></select></label>
     <div class="btns"><button class="btn primary" type="button" id="howb" aria-haspopup="dialog">Instructions</button><button class="btn" type="button" id="addb">Add a missing hospital</button></div>
   </div>
-  <div class="more"><button class="link" type="button" id="flagb"></button>
+  <div class="more"><button class="link" type="button" id="flagb"></button><a class="mlink" href="progress/">See progress</a>
   <details class="about"><summary>Where this information comes from</summary>
     <h3>United States</h3>
     <p>Stroke centers are certified by a national organization (the Joint Commission, DNV, ACHC or CIHQ), designated by their state, or both. Each hospital here was compared with those lists as they stood on October 7, 2026. On December 23, 2026, every state was also searched for hospitals missing from those lists, using government lists, hospital websites, local news and a national list published in December 2024. What was found is shown under each level.</p>
@@ -141,6 +142,7 @@ form.chk .hint{font-size:14px;color:var(--muted)}.err{color:#a3281a;font-size:15
       <p>In the United States, Verify also confirms the stroke center level shown. If only the level is wrong, choose Verify and say so in a note.</p></li>
     <li><h3>Enter your name and role</h3><p>You are asked once, after your first answer. For example: Jane Smith, regional chair for Egypt.</p></li>
     <li><h3>Add a note if something needs explaining</h3><p>For example: weekdays only, new name, wrong address. Choose Add a note, write it, then choose your answer or Save note. Do not include anything about patients.</p></li>
+    <li><h3>Check the ones we could not prove</h3><p>Some countries have a second list at the bottom of the page, called Do you know these? Answer those the same way.</p></li>
     <li><h3>Add any hospital that is missing</h3><p>Choose Add a missing hospital and fill in the form.</p></li>
     <li><h3>See what is left</h3><p>Set Show to Not yet verified.</p></li>
   </ol>
@@ -161,7 +163,7 @@ let byId,live,bounds;
 try{({byId,live,bounds}=await Sites.load())}catch{$('prog').textContent='The hospital list did not load. Refresh the page to try again.';$('addb').disabled=true;return}
 if(!live){$('warn').textContent='Saved verifications could not be loaded, so some hospitals may wrongly show as not yet verified. Refresh the page to try again.';$('warn').hidden=false}
 let me='';try{me=localStorage.getItem('us-sites-name')||''}catch{}
-const all=()=>[...byId.values()],done=s=>s.status==='yes';
+const all=()=>[...byId.values()].filter(Sites.counted),leads=()=>[...byId.values()].filter(s=>!Sites.counted(s)),done=s=>s.status==='yes';
 const opts=(o,pick,first)=>`<option value="">${first}</option>`+Object.entries(o).filter(([k])=>k!=='ASK').map(([k,v])=>`<option value="${k}"${k===pick?' selected':''}>${esc(v)}</option>`).join('');
 const q=new URLSearchParams(location.search),CC=Object.keys(bounds).map(c=>[c,Sites.country(c)]).sort((a,b)=>a[1].localeCompare(b[1])),n=(k,w)=>`${k.toLocaleString('en-US')} ${w}${k===1?'':'s'}`;
 
@@ -182,13 +184,14 @@ function counts(){
  $('flagb').textContent=$('show').value==='flag'?'Show all hospitals':`See the ${n(dif,'hospital')} where sources or people disagree`;
 }
 function src(s){
+ if(s.lead&&!Sites.counted(s))return`<div class="src">${s.url?`<small><a href="${esc(s.url)}" target="_blank" rel="noopener">See what we found</a></small>`:''}</div>`;
  const said=s.checks.filter(c=>CERTS[c.cert]).at(-1),a=Sites.sources(s);
- return`<div class="src">${a.map(([t,u])=>`<small>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`:esc(t)}</small>`).join('')}${said?`<small>Certification reported by ${esc(said.by)}: ${esc(CERTS[said.cert][0])}</small>`:''}${!a.length&&!said?`<small>No ${Sites.isUS(s)?'certification record':'source'} found yet</small>`:''}${Sites.flag(s)?`<small class="dif">${esc(Sites.flag(s))}</small>`:''}</div>`;
+ return`<div class="src">${a.map(([t,u])=>`<small>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`:esc(t)}</small>`).join('')}${said?`<small>Certification reported by ${esc(said.by)}: ${esc(CERTS[said.cert][0])}</small>`:''}${s.lead&&s.url?`<small><a href="${esc(s.url)}" target="_blank" rel="noopener">See what we found</a></small>`:!a.length&&!said?`<small>No ${Sites.isUS(s)?'certification record':'source'} found yet</small>`:''}${Sites.flag(s)?`<small class="dif">${esc(Sites.flag(s))}</small>`:''}</div>`;
 }
 function row(s){
  const c=s.check,notes=s.checks.filter(c=>c.note);
  return`<div class="site" data-id="${esc(s.id)}"><div><h3>${esc(s.name)}</h3>${s.local?`<p lang="${{CN:'zh',TW:'zh-TW',HK:'zh-HK',MO:'zh-HK',JP:'ja',KR:'ko'}[s.country]||''}">${esc(s.local)}</p>`:''}<p>${esc(Sites.place(s))}</p></div>
- <div class="lv">${esc(Sites.level(s))}${s.hours?`<small>Thrombectomy hours: ${esc(s.hours)}</small>`:''}${c&&s.level!==s.listed?`<small>First listed as: ${esc(Sites.level(s,s.listed))}</small>`:''}${notes.map(c=>`<small>Note from ${esc(c.by)}: ${esc(c.note)}</small>`).join('')}${src(s)}</div>
+ <div class="lv">${esc(s.lead&&!Sites.counted(s)&&s.status!=='no'?s.why:Sites.level(s))}${s.hours?`<small>Thrombectomy hours: ${esc(s.hours)}</small>`:''}${c&&s.level!==s.listed&&!s.lead?`<small>First listed as: ${esc(Sites.level(s,s.listed))}</small>`:''}${notes.map(c=>`<small>Note from ${esc(c.by)}: ${esc(c.note)}</small>`).join('')}${src(s)}</div>
  <div class="act">${c?said(s,c):answers(s)}</div></div>`;
 }
 const ANS={yes:'Verify',no:'Reject',unknown:'Unknown'},mine=s=>s.checks.filter(c=>c.by.trim().toLowerCase()===me.trim().toLowerCase()).at(-1),ansOf=c=>c&&(c.answer||(c.level==='NO'?'no':'yes'));
@@ -199,8 +202,8 @@ function draw(){
  const list=all().filter(s=>(!C||Sites.cc(s)===C)&&(!st||s.state===st)&&(!sh||(sh==='flag'?!!Sites.flag(s):sh==='todo'?s.status==='todo'||s.status==='unknown':s.status===sh)));
  /* thousands of hospitals: with no country chosen, show the countries and let people open one */
  if(!C&&(!sh||sh==='todo')){
-  const by={};list.forEach(s=>{const k=Sites.cc(s);by[k]=(by[k]||0)+1});
-  $('list').innerHTML=`<ul class="ctry">${CC.filter(([k])=>by[k]).map(([k,x])=>`<li><a href="?country=${k}" data-c="${k}"><b>${esc(x)}</b><span>${n(by[k],'hospital')}</span></a></li>`).join('')}</ul>`;
+  const by={},un={};list.forEach(s=>{const k=Sites.cc(s);by[k]=(by[k]||0)+1});leads().forEach(s=>{if(s.status!=='no')un[s.country]=(un[s.country]||0)+1});
+  $('list').innerHTML=`<ul class="ctry">${CC.filter(([k])=>by[k]||un[k]).map(([k,x])=>`<li><a href="?country=${k}" data-c="${k}"><b>${esc(x)}</b><span>${[by[k]&&n(by[k],'hospital'),un[k]&&`${un[k]} not proven`].filter(Boolean).join(', ')}</span></a></li>`).join('')}</ul>`;
   return;
  }
  const big=C&&C!=='US'&&list.length>40;
@@ -208,6 +211,8 @@ function draw(){
  list.forEach(s=>{const k=key(s);g.has(k)?g.get(k).push(s):g.set(k,[s])});
  $('list').innerHTML=[...g.keys()].sort((a,b)=>ord(a).localeCompare(ord(b))).map(k=>`<section><div class="st"><h2>${esc(head(k))}</h2><span>${n(g.get(k).length,'hospital')}</span></div>${g.get(k).sort((a,b)=>(a.region||'').localeCompare(b.region||'')||a.city.localeCompare(b.city)||a.name.localeCompare(b.name)).map(row).join('')}</section>`).join('')
   ||`<p class="empty">${C&&!sh?`No hospitals are listed for ${esc(st?STATES[st]:Sites.country(C))} yet. Add any you know of.`:'No hospitals match.'}</p>`;
+ if(C&&C!=='US'){const l=leads().filter(s=>!sh||(sh==='todo'?s.status!=='no':sh===s.status)).sort((a,b)=>(a.region||'').localeCompare(b.region||'')||a.city.localeCompare(b.city)||a.name.localeCompare(b.name)).filter(s=>s.country===C);
+  if(l.length)$('list').insertAdjacentHTML('beforeend',`<section class="know"><div class="st"><h2>Do you know these?</h2><span>${n(l.length,'hospital')}</span></div><p>We could not prove that these do thrombectomy, so they are not counted above or shown on the map. Verify any that do, and reject any that do not.</p>${l.map(row).join('')}</section>`)}
 }
 const levels=us=>{const{NO,...can}=us?LEVELS:WORLD;return opts(can,'','Select one')};
 const certs=us=>`<option value="">Not sure</option>${Object.entries(us?CERT:WCERT).map(([k,v])=>`<option value="${k}">${esc(v[0])}</option>`).join('')}`;
