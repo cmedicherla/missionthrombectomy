@@ -127,9 +127,11 @@ const tint=(_,style)=>({...style,projection:{type:'globe'},light:{anchor:'viewpo
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* the whole globe, sized to fit the box */
 const whole=()=>{const m=$('gl'),d=Math.min(m.clientWidth-28,m.clientHeight-(m.clientWidth<620?120:64)),lat=18;return{center:[map?map.getCenter().lng:20,lat],zoom:Math.log2(d*Math.PI/512*Math.cos(lat*Math.PI/180))}};
+/* on a phone or tablet one finger turns the globe and two zoom it. With a mouse, the wheel still scrolls the page */
+const touch=matchMedia('(hover:none) and (pointer:coarse)').matches;
 let map;
 try{
- map=new GL({container:'gl',...whole(),minZoom:-1,maxZoom:17,cooperativeGestures:true,dragRotate:false,pitchWithRotate:false,touchPitch:false,attributionControl:{compact:matchMedia('(max-width:620px)').matches}});
+ map=new GL({container:'gl',...whole(),minZoom:-1,maxZoom:17,cooperativeGestures:!touch,dragRotate:false,pitchWithRotate:false,touchPitch:false,attributionControl:{compact:matchMedia('(max-width:620px)').matches}});
  map.touchZoomRotate.disableRotation();
  map.addControl(new NavigationControl({showCompass:false}),'top-right');
  map.setStyle('https://tiles.openfreemap.org/styles/liberty',{transformStyle:tint});
