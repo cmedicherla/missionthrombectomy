@@ -4,11 +4,6 @@
   "buildCommand": null,
   "outputDirectory": "site",
   "trailingSlash": true,
-  "functions": {
-    "api/site-checks.js": {
-      "includeFiles": "site/sites/*.json"
-    }
-  },
   "headers": [
     {
       "source": "/sign-in/(.*)",

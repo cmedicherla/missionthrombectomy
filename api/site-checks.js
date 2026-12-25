@@ -2,8 +2,9 @@
 // Everyone who signs in sees every check.
 // Each check is its own file and is never overwritten, so a wrong one can always be traced and removed.
 import { put, head, list, get } from '@vercel/blob';
-import { readFileSync } from 'node:fs';
 import { allowed } from '../lib/site-access.js';
+import { FILES, hospitals } from '../lib/hospital-list.js';
+import COUNTRIES from '../site/sites/countries.json' with { type: 'json' };
 
 const PREFIX = 'site-checks/';
 const LEVELS = ['CSC', 'TSC', 'PSC', 'MT', 'NO'];
@@ -13,15 +14,13 @@ const CERT = ['TJC', 'DNV', 'ACHC', 'CIHQ', 'STATE', 'NONE'];
 const WCERT = ['GOV', 'SOC', 'WSO', 'ESO', 'NONE'];
 const STATES = 'AL AK AZ AR CA CO CT DE DC FL GA GU HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA PR RI SC SD TN TX UT VT VA WA WV WI WY'.split(' ');
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
-const data = (f) => JSON.parse(readFileSync(new URL(`../site/sites/${f}.json`, import.meta.url), 'utf8'));
 // each hospital's country, so a check can only use the levels that apply there
-const known = new Map([...data('sites'), ...data('world')].map((s) => [s.id, s.country || 'US']));
-const COUNTRIES = data('countries');
+const countries = async () => new Map((await Promise.all(FILES.map(hospitals))).flatMap((l) => l.rows).map((s) => [s.id, s.country || 'US']));
 
 const reply = (status, body) => Response.json(body, { status, headers: { 'cache-control': 'no-store' } });
 const text = (v, max) => (typeof v === 'string' ? v.replace(/[\u0000-\u001f\u007f]/g, ' ').trim() : '').slice(0, max);
 
-export function check(b) {
+export function check(b, known) {
   if (!b || typeof b !== 'object' || Array.isArray(b)) return null;
   const r = { id: b.id, by: text(b.by, 80), level: b.level, note: text(b.note, 400), ...((CERT.includes(b.cert) || WCERT.includes(b.cert)) && { cert: b.cert }) };
   if (b.answer !== undefined) {
@@ -91,7 +90,12 @@ export async function POST(request) {
   } catch { return reply(400, { error: 'json' }); }
 
   if (body?.website) return reply(200, { ok: true }); // hidden field that only bots fill in
-  const record = check(body);
+  let known;
+  try { known = await countries(); } catch (e) {
+    console.error('list not read:', e?.name);
+    return reply(502, { error: 'storage' });
+  }
+  const record = check(body, known);
   if (!record) return reply(400, { error: 'fields' });
 
   const path = `${PREFIX}${record.id}.json`;

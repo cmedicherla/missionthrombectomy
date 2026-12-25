@@ -1,5 +1,5 @@
 /* Shared by the site list and the map: loads the hospitals and applies the latest check to each one.
-   US hospitals are in sites.json and have no `country`; every other country is in world.json. */
+   The list is kept in private storage and comes from /api/site-data/. US hospitals are in sites.json and have no `country`; every other country is in world.json. */
 const Sites = {
   STATES: {AL:'Alabama',AK:'Alaska',AZ:'Arizona',AR:'Arkansas',CA:'California',CO:'Colorado',CT:'Connecticut',DE:'Delaware',DC:'District of Columbia',FL:'Florida',GA:'Georgia',GU:'Guam',HI:'Hawaii',ID:'Idaho',IL:'Illinois',IN:'Indiana',IA:'Iowa',KS:'Kansas',KY:'Kentucky',LA:'Louisiana',ME:'Maine',MD:'Maryland',MA:'Massachusetts',MI:'Michigan',MN:'Minnesota',MS:'Mississippi',MO:'Missouri',MT:'Montana',NE:'Nebraska',NV:'Nevada',NH:'New Hampshire',NJ:'New Jersey',NM:'New Mexico',NY:'New York',NC:'North Carolina',ND:'North Dakota',OH:'Ohio',OK:'Oklahoma',OR:'Oregon',PA:'Pennsylvania',PR:'Puerto Rico',RI:'Rhode Island',SC:'South Carolina',SD:'South Dakota',TN:'Tennessee',TX:'Texas',UT:'Utah',VT:'Vermont',VA:'Virginia',WA:'Washington',WV:'West Virginia',WI:'Wisconsin',WY:'Wyoming'},
   LEVELS: {
@@ -31,7 +31,7 @@ const Sites = {
   /* why a hospital is flagged, or '' */
   flag: s => s.split ? `People disagree: ${s.split}` : s.conflict ? `Sources disagree${s.conflict === true ? ' on the level' : `: ${s.conflict}`}` : s.cert_level && s.level === s.listed ? 'The source lists a different level' : '',
   async load() {
-    const get = f => fetch(`/sites/${f}.json`).then(r => { if (!r.ok) throw 0; return r.json(); });
+    const get = f => fetch(f === 'countries' ? '/sites/countries.json' : `/api/site-data/?file=${f}`).then(r => { if (!r.ok) throw 0; return r.json(); });
     const [us, world, bounds] = await Promise.all(['sites', 'world', 'countries'].map(get)), sites = us.concat(world);
     /* `verified` in world.json is a check that came to us outside the page, such as a list from specialists in that country */
     let rows = [], live = true;
