@@ -1,7 +1,9 @@
-// Thrombectomy sites: GET returns every check, POST saves one. Checks are public and shown on the page.
+// Thrombectomy sites: GET returns every check, POST saves one. Both need the hospital pages password (lib/site-access.js).
+// Everyone who signs in sees every check.
 // Each check is its own file and is never overwritten, so a wrong one can always be traced and removed.
 import { put, head, list, get } from '@vercel/blob';
 import { readFileSync } from 'node:fs';
+import { allowed } from '../lib/site-access.js';
 
 const PREFIX = 'site-checks/';
 const LEVELS = ['CSC', 'TSC', 'PSC', 'MT', 'NO'];
@@ -55,7 +57,8 @@ async function read(path) {
   return seen.get(path);
 }
 
-export async function GET() {
+export async function GET(request) {
+  if (!(await allowed(request))) return reply(401, { error: 'password' });
   try {
     const paths = [];
     let cursor;
@@ -78,6 +81,7 @@ export async function POST(request) {
   try {
     if (!origin || new URL(origin).host !== request.headers.get('host')) return reply(403, { error: 'origin' });
   } catch { return reply(403, { error: 'origin' }); }
+  if (!(await allowed(request))) return reply(401, { error: 'password' });
 
   let body;
   try {
