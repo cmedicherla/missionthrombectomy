@@ -11,7 +11,7 @@ import { geoEqualEarth, geoPath } from 'd3-geo';
 
 const root = new URL('../site/', import.meta.url);
 const chrome = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
-const read = (f) => JSON.parse(fs.readFileSync(new URL(`sites/${f}.json`, root), 'utf8'));
+const read = (f) => JSON.parse(fs.readFileSync(new URL(`../data/${f}.json`, import.meta.url), 'utf8'));
 const t = createRequire(import.meta.url)('world-atlas/countries-110m.json');
 const land = merge(t, t.objects.countries.geometries.filter((g) => g.id !== '010'));
 const p = geoEqualEarth().rotate([-11, 0]).fitHeight(452, land);

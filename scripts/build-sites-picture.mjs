@@ -7,7 +7,7 @@ import { presimplify, simplify, quantile } from 'topojson-simplify';
 import { geoEqualEarth, geoPath } from 'd3-geo';
 
 const root = new URL('../site/', import.meta.url);
-const read = (f) => JSON.parse(fs.readFileSync(new URL(`sites/${f}.json`, root), 'utf8'));
+const read = (f) => JSON.parse(fs.readFileSync(new URL(`../data/${f}.json`, import.meta.url), 'utf8'));
 let t = presimplify(createRequire(import.meta.url)('world-atlas/countries-110m.json'));
 t = simplify(t, quantile(t, 0.1));
 const land = merge(t, t.objects.countries.geometries.filter((g) => g.id !== '010'));
