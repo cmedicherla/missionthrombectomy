@@ -18,6 +18,6 @@ export default async function middleware(request) {
 
   const headers = { 'cache-control': 'private, no-store' };
   if (/\.\w+$/.test(path)) return Response.json({ error: 'password' }, { status: 401, headers });
-  const to = path.startsWith('/sites/map') ? '/sites/map/' : '/sites/';
+  const to = ['/sites/map/', '/sites/progress/'].find((p) => path.startsWith(p.slice(0, -1))) || '/sites/';
   return new Response(null, { status: 307, headers: { ...headers, location: `/sign-in/?to=${encodeURIComponent(to + url.search)}` } });
 }

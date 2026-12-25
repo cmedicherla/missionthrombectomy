@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review progress</title>
+<meta name="description" content="Answers from reviewers so far, by country.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap" rel="stylesheet">
+<style>
+/* tokens and type match the calculator */
+:root{
+  color-scheme:light;
+  --page:#ffffff; --ink:#0a2540; --muted:#4d6078; --rule:#cdd4db; --rule-strong:#9ba8b8; --wash:#f3f8fd;
+  --navy:#06264d; --accent:#065087; --bar:#4fb0e0;
+  --l0:#f47b69; --l1:#fdb04e; --l2:#aed873; --l3:#55c487;
+  --info:#fff0c2; --info-line:#b98700;
+  --phys:#b4c6e7; --phys-line:#3f68b5;
+  --fin:#ffaade;  --fin-line:#cf4a9f;
+  --serif:"Newsreader",Georgia,serif; --sans:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:400 16px/1.55 var(--sans);font-variant-numeric:tabular-nums;overflow-x:clip}
+h1,h2{font-family:var(--serif);font-weight:300;letter-spacing:-.03em;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.1rem,4.6vw,3.4rem)}
+h2{font-size:clamp(1.8rem,3vw,2.3rem)}
+h3{font-size:1rem;font-weight:600;margin:0}
+p{margin:0}
+a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}
+button,select,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:1360px;margin-inline:auto;padding-inline:clamp(16px,3.2vw,44px)}
+.toplink{display:inline-flex;align-items:center;min-height:34px;padding:0 13px;border:1px solid var(--accent);border-radius:4px;color:var(--accent);font-size:14px;font-weight:500;text-decoration:none;white-space:nowrap}
+.toplink:hover{background:var(--accent);color:#fff}
+.head{padding-block:clamp(22px,2.6vw,36px) 10px}.head p{max-width:78ch;margin-top:14px}.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
+.btn{min-height:42px;padding:0 16px;border:1px solid var(--rule-strong);border-radius:4px;background:#fff;font-weight:500;font-size:15px;cursor:pointer}.btn:hover{border-color:var(--ink)}
+.warn{background:var(--info);border-left:3px solid var(--info-line);padding:10px 14px;margin:12px 0;font-size:15px}
+.sum{display:flex;flex-wrap:wrap;gap:14px 44px;margin:18px 0 0;padding:0}.sum div{display:flex;flex-direction:column-reverse}.sum dt{font-size:14px;color:var(--muted)}.sum dd{margin:0;font:300 2.1rem/1.15 var(--serif);letter-spacing:-.02em}
+h2{margin:44px 0 12px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:14px;font-weight:500;color:var(--muted);padding:0 18px 8px 0;border-bottom:1px solid var(--ink);vertical-align:bottom}
+td{padding:11px 18px 11px 0;border-bottom:1px solid var(--rule);vertical-align:top}td.n,th.n{text-align:right}td:first-child{font-weight:500}
+#rows td:first-child{white-space:nowrap;font-weight:400}#rows small{display:block;font-size:14px;color:var(--muted)}
+.yes{color:#1c6b43;font-weight:500}.no{color:#a3281a;font-weight:500}.unknown,.old{color:var(--muted)}.old{font-weight:400}
+.bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;margin-bottom:18px}.field{display:grid;gap:4px;font-size:14px;color:var(--muted);width:min(100%,280px)}
+.field select{width:100%;min-height:42px;padding:6px 10px;border:1px solid var(--rule-strong);border-radius:4px;background:#fff;color:var(--ink);font-size:16px}
+.empty{color:var(--muted)}#more{margin-top:18px}
+details{margin-top:14px;max-width:100ch;font-size:15px}summary{cursor:pointer;color:var(--accent);padding:6px 0}
+footer{margin-top:44px;border-top:1px solid var(--rule);padding-block:20px 40px;font-size:14px;color:var(--muted)}
+@media(max-width:760px){thead{display:none}#by td{display:inline-block;margin-right:16px}#by td:first-child{display:block}#by .z{display:none}tr{display:block;padding:10px 0;border-bottom:1px solid var(--rule)}td{display:block;border:0;padding:2px 0}td.n{text-align:left}td[data-l]::before{content:attr(data-l) ": ";color:var(--muted);font-weight:400}#rows td:first-child{color:var(--muted);font-size:14px}}
+</style>
+</head>
+<body>
+<script src="/menu.js"></script>
+<header class="mast wrap">
+  <div class="head"><div class="top"><h1>Review progress</h1><a class="toplink" href="../">Back to the list</a></div>
+  <p id="say" aria-live="polite">Loading answers&hellip;</p>
+  <dl class="sum" id="sum" hidden></dl></div>
+</header>
+<main class="wrap">
+  <div class="warn" id="warn" role="alert" hidden></div>
+  <div id="body" hidden>
+    <h2>By country</h2>
+    <table><thead><tr><th>Country</th><th class="n">Verified</th><th class="n">Rejected</th><th class="n">Unknown</th><th class="n">Added</th><th class="n">Left to check</th><th class="n">Unproven, left</th><th>Reviewers</th><th>Last answer</th></tr></thead><tbody id="by"></tbody></table>
+    <details id="nonew"><summary></summary><p></p></details>
+    <h2>Every answer</h2>
+    <div class="bar"><label class="field">Country<select id="country"></select></label><label class="field">Show<select id="show"><option value="">All answers</option><option value="no">Rejected</option><option value="added">Added hospitals</option><option value="lead">Hospitals we could not prove</option><option value="note">With a note</option><option value="split">Reviewers disagree</option></select></label><button class="btn" type="button" id="csv">Download spreadsheet</button></div>
+    <table><thead><tr><th>Date</th><th>Hospital</th><th>Answer</th><th>From</th><th>Note</th></tr></thead><tbody id="rows"></tbody></table>
+    <p class="empty" id="none" hidden></p><button class="btn" type="button" id="more" hidden>Show more</button>
+  </div>
+</main>
+<footer class="wrap"><p>Everyone with the password can see this page.</p></footer>
+<script src="../shared.js"></script>
+<script>
+(async()=>{'use strict';
+const $=i=>document.getElementById(i),{esc}=Sites,num=k=>k.toLocaleString('en-US');
+let d;try{d=await Sites.load();if(!d.live)throw 0}catch{$('say').textContent='The answers did not load. Refresh the page to try again.';return}
+const ALL=[...d.byId.values()],who=c=>c.by.trim().toLowerCase(),said=c=>c.answer||(c.level==='NO'?'no':'yes'),WORD={yes:'Verified',no:'Rejected',unknown:'Unknown'};
+/* answers given on the site. Lists that specialists sent us count as verified but are not answers, and have no id */
+const A=ALL.flatMap(s=>s.checks.filter(c=>c.id).map(c=>({s,c,a:said(c),added:!!c.added,old:s.checks.findLast(x=>who(x)===who(c))!==c}))).sort((x,y)=>y.c.at.localeCompare(x.c.at));
+const by=new Map();
+ALL.forEach(s=>{const k=Sites.cc(s),r=by.get(k)||{k,name:Sites.country(k),all:0,yes:0,no:0,unknown:0,added:0,left:0,lead:0,people:new Set(),last:'',sent:0};by.set(k,r);
+ if(Sites.counted(s)){r.all++;if(s.status==='todo'||s.status==='unknown')r.left++;if(s.addedBy)r.added++}else if(s.status!=='no')r.lead++;
+ if(s.status!=='todo')r[s.status]++;if(s.verified)r.sent++;
+ s.checks.filter(c=>c.id).forEach(c=>{r.people.add(who(c));if(c.at>r.last)r.last=c.at})});
+const C=[...by.values()].sort((a,b)=>a.name.localeCompare(b.name)),on=C.filter(r=>r.people.size||r.sent),sumOf=k=>C.reduce((t,r)=>t+r[k],0),people=new Set(A.map(x=>who(x.c)));
+$('say').textContent=A.length?`${num(A.length)} answer${A.length===1?'':'s'} from ${num(people.size)} reviewer${people.size===1?'':'s'}. Last one ${Sites.day(A[0].c.at)}.`:'No one has answered on the site yet. Answers appear here as soon as they are saved.';
+$('sum').innerHTML=[['Verified',sumOf('yes')],['Rejected',sumOf('no')],['Added',sumOf('added')],['Left to check',sumOf('left')],['Unproven, left',sumOf('lead')]].map(([t,v])=>`<div><dt>${t}</dt><dd>${num(v)}</dd></div>`).join('');$('sum').hidden=$('body').hidden=false;
+$('by').innerHTML=on.sort((a,b)=>b.last.localeCompare(a.last)||a.name.localeCompare(b.name)).map(r=>`<tr><td><a href="../?country=${r.k}">${esc(r.name)}</a></td><td class="n" data-l="Verified">${num(r.yes)} of ${num(r.all)}</td><td class="n${r.no?'':' z'}" data-l="Rejected">${r.no}</td><td class="n${r.unknown?'':' z'}" data-l="Unknown">${r.unknown}</td><td class="n${r.added?'':' z'}" data-l="Added">${r.added}</td><td class="n" data-l="Left to check">${num(r.left)}</td><td class="n${r.lead?'':' z'}" data-l="Unproven, left">${r.lead}</td><td data-l="Reviewers">${r.people.size||'List sent to us'}</td><td data-l="Last answer">${r.last?Sites.day(r.last):'None yet'}</td></tr>`).join('');
+const rest=C.filter(r=>!on.includes(r));$('nonew').hidden=!rest.length;$('nonew').querySelector('summary').textContent=`${rest.length} countries have no answers yet`;$('nonew').querySelector('p').innerHTML=rest.map(r=>`<a href="../?country=${r.k}">${esc(r.name)}</a>&nbsp;(${num(r.left+r.lead)})`).join(', ');
+const cs=[...new Set(A.map(x=>Sites.cc(x.s)))].map(k=>[k,Sites.country(k)]).sort((a,b)=>a[1].localeCompare(b[1]));
+$('country').innerHTML='<option value="">All countries</option>'+cs.map(([k,n])=>`<option value="${k}">${esc(n)}</option>`).join('');
+let most=100;
+const pick=()=>{const c=$('country').value,w=$('show').value;return A.filter(x=>(!c||Sites.cc(x.s)===c)&&(!w||(w==='no'?x.a==='no':w==='added'?x.added:w==='lead'?x.s.lead:w==='note'?x.c.note:!!x.s.split)))};
+function draw(){const l=pick();
+ $('rows').innerHTML=l.slice(0,most).map(({s,c,a,added,old})=>`<tr><td>${Sites.day(c.at)}</td><td>${esc(s.name)}<small>${esc([s.city,Sites.isUS(s)?Sites.STATES[s.state]:Sites.country(s.country)].filter(Boolean).join(', '))}</small></td><td data-l="Answer"><span class="${old?'old':a}">${added?'Added':WORD[a]}</span>${old?'<small>Changed later</small>':''}${s.split&&!old?'<small>Reviewers disagree</small>':''}</td><td data-l="From">${esc(c.by)}</td><td${c.note?' data-l="Note"':''}>${esc(c.note)}</td></tr>`).join('');
+ $('rows').closest('table').hidden=!l.length;$('none').hidden=!!l.length;$('none').textContent=A.length?'No answers match.':'No answers yet.';$('more').hidden=l.length<=most;$('csv').hidden=!l.length}
+$('country').onchange=$('show').onchange=()=>{most=100;draw()};$('more').onclick=()=>{most+=200;draw()};
+$('csv').onclick=()=>{
+ /* a leading quote stops a spreadsheet from running text as a formula */
+ const cell=v=>`"${String(v??'').replace(/^[=+\-@\t]/,"'$&").replace(/"/g,'""')}"`;
+ const out=[['Date','Country','Hospital','City','State or region','Answer','Level','From','Note','Changed later','Reviewers disagree','Id'],...pick().map(({s,c,a,added,old})=>[c.at,Sites.country(Sites.cc(s)),s.name,s.city,s.state||s.region,added?'Added':WORD[a],c.level?Sites.level(s,c.level):'',c.by,c.note,old?'Yes':'',s.split?'Yes':'',s.id])];
+ const l=document.createElement('a');l.href=URL.createObjectURL(new Blob(['\ufeff'+out.map(r=>r.map(cell).join(',')).join('\r\n')],{type:'text/csv'}));
+ l.download=`thrombectomy-answers-${new Date().toISOString().slice(0,10)}.csv`;l.click();setTimeout(()=>URL.revokeObjectURL(l.href),1e3)};
+draw();
+})();
+</script>
+</body>
+</html>

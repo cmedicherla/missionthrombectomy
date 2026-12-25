@@ -44,25 +44,25 @@ button,select,input,textarea{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 [hidden]{display:none!important}
 .wrap{max-width:1360px;margin-inline:auto;padding-inline:clamp(16px,3.2vw,44px)}
-.toplink{display:inline-flex;align-items:center;min-height:34px;padding:0 13px;border:1px solid var(--accent);border-radius:4px;color:var(--accent);font-size:14px;font-weight:500;text-decoration:none;margin-top:16px}
+.toplink{display:inline-flex;align-items:center;min-height:34px;padding:0 13px;border:1px solid var(--accent);border-radius:4px;color:var(--accent);font-size:14px;font-weight:500;text-decoration:none;white-space:nowrap}
 .toplink:hover{background:var(--accent);color:#fff}
-.head{padding-block:clamp(22px,2.6vw,36px) 20px}.head p{max-width:78ch;margin-top:14px}
-.tools{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px 28px;margin-bottom:14px}
+.head{padding-block:clamp(22px,2.6vw,36px) 20px}.head p{max-width:78ch;margin-top:14px}.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}.head .prog{font-size:15px;margin-top:6px}
+.tools{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px 28px;margin-bottom:12px}
 .field{display:grid;gap:4px;font-size:14px;color:var(--muted);width:min(100%,300px)}
 .field select{width:100%;min-height:42px;padding:6px 10px;border:1px solid var(--rule-strong);border-radius:4px;background:#fff;color:var(--ink);font-size:16px}
 .btn{min-height:40px;padding:0 16px;border:1px solid var(--rule-strong);border-radius:4px;background:#fff;font-weight:500;font-size:15px;cursor:pointer}
 .btn:hover{border-color:var(--ink)}.btn:disabled{opacity:.6;cursor:default}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-.tools{justify-content:flex-start}.tools .btn{min-height:42px}
+.tools{justify-content:flex-start}.tools .btn{min-height:42px}.btns{display:flex;flex-wrap:wrap;gap:10px}
 .field input,.field textarea{width:100%;min-height:42px;padding:8px 10px;border:1px solid var(--rule-strong);border-radius:4px;background:#fff;color:var(--ink);font-size:16px}
-.prog{font-size:15px;margin-bottom:6px}.prog b{font-weight:600}
+.prog b{font-weight:600}
 footer{margin-top:44px;border-top:1px solid var(--rule);padding-block:20px 40px;font-size:14px;color:var(--muted)}footer p{max-width:90ch}footer p+p{margin-top:8px}
 .warn{background:var(--info);border-left:3px solid var(--info-line);padding:10px 14px;margin-bottom:16px;font-size:15px}
 .st{display:flex;align-items:baseline;gap:12px;margin:34px 0 6px;padding-bottom:8px;border-bottom:1px solid var(--ink)}.st h2{margin:0}.st span{color:var(--muted);font-size:14px}
 .site{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(268px,3fr);gap:4px 24px;padding:13px 0;border-bottom:1px solid var(--rule);align-items:start}
 .site h3+p,.site small{font-size:14px;color:var(--muted)}.site small{display:block}
 .lv{font-size:15px}.src{margin-top:5px}.src a{color:inherit;text-decoration-color:var(--rule-strong)}.src a:hover{color:var(--accent)}.site .dif{color:#8a5a00;font-weight:500}
-.about{margin:0 0 22px;max-width:86ch}.about summary{cursor:pointer;color:var(--accent);font-weight:500;padding:6px 0}.about h3{margin-top:14px;font-size:15px}.about p,.about ul{margin:8px 0 0;font-size:15px}.about ul{padding-left:20px}.about li{margin-top:5px}
+.more{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 28px;margin-bottom:14px;font-size:15px}.about{max-width:86ch}.about[open]{flex-basis:100%;margin-bottom:12px}.about summary{cursor:pointer;color:var(--accent);padding:6px 0}.about h3{margin-top:14px;font-size:15px}.about p,.about ul{margin:8px 0 0;font-size:15px}.about ul{padding-left:20px}.about li{margin-top:5px}
 .act{justify-self:end;text-align:right}
 .ok,.no,.unk{font-size:15px;font-weight:500}.ok{color:#1c6b43}.no{color:#a3281a}.unk{color:var(--muted)}
 .ans{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}.ans button{min-height:40px;padding:0 13px;border:1px solid var(--rule-strong);border-radius:4px;background:#fff;font-size:15px;font-weight:500;cursor:pointer}
@@ -70,7 +70,17 @@ footer{margin-top:44px;border-top:1px solid var(--rule);padding-block:20px 40px;
 .links{display:flex;gap:16px;justify-content:flex-end}.extra{grid-column:1/-1;background:var(--wash);border-radius:4px;padding:14px 16px;margin-top:8px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end}
 .extra .field{width:auto;flex:1 1 300px}.extra .hint{flex:1 0 100%;font-size:14px;color:var(--muted)}.site>.err{grid-column:1/-1}
 #who{font-size:15px;color:var(--muted);max-width:86ch;margin:0 0 16px}#who b{color:var(--ink);font-weight:600}#who p+p{margin-top:4px}.link{border:0;background:none;padding:4px 0;color:var(--accent);font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-#flagb{display:block;font-size:16px;margin:-6px 0 14px}
+#flagb{font-size:15px;padding:6px 0;text-align:left}.mlink{padding:6px 0}
+dialog{width:min(720px,calc(100vw - 24px));max-height:min(88vh,900px);padding:0;border:0;border-radius:6px;color:var(--ink);overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:rgba(6,38,77,.45)}
+html:has(dialog[open]){overflow:hidden}
+.how{padding:clamp(20px,4vw,34px) clamp(20px,4vw,34px) 0}.how h2:focus{outline:0}.how>p{margin-top:10px}
+.how ol{margin:20px 0 0;padding:0;list-style:none;counter-reset:s}
+.how li{counter-increment:s;position:relative;padding:14px 0 14px 38px;border-top:1px solid var(--rule)}
+.how li::before{content:counter(s) ".";position:absolute;left:0;top:11px;font:300 1.45rem/1.3 var(--serif);color:var(--accent)}
+.how li p{margin-top:4px;font-size:15px}
+.how dl{margin:10px 0 0;display:grid;grid-template-columns:auto 1fr;gap:7px 16px;font-size:15px}.how dt{font-weight:600}.how dd{margin:0}.how dl+p{margin-top:10px}
+.how .end{position:sticky;bottom:0;display:flex;padding:14px 0 18px;margin-top:8px;background:#fff;border-top:1px solid var(--rule)}
 form.chk{grid-column:1/-1;background:var(--wash);border-radius:4px;padding:16px;margin-top:8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px 18px;align-items:end}
 form.chk .field{width:100%}form.chk .wide,form.chk .row{grid-column:1/-1}form.chk .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 form.chk .hint{font-size:14px;color:var(--muted)}.err{color:#a3281a;font-size:15px}
@@ -82,6 +92,7 @@ form.chk .hint{font-size:14px;color:var(--muted)}.err{color:#a3281a;font-size:15
 .ctry{list-style:none;margin:28px 0 0;padding:0;columns:3 260px;column-gap:44px}
 .ctry li{break-inside:avoid}
 .ctry a{display:flex;justify-content:space-between;gap:12px;align-items:baseline;min-height:44px;padding:10px 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
+.know{margin-top:52px}.know .st{margin-bottom:0}.know>p{max-width:78ch;padding:12px 0;font-size:15px;color:var(--muted)}
 .ctry b{font-weight:500}.ctry span{color:var(--muted);font-size:14px;white-space:nowrap}
 .ctry a:hover b{text-decoration:underline;text-underline-offset:3px}
 </style>
@@ -89,19 +100,19 @@ form.chk .hint{font-size:14px;color:var(--muted)}.err{color:#a3281a;font-size:15
 <body>
 <script src="/menu.js"></script>
 <header class="mast wrap">
-  <div class="head"><h1>Thrombectomy sites</h1>
-  <p>List of hospitals that offer mechanical thrombectomy.</p><a class="toplink" id="tomap" href="map/">See the map</a></div>
+  <div class="head"><div class="top"><h1>Thrombectomy sites</h1><a class="toplink" id="tomap" href="map/">See the map</a></div>
+  <p>List of hospitals that offer mechanical thrombectomy.</p>
+  <p class="prog" id="prog" aria-live="polite">Loading hospitals&hellip;</p></div>
 </header>
 <main class="wrap">
   <div class="warn" id="warn" hidden></div>
-  <p class="prog" id="prog" aria-live="polite">Loading hospitals&hellip;</p>
-  <button class="link" type="button" id="flagb"></button>
   <div class="tools">
     <label class="field">Country<select id="country"><option value="">All countries</option></select></label>
     <label class="field" id="statef" hidden>State<select id="state"><option value="">All states</option></select></label>
     <label class="field">Show<select id="show"><option value="">All hospitals</option><option value="todo">Not yet verified</option><option value="yes">Verified</option><option value="no">Rejected</option><option value="unknown">Marked unknown</option><option value="flag">Sources or people disagree</option></select></label>
-    <button class="btn" type="button" id="addb">Add a missing hospital</button>
+    <div class="btns"><button class="btn primary" type="button" id="howb" aria-haspopup="dialog">Instructions</button><button class="btn" type="button" id="addb">Add a missing hospital</button></div>
   </div>
+  <div class="more"><button class="link" type="button" id="flagb"></button><a class="mlink" href="progress/">See progress</a>
   <details class="about"><summary>Where this information comes from</summary>
     <h3>United States</h3>
     <p>Stroke centers are certified by a national organization (the Joint Commission, DNV, ACHC or CIHQ), designated by their state, or both. Each hospital here was compared with those lists as they stood on October 7, 2026. On December 23, 2026, every state was also searched for hospitals missing from those lists, using government lists, hospital websites, local news and a national list published in December 2024. What was found is shown under each level.</p>
@@ -115,21 +126,44 @@ form.chk .hint{font-size:14px;color:var(--muted)}.err{color:#a3281a;font-size:15
     <h3>Other countries</h3>
     <p>Outside the US, stroke center names and levels differ from country to country, so this list only says whether a hospital does thrombectomy. Each hospital shows the source that says so, such as a health service, a stroke society, a published study or the hospital itself. A stroke unit or a stroke award alone does not count. Hospitals named by stroke specialists in Armenia, Egypt, Iraq, Israel, Malaysia, Oman, Pakistan and Turkey in December 2026 are shown as verified.</p>
     <p id="covw"></p>
-  </details>
+  </details></div>
   <div id="who"></div>
   <div id="add"></div>
   <div id="list"></div>
 </main>
+<dialog id="how" aria-labelledby="howh"><div class="how">
+  <h2 id="howh" tabindex="-1" autofocus>How to review your country</h2>
+  <p>For each hospital, tell us whether it does mechanical thrombectomy today.</p>
+  <ol>
+    <li><h3>Choose your country</h3><p>Use the Country menu. For the United States, choose a state too.</p></li>
+    <li><h3>Read what is listed</h3><p>Each hospital shows its city, what we have on record and a link to the source. Open the source if you want to check it.</p></li>
+    <li><h3>Choose an answer</h3>
+      <dl><dt>Verify</dt><dd>It does thrombectomy today.</dd><dt>Reject</dt><dd>It does not, or it has closed or is listed twice.</dd><dt>Unknown</dt><dd>You are not sure.</dd></dl>
+      <p>In the United States, Verify also confirms the stroke center level shown. If only the level is wrong, choose Verify and say so in a note.</p></li>
+    <li><h3>Enter your name and role</h3><p>You are asked once, after your first answer. For example: Jane Smith, regional chair for Egypt.</p></li>
+    <li><h3>Add a note if something needs explaining</h3><p>For example: weekdays only, new name, wrong address. Choose Add a note, write it, then choose your answer or Save note. Do not include anything about patients.</p></li>
+    <li><h3>Check the ones we could not prove</h3><p>Some countries have a second list at the bottom of the page, called Do you know these? Answer those the same way.</p></li>
+    <li><h3>Add any hospital that is missing</h3><p>Choose Add a missing hospital and fill in the form.</p></li>
+    <li><h3>See what is left</h3><p>Set Show to Not yet verified.</p></li>
+  </ol>
+  <p>Every answer is saved right away, so you can stop and come back. To change one, choose Change answer. Your name, answers and notes are visible to everyone who has the password.</p>
+  <div class="end"><button class="btn primary" type="button" id="howx">Close</button></div>
+</div></dialog>
 <footer class="wrap"><p>US addresses are mainly from the Medicare hospital list. This list is not for finding emergency care. In an emergency, call your local emergency number (911 in the US).</p></footer>
 <script src="shared.js"></script>
 <script>
 (async()=>{'use strict';
-const $=i=>document.getElementById(i),{esc,STATES,LEVELS,CERT,WORLD,WCERT}=Sites,CERTS={...WCERT,...CERT};
+const $=i=>document.getElementById(i),how=$('how');
+/* a link ending in #instructions opens the instructions */
+$('howb').onclick=()=>how.showModal();$('howx').onclick=()=>how.close();
+how.addEventListener('click',e=>{if(e.target===how)how.close()});
+if(location.hash==='#instructions')how.showModal();
+const {esc,STATES,LEVELS,CERT,WORLD,WCERT}=Sites,CERTS={...WCERT,...CERT};
 let byId,live,bounds;
 try{({byId,live,bounds}=await Sites.load())}catch{$('prog').textContent='The hospital list did not load. Refresh the page to try again.';$('addb').disabled=true;return}
 if(!live){$('warn').textContent='Saved verifications could not be loaded, so some hospitals may wrongly show as not yet verified. Refresh the page to try again.';$('warn').hidden=false}
 let me='';try{me=localStorage.getItem('us-sites-name')||''}catch{}
-const all=()=>[...byId.values()],done=s=>s.status==='yes';
+const all=()=>[...byId.values()].filter(Sites.counted),leads=()=>[...byId.values()].filter(s=>!Sites.counted(s)),done=s=>s.status==='yes';
 const opts=(o,pick,first)=>`<option value="">${first}</option>`+Object.entries(o).filter(([k])=>k!=='ASK').map(([k,v])=>`<option value="${k}"${k===pick?' selected':''}>${esc(v)}</option>`).join('');
 const q=new URLSearchParams(location.search),CC=Object.keys(bounds).map(c=>[c,Sites.country(c)]).sort((a,b)=>a[1].localeCompare(b[1])),n=(k,w)=>`${k.toLocaleString('en-US')} ${w}${k===1?'':'s'}`;
 
@@ -146,17 +180,18 @@ function counts(){
  $('cov').textContent=`${us.filter(s=>s.cert).length} of the ${us.length} starting hospitals have a source. ${us.filter(s=>Sites.flag(s)).length} hospitals are flagged because their sources disagree or give a different level from the one shown here. DNV has no list that can be downloaded, so its hospitals come from state lists, hospital websites and the December 2024 national list, and some of those certifications may have changed since.`;
  $('covw').textContent=`So far ${n(w.length,'hospital')} in ${new Set(w.map(Sites.cc)).size} countries outside the US ${w.length===1?'has':'have'} been added. Nearly every country has been searched at least once, but many are incomplete, so a country with few or no hospitals here may still have some.`;
  $('prog').innerHTML=`<b>${a.filter(done).length} of ${a.length.toLocaleString('en-US')}</b> hospitals verified${no?`, ${no.toLocaleString('en-US')} rejected`:''}, in ${Object.keys(by).length} ${Object.keys(by).length===1?'country':'countries'}`;
- $('who').innerHTML=(C?'<p>Know these hospitals? Choose Verify if it does thrombectomy, Reject if it does not, or Unknown if you are not sure. Your name and notes will show on this page.</p>':'')+(me?`<p>Answering as <b>${esc(me)}</b> <button class="link" type="button" id="rename">Change name</button></p>`:'');
+ $('who').innerHTML=me?`<p>Answering as <b>${esc(me)}</b> <button class="link" type="button" id="rename">Change name</button></p>`:'';
  $('flagb').textContent=$('show').value==='flag'?'Show all hospitals':`See the ${n(dif,'hospital')} where sources or people disagree`;
 }
 function src(s){
+ if(s.lead&&!Sites.counted(s))return`<div class="src">${s.url?`<small><a href="${esc(s.url)}" target="_blank" rel="noopener">See what we found</a></small>`:''}</div>`;
  const said=s.checks.filter(c=>CERTS[c.cert]).at(-1),a=Sites.sources(s);
- return`<div class="src">${a.map(([t,u])=>`<small>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`:esc(t)}</small>`).join('')}${said?`<small>Certification reported by ${esc(said.by)}: ${esc(CERTS[said.cert][0])}</small>`:''}${!a.length&&!said?`<small>No ${Sites.isUS(s)?'certification record':'source'} found yet</small>`:''}${Sites.flag(s)?`<small class="dif">${esc(Sites.flag(s))}</small>`:''}</div>`;
+ return`<div class="src">${a.map(([t,u])=>`<small>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`:esc(t)}</small>`).join('')}${said?`<small>Certification reported by ${esc(said.by)}: ${esc(CERTS[said.cert][0])}</small>`:''}${s.lead&&s.url?`<small><a href="${esc(s.url)}" target="_blank" rel="noopener">See what we found</a></small>`:!a.length&&!said?`<small>No ${Sites.isUS(s)?'certification record':'source'} found yet</small>`:''}${Sites.flag(s)?`<small class="dif">${esc(Sites.flag(s))}</small>`:''}</div>`;
 }
 function row(s){
  const c=s.check,notes=s.checks.filter(c=>c.note);
  return`<div class="site" data-id="${esc(s.id)}"><div><h3>${esc(s.name)}</h3>${s.local?`<p lang="${{CN:'zh',TW:'zh-TW',HK:'zh-HK',MO:'zh-HK',JP:'ja',KR:'ko'}[s.country]||''}">${esc(s.local)}</p>`:''}<p>${esc(Sites.place(s))}</p></div>
- <div class="lv">${esc(Sites.level(s))}${s.hours?`<small>Thrombectomy hours: ${esc(s.hours)}</small>`:''}${c&&s.level!==s.listed?`<small>First listed as: ${esc(Sites.level(s,s.listed))}</small>`:''}${notes.map(c=>`<small>Note from ${esc(c.by)}: ${esc(c.note)}</small>`).join('')}${src(s)}</div>
+ <div class="lv">${esc(s.lead&&!Sites.counted(s)&&s.status!=='no'?s.why:Sites.level(s))}${s.hours?`<small>Thrombectomy hours: ${esc(s.hours)}</small>`:''}${c&&s.level!==s.listed&&!s.lead?`<small>First listed as: ${esc(Sites.level(s,s.listed))}</small>`:''}${notes.map(c=>`<small>Note from ${esc(c.by)}: ${esc(c.note)}</small>`).join('')}${src(s)}</div>
  <div class="act">${c?said(s,c):answers(s)}</div></div>`;
 }
 const ANS={yes:'Verify',no:'Reject',unknown:'Unknown'},mine=s=>s.checks.filter(c=>c.by.trim().toLowerCase()===me.trim().toLowerCase()).at(-1),ansOf=c=>c&&(c.answer||(c.level==='NO'?'no':'yes'));
@@ -167,8 +202,8 @@ function draw(){
  const list=all().filter(s=>(!C||Sites.cc(s)===C)&&(!st||s.state===st)&&(!sh||(sh==='flag'?!!Sites.flag(s):sh==='todo'?s.status==='todo'||s.status==='unknown':s.status===sh)));
  /* thousands of hospitals: with no country chosen, show the countries and let people open one */
  if(!C&&(!sh||sh==='todo')){
-  const by={};list.forEach(s=>{const k=Sites.cc(s);by[k]=(by[k]||0)+1});
-  $('list').innerHTML=`<ul class="ctry">${CC.filter(([k])=>by[k]).map(([k,x])=>`<li><a href="?country=${k}" data-c="${k}"><b>${esc(x)}</b><span>${n(by[k],'hospital')}</span></a></li>`).join('')}</ul>`;
+  const by={},un={};list.forEach(s=>{const k=Sites.cc(s);by[k]=(by[k]||0)+1});leads().forEach(s=>{if(s.status!=='no')un[s.country]=(un[s.country]||0)+1});
+  $('list').innerHTML=`<ul class="ctry">${CC.filter(([k])=>by[k]||un[k]).map(([k,x])=>`<li><a href="?country=${k}" data-c="${k}"><b>${esc(x)}</b><span>${[by[k]&&n(by[k],'hospital'),un[k]&&`${un[k]} not proven`].filter(Boolean).join(', ')}</span></a></li>`).join('')}</ul>`;
   return;
  }
  const big=C&&C!=='US'&&list.length>40;
@@ -176,6 +211,8 @@ function draw(){
  list.forEach(s=>{const k=key(s);g.has(k)?g.get(k).push(s):g.set(k,[s])});
  $('list').innerHTML=[...g.keys()].sort((a,b)=>ord(a).localeCompare(ord(b))).map(k=>`<section><div class="st"><h2>${esc(head(k))}</h2><span>${n(g.get(k).length,'hospital')}</span></div>${g.get(k).sort((a,b)=>(a.region||'').localeCompare(b.region||'')||a.city.localeCompare(b.city)||a.name.localeCompare(b.name)).map(row).join('')}</section>`).join('')
   ||`<p class="empty">${C&&!sh?`No hospitals are listed for ${esc(st?STATES[st]:Sites.country(C))} yet. Add any you know of.`:'No hospitals match.'}</p>`;
+ if(C&&C!=='US'){const l=leads().filter(s=>!sh||(sh==='todo'?s.status!=='no':sh===s.status)).sort((a,b)=>(a.region||'').localeCompare(b.region||'')||a.city.localeCompare(b.city)||a.name.localeCompare(b.name)).filter(s=>s.country===C);
+  if(l.length)$('list').insertAdjacentHTML('beforeend',`<section class="know"><div class="st"><h2>Do you know these?</h2><span>${n(l.length,'hospital')}</span></div><p>We could not prove that these do thrombectomy, so they are not counted above or shown on the map. Verify any that do, and reject any that do not.</p>${l.map(row).join('')}</section>`)}
 }
 const levels=us=>{const{NO,...can}=us?LEVELS:WORLD;return opts(can,'','Select one')};
 const certs=us=>`<option value="">Not sure</option>${Object.entries(us?CERT:WCERT).map(([k,v])=>`<option value="${k}">${esc(v[0])}</option>`).join('')}`;

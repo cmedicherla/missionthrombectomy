@@ -1,4 +1,4 @@
-// Puts data/sites.json and data/world.json in private storage, plus a dated copy of each, so any version can be brought back.
+// Puts data/sites.json, data/world.json and data/leads.json in private storage, plus a dated copy of each, so any version can be brought back.
 // Preview and production have separate stores. From a folder linked to the Vercel project:
 //   vercel env run --environment production -- node scripts/upload-list.mjs
 // Add --yes if the list got shorter on purpose.
@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import { put, get } from '@vercel/blob';
 
 const read = (f) => readFileSync(new URL(`../data/${f}.json`, import.meta.url), 'utf8');
-const lists = ['sites', 'world'].map((f) => ({ f, text: read(f) }));
+const lists = ['sites', 'world', 'leads'].map((f) => ({ f, text: read(f) }));
 const ids = lists.flatMap(({ text }) => JSON.parse(text).map((s) => s.id));
 if (ids.some((id) => typeof id !== 'string' || !id) || new Set(ids).size !== ids.length) throw new Error('every hospital needs its own id');
 
